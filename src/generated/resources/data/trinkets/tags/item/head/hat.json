@@ -1,6 +1,28 @@
 {
   "values": [
-    "fruitfulfun:cherry_crown",
-    "fruitfulfun:redlove_crown"
+    {
+      "id": "fruitfulfun:cherry_crown",
+      "required": false
+    },
+    {
+      "id": "fruitfulfun:redlove_crown",
+      "required": false
+    },
+    {
+      "id": "fruitfulfun:mushroom_hat",
+      "required": false
+    },
+    {
+      "id": "fruitfulfun:witch_hat",
+      "required": false
+    },
+    {
+      "id": "fruitfulfun:shark_hat",
+      "required": false
+    },
+    {
+      "id": "fruitfulfun:straw_hat",
+      "required": false
+    }
   ]
 }
