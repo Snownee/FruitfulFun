@@ -192,8 +192,10 @@ jar {
     }
 }
 
+apply from: 'gradle/packsquash.gradle'
+
 publishMods {
-    file = jar.archiveFile
+    file = project.optimizedJarFile
     changelog = file('CHANGELOG.md').exists() ? file('CHANGELOG.md').text : ''
     type = ['release': STABLE, 'beta': BETA, 'alpha': ALPHA][release_type]
     modLoaders.add("neoforge")
