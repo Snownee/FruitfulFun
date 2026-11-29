@@ -1,5 +1,16 @@
 {
   "type": "modonomicon:text",
+  "associated_items": [
+    {
+      "id": "fruitfulfun:cherry_sapling"
+    },
+    {
+      "id": "fruitfulfun:redlove_sapling"
+    },
+    {
+      "id": "fruitfulfun:pomegranate_sapling"
+    }
+  ],
   "condition": {
     "type": "modonomicon:none"
   },

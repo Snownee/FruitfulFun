@@ -1,5 +1,10 @@
 {
   "type": "modonomicon:spotlight",
+  "associated_items": [
+    {
+      "id": "fruitfulfun:buzzy_shield"
+    }
+  ],
   "condition": {
     "type": "modonomicon:none"
   },

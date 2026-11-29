@@ -1,5 +1,28 @@
 {
   "type": "modonomicon:text",
+  "associated_items": [
+    {
+      "id": "fruitfulfun:tangerine_sapling"
+    },
+    {
+      "id": "fruitfulfun:lime_sapling"
+    },
+    {
+      "id": "fruitfulfun:citron_sapling"
+    },
+    {
+      "id": "fruitfulfun:pomelo_sapling"
+    },
+    {
+      "id": "fruitfulfun:orange_sapling"
+    },
+    {
+      "id": "fruitfulfun:lemon_sapling"
+    },
+    {
+      "id": "fruitfulfun:grapefruit_sapling"
+    }
+  ],
   "condition": {
     "type": "modonomicon:none"
   },

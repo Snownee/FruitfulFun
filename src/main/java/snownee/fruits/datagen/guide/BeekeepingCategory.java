@@ -65,7 +65,8 @@ public class BeekeepingCategory extends IndexModeCategoryProvider {
 			page(
 					"traits", () -> BookTextPageModel.create()
 							.withTitle(context().pageTitle())
-							.withText(context().pageText()));
+							.withText(context().pageText())
+							.withAssociatedItem(BeeModule.INSPECTOR));
 			pageTitle("基因与性状");
 			pageText(lines("""
 					蜜蜂的特性决定了它们的能力与性格。
@@ -131,7 +132,8 @@ public class BeekeepingCategory extends IndexModeCategoryProvider {
 					"mutagen", () -> BookSpotlightPageModel.create()
 							.withTitle(context().pageTitle())
 							.withText(context().pageText())
-							.withItem(BeeModule.MUTAGEN));
+							.withItem(BeeModule.MUTAGEN)
+							.withAssociatedItem(BeeModule.MUTAGEN));
 			pageTitle("酿造突变剂");
 			pageText(lines("""
 					突变剂可以大幅提高特定基因在后代中的突变率。使用方法：繁殖前手持突变剂与亲代交互。

@@ -69,7 +69,8 @@ public class ToolsCategory extends IndexModeCategoryProvider {
 			page("intro", () -> BookSpotlightPageModel.create()
 					.withTitle(context().pageTitle())
 					.withText(context().pageText()))
-					.withItem(GadgetModule.BUZZY_CRAFTER);
+					.withItem(GadgetModule.BUZZY_CRAFTER)
+					.withAssociatedItem(GadgetModule.BUZZY_CRAFTER);
 			pageTitle("嗡嗡合成台");
 			pageText(lines("""
 					嗡嗡合成台可以收集归巢蜜蜂的能量，并将这份能量注入其上方的物品或方块。
@@ -116,7 +117,8 @@ public class ToolsCategory extends IndexModeCategoryProvider {
 			page("intro", () -> BookSpotlightPageModel.create()
 					.withTitle(context().pageTitle())
 					.withText(context().pageText())
-					.withItem(GadgetModule.BUZZY_SHIELD));
+					.withItem(GadgetModule.BUZZY_SHIELD)
+					.withAssociatedItem(GadgetModule.BUZZY_SHIELD));
 			pageTitle("蜂群之盾");
 			pageText(
 					lines("""
@@ -163,7 +165,11 @@ public class ToolsCategory extends IndexModeCategoryProvider {
 
 		@Override
 		protected void generatePages() {
-			page("intro", () -> BookTextPageModel.create().withTitle(context().pageTitle()).withText(context().pageText()));
+			page(
+					"intro",
+					() -> BookTextPageModel.create()
+							.withTitle(context().pageTitle())
+							.withText(context().pageText()));
 			pageTitle("植物的魔法");
 			pageText(
 					lines("""
@@ -180,11 +186,20 @@ public class ToolsCategory extends IndexModeCategoryProvider {
 			String[] candles = {
 					"phantom_candle", "wandering_trader_candle", "ender_candle", "weak_candle", "peace_candle"};
 			for (String candle : candles) {
+				var item = switch (candle) {
+					case "phantom_candle" -> GadgetModule.PHANTOM_CANDLE;
+					case "wandering_trader_candle" -> GadgetModule.WANDERING_TRADER_CANDLE;
+					case "ender_candle" -> GadgetModule.ENDER_CANDLE;
+					case "weak_candle" -> GadgetModule.WEAK_CANDLE;
+					case "peace_candle" -> GadgetModule.PEACE_CANDLE;
+					default -> throw new IllegalStateException("Unknown candle: " + candle);
+				};
 				page(
 						candle,
 						() -> BookSmithingRecipePageModel.create()
 								.withRecipeId1("fruitfulfun:" + candle)
-								.withText("block.fruitfulfun." + candle + ".tip.shift"));
+								.withText("block.fruitfulfun." + candle + ".tip.shift")
+								.withAssociatedItem(item));
 			}
 		}
 
@@ -227,7 +242,8 @@ public class ToolsCategory extends IndexModeCategoryProvider {
 					() -> BookSpotlightPageModel.create()
 							.withTitle(context().pageTitle())
 							.withText(context().pageText())
-							.withItem(GadgetModule.BREWER));
+							.withItem(GadgetModule.BREWER)
+							.withAssociatedItem(GadgetModule.BREWER));
 			pageTitle("酿造机");
 			pageText(lines("""
 					酿造机能把产物自动输送到下方的容器。
@@ -277,7 +293,8 @@ public class ToolsCategory extends IndexModeCategoryProvider {
 					() -> BookSpotlightPageModel.create()
 							.withTitle(context().pageTitle())
 							.withText(context().pageText())
-							.withItem(GadgetModule.RAIN_DETECTOR));
+							.withItem(GadgetModule.RAIN_DETECTOR)
+							.withAssociatedItem(GadgetModule.RAIN_DETECTOR));
 			pageTitle("雨天探测器");
 			pageText(lines("""
 					它的工作方式和阳光探测器差不多，只不过它根据降水强度输出红石信号。
@@ -323,7 +340,8 @@ public class ToolsCategory extends IndexModeCategoryProvider {
 			page("intro", () -> BookSpotlightPageModel.create()
 					.withTitle(context().pageTitle())
 					.withText(context().pageText())
-					.withItem(MarketModule.MARKET));
+					.withItem(MarketModule.MARKET)
+					.withAssociatedItem(MarketModule.MARKET));
 			pageTitle("自动商店");
 			pageText(lines("""
 					市场方块是一个会自动进货农产品的商店。你只需要存入金钱、下达订单，它每天日出时都会把订好的货物补齐，等待你取走。

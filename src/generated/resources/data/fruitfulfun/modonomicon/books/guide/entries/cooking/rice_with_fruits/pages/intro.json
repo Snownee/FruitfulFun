@@ -1,5 +1,10 @@
 {
   "type": "modonomicon:text",
+  "associated_items": [
+    {
+      "id": "fruitfulfun:rice_with_fruits"
+    }
+  ],
   "condition": {
     "type": "modonomicon:none"
   },

@@ -1,5 +1,13 @@
 {
   "type": "modonomicon:text",
+  "associated_items": [
+    {
+      "id": "fruitfulfun:lemon_roast_chicken"
+    },
+    {
+      "id": "fruitfulfun:lemon_roast_chicken_block"
+    }
+  ],
   "condition": {
     "type": "modonomicon:none"
   },
