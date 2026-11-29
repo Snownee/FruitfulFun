@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Unit;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LightLayer;
@@ -46,7 +46,7 @@ public final class BuzzyCrafterRenderer implements BlockEntityRenderer<BuzzyCraf
 			ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
 		BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
 //		state.item.extractItemGroupRenderState();
-		state.item.entityType = EntityType.ITEM;
+		state.item.entityType = EntityTypes.ITEM;
 		ItemStack item = blockEntity.getTheItem();
 		if (item.isEmpty()) {
 			return;

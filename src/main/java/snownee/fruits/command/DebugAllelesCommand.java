@@ -13,7 +13,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -65,7 +65,7 @@ public class DebugAllelesCommand {
 		CommandSourceStack source = context.getSource();
 		ServerLevel level = source.getLevel();
 		Vec3 pos = source.getPosition();
-		List<Bee> bees = level.getEntities(EntityType.BEE, AABB.ofSize(pos, 10, 10, 10), BeeModule::canBreed);
+		List<Bee> bees = level.getEntities(EntityTypes.BEE, AABB.ofSize(pos, 10, 10, 10), BeeModule::canBreed);
 		if (bees.isEmpty()) {
 			source.sendSystemMessage(Component.literal("No bees nearby"));
 			return;
@@ -83,7 +83,7 @@ public class DebugAllelesCommand {
 		CommandSourceStack source = context.getSource();
 		ServerLevel level = source.getLevel();
 		Vec3 pos = source.getPosition();
-		List<Bee> bees = level.getEntities(EntityType.BEE, AABB.ofSize(pos, 10, 10, 10), BeeModule::canBreed);
+		List<Bee> bees = level.getEntities(EntityTypes.BEE, AABB.ofSize(pos, 10, 10, 10), BeeModule::canBreed);
 		if (bees.size() < 2) {
 			source.sendSystemMessage(Component.literal("Not enough bees nearby"));
 			return;

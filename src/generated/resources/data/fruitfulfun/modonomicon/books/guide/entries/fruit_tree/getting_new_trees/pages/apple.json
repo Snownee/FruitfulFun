@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:text",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:apple_sapling"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

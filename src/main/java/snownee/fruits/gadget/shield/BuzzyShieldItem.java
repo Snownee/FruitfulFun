@@ -53,7 +53,7 @@ public class BuzzyShieldItem extends ShieldItem implements BuzzyItemCategoryFill
 				if (entity == self || entity.isAlliedTo(self) || !entity.attackable()) {
 					continue;
 				}
-				entity.knockback(1f, self.getX() - entity.getX(), self.getZ() - entity.getZ());
+				entity.knockback(1, self.getX() - entity.getX(), self.getZ() - entity.getZ(), source, 1f);
 			}
 			if (source.getEntity() instanceof LivingEntity target && target.canBeSeenAsEnemy()) {
 				summonBees(self, target);

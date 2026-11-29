@@ -1,8 +1,5 @@
 {
   "type": "modonomicon:spotlight",
-  "associated_items": [
-    "#c:crops/citrus"
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

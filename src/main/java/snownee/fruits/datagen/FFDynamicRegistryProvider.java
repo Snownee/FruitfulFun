@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import snownee.fruits.CoreFruitType;
@@ -56,16 +57,18 @@ public class FFDynamicRegistryProvider extends FabricDynamicRegistryProvider {
 	}
 
 	public static void configureConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+		BlockStateProvider belowTrunk = TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(context.lookup(Registries.BIOME));
 		for (Holder.Reference<FruitType> holder : FFRegistries.FRUIT_TYPE.listElements().toList()) {
 			FruitType type = holder.value();
 			Identifier id = holder.key().identifier();
 			type.makeFeatures(
 					id,
 					false,
+					belowTrunk,
 					(location, config) -> context.register(FFTreeGrowers.createKey(location), cf(Feature.TREE, config)));
 			List<WeightedPlacedFeature> features = Lists.newArrayList();
 			type.makeFeatures(
-					id, true, (location, config) -> {
+					id, true, belowTrunk, (location, config) -> {
 						ResourceKey<ConfiguredFeature<?, ?>> key = FFTreeGrowers.createKey(location.withSuffix("_wg"));
 						ConfiguredFeature<TreeConfiguration, ?> cf = cf(Feature.TREE, config);
 						Holder<ConfiguredFeature<?, ?>> featureHolder = context.register(key, cf);
@@ -75,7 +78,7 @@ public class FFDynamicRegistryProvider extends FabricDynamicRegistryProvider {
 				ResourceKey<ConfiguredFeature<?, ?>> key = FFTreeGrowers.createKey(id.withSuffix("_random"));
 				ConfiguredFeature<?, ?> cf = cf(
 						Feature.RANDOM_SELECTOR,
-						new RandomFeatureConfiguration(features, features.removeFirst().feature));
+						new RandomFeatureConfiguration(features, features.removeFirst().feature()));
 				context.register(key, cf);
 			}
 		}

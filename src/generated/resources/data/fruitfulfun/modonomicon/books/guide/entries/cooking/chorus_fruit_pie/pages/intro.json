@@ -1,13 +1,5 @@
 {
   "type": "modonomicon:text",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:chorus_fruit_pie"
-    },
-    {
-      "id": "fruitfulfun:chorus_fruit_pie_slice"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

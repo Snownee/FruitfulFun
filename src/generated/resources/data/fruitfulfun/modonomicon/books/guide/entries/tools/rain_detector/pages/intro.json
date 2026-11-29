@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:spotlight",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:rain_detector"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

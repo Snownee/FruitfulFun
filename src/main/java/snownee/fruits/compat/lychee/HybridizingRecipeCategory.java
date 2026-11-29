@@ -10,7 +10,7 @@ import org.joml.Vector2fc;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.state.BeeRenderState;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.bee.BeeModule;
@@ -65,7 +65,7 @@ public class HybridizingRecipeCategory extends RvCategory<HybridizingRecipe> {
 								.orElse(null);
 					}
 					BeeRenderState bee = new BeeRenderState();
-					bee.entityType = EntityType.BEE;
+					bee.entityType = EntityTypes.BEE;
 					if (variant != null) {
 						bee.setData(
 								ClientProxy.BEE_VARIANT,

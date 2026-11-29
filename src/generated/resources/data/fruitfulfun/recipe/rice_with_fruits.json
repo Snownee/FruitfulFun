@@ -32,7 +32,6 @@
     }
   ],
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "#c:crops/tangerine",
     "#c:crops/apple",

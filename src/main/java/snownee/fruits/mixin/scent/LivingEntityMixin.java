@@ -58,7 +58,7 @@ public abstract class LivingEntityMixin extends Entity {
 			@Local(argsOnly = true, name = "newEffect") MobEffectInstance newEffect) {
 		Map<Holder<MobEffect>, MobEffectInstance> result = original.call(instance);
 		if (Hooks.gadget && !Hooks.scentEffects.contains(newEffect.getEffect().value()) && !newEffect.isInfiniteDuration() &&
-				!newEffect.getEffect().value().isInstantenous() && hasEffect(GadgetModule.WEAK_SCENT.holderOrThrow())) {
+				!newEffect.getEffect().value().isInstantaneous() && hasEffect(GadgetModule.WEAK_SCENT.holderOrThrow())) {
 			newEffect.duration = IntMath.saturatedAdd(newEffect.getDuration(), newEffect.getDuration());
 		}
 		return result;

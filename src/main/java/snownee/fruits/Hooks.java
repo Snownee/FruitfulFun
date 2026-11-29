@@ -30,7 +30,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.animal.bee.Bee;
@@ -436,7 +436,7 @@ public final class Hooks {
 				ItemEntity itemEntity = new ItemEntity(
 						Objects.requireNonNull(level),
 						pos.getX() + 0.5,
-						pos.getY() - EntityType.ITEM.getHeight(),
+						pos.getY() - EntityTypes.ITEM.getHeight(),
 						pos.getZ() + 0.5,
 						item);
 				itemEntity.setDefaultPickUpDelay();

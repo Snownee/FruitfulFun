@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.BuiltInRegistries;
 import snownee.fruits.FFRegistries;
 import snownee.kiwi.AbstractModule;
 
@@ -31,6 +32,10 @@ public class SeasonalBlockTags extends FabricTagsProvider.BlockTagsProvider {
 	// spring: cherry
 	// summer: apple, redlove
 	// autumn: apple, redlove, citrus, pomegranate
+	private ValueTagAppender<Block> valueLookupBuilder(TagKey<Block> tag) {
+		return ValueTagAppender.of(getOrCreateRawBuilder(tag), BuiltInRegistries.BLOCK);
+	}
+
 	@Override
 	protected void addTags(HolderLookup.Provider arg) {
 		Block[] saplings = FFRegistries.FRUIT_TYPE.stream().map(t -> t.sapling.get()).toArray(Block[]::new);

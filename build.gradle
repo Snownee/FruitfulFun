@@ -78,12 +78,12 @@ dependencies {
     compileOnlyApi("mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}")
     implementation("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
 
-    implementation "libs:Kiwi-mc26.1-Fabric-${project.kiwi_version}"
-    annotationProcessor "libs:Kiwi-mc26.1-Fabric-${project.kiwi_version}"
+    implementation "libs:Kiwi-mc26.2-Fabric-${project.kiwi_version}"
+    annotationProcessor "libs:Kiwi-mc26.2-Fabric-${project.kiwi_version}"
 //    implementation "maven.modrinth:kiwi:${project.kiwi_version}+fabric"
 //    annotationProcessor "maven.modrinth:kiwi:${project.kiwi_version}+fabric"
-//    implementation "libs:Lychee-mc26.1-Fabric-${project.lychee_version}"
-    implementation "maven.modrinth:lychee:${project.lychee_version}+fabric"
+    implementation "libs:Lychee-mc26.2-Fabric-${project.lychee_version}"
+//    implementation "maven.modrinth:lychee:${project.lychee_version}+fabric"
     implementation "maven.modrinth:jade:${project.jade_version}+fabric"
 
 //    implementation "maven.modrinth:trinkets-updated:${project.trinkets_version}"
@@ -95,12 +95,11 @@ dependencies {
         exclude(group: "net.fabricmc")
     }
 
-    implementation "maven.modrinth:debugutils:26.1.2-1.0.9-fabric"
+    implementation "maven.modrinth:debugutils:26.2-1.0.9-fabric"
 //    implementation "maven.modrinth:suggestion-tweaker:1.20-1.5.1+fabric"
-    implementation "maven.modrinth:advancement-info:26.1.1-fabric-1.3.1"
 
 //    implementation "maven.modrinth:modonomicon:6vDUtYef"
-    implementation("com.klikli_dev:modonomicon-26.1.2-fabric:2.16.0") { transitive = false }
+    implementation("com.klikli_dev:modonomicon-26.2-fabric:2.5.0") { transitive = false }
 }
 
 loom {
@@ -187,8 +186,6 @@ publishMods {
         server = true
         accessToken = providers.environmentVariable("CURSE_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("fabric-api")
         requires("kiwi-fabric")
         requires("lychee-fabric")
@@ -199,8 +196,6 @@ publishMods {
         projectId = "4bZDWNlG"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("fabric-api")
         requires("kiwi")
         requires("lychee")

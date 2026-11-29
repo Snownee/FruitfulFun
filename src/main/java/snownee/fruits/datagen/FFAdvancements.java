@@ -13,16 +13,16 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ConsumeItemTrigger;
-import net.minecraft.advancements.criterion.EntityFlagsPredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.ImpossibleTrigger;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.advancements.criterion.PickedUpItemTrigger;
-import net.minecraft.advancements.criterion.StartRidingTrigger;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.triggers.ConsumeItemTrigger;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.ImpossibleTrigger;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.advancements.triggers.PickedUpItemTrigger;
+import net.minecraft.advancements.triggers.StartRidingTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.core.component.DataComponents;
@@ -31,6 +31,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import snownee.fruits.CoreModule;
@@ -95,7 +96,7 @@ public class FFAdvancements extends FabricAdvancementProvider {
 								Optional.empty(),
 								Optional.of(ItemPredicate.Builder.item().of(items, CoreModule.APPLE_SAPLING.get()).build()),
 								Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
-										.of(entityTypes, EntityType.VILLAGER)
+										.of(entityTypes, EntityTypes.VILLAGER)
 										.flags(EntityFlagsPredicate.Builder.flags().setIsBaby(Boolean.TRUE))))))
 				.save(consumer, "husbandry/fruitfulfun/apple");
 
@@ -143,7 +144,7 @@ public class FFAdvancements extends FabricAdvancementProvider {
 				.addCriterion(
 						"_",
 						StartRidingTrigger.TriggerInstance.playerStartsRiding(EntityPredicate.Builder.entity()
-								.vehicle(EntityPredicate.Builder.entity().of(entityTypes, EntityType.BEE))
+								.vehicle(EntityPredicate.Builder.entity().of(entityTypes, EntityTypes.BEE))
 						))
 				.rewards(xp100)
 				.save(beeExporter, "husbandry/fruitfulfun/bee_jockey");

@@ -84,13 +84,13 @@ public class BuzzyCrafterBlock extends BeehiveBlock implements IKiwiBlock {
 			BlockHitResult pHit) {
 		if (pPlayer.isCreative() && pLevel.getBlockEntity(pPos) instanceof BuzzyCrafterBlockEntity be) {
 			ItemStack held = pPlayer.getItemInHand(pHand);
-			if (held.is(Items.RED_DYE)) {
+			if (held.is(Items.DYE.red())) {
 				be.debugAddPower(BuzzyPowerType.RED, 1);
 				return InteractionResult.SUCCESS;
-			} else if (held.is(Items.BLUE_DYE)) {
+			} else if (held.is(Items.DYE.blue())) {
 				be.debugAddPower(BuzzyPowerType.BLUE, 1);
 				return InteractionResult.SUCCESS;
-			} else if (held.is(Items.GREEN_DYE)) {
+			} else if (held.is(Items.DYE.green())) {
 				be.debugAddPower(BuzzyPowerType.GREEN, 1);
 				return InteractionResult.SUCCESS;
 			}

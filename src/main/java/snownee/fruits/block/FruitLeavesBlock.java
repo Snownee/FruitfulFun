@@ -26,10 +26,9 @@ import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -151,7 +150,7 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock, 
 	}
 
 	public static ItemEntity createItemEntity(ServerLevel level, BlockPos pos, ItemStack stack) {
-		float f = EntityType.ITEM.getHeight() / 2.0F;
+		float f = EntityTypes.ITEM.getHeight() / 2.0F;
 		double d0 = pos.getX() + 0.5F + Mth.nextDouble(level.getRandom(), -0.25D, 0.25D);
 		double d1 = pos.getY() + 0.5F + Mth.nextDouble(level.getRandom(), -0.25D, 0.25D) - f;
 		double d2 = pos.getZ() + 0.5F + Mth.nextDouble(level.getRandom(), -0.25D, 0.25D);
@@ -335,7 +334,7 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock, 
 	public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
 		if (context instanceof EntityCollisionContext c && c.getEntity() != null) {
 			Entity entity = c.getEntity();
-			if (entity instanceof ItemEntity || entity instanceof FlyingAnimal) {
+			if (entity instanceof ItemEntity || entity.omnidirectionalAirMover()) {
 				return Shapes.empty();
 			}
 		}

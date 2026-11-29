@@ -4,6 +4,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
+import net.minecraft.world.level.Level;
 import snownee.fruits.cherry.CherryModule;
 import snownee.kiwi.AbstractModule;
 import snownee.kiwi.ItemObject;
@@ -18,7 +19,9 @@ public class FFBoats extends AbstractModule {
 	public static final KiwiGO<EntityType<ChestBoat>> REDLOVE_CHEST_BOAT = chestBoat(CherryModule.REDLOVE_CHEST_BOAT);
 
 	public static KiwiGO<EntityType<Boat>> boat(ItemObject<?> drop) {
-		return entity($ -> EntityType.Builder.of(EntityType.boatFactory(drop::getOrCreate), MobCategory.MISC)
+		return entity($ -> EntityType.Builder.of(
+				(EntityType<Boat> type, Level level) -> new Boat(type, level, drop::getOrCreate),
+				MobCategory.MISC)
 				.noLootTable()
 				.sized(1.375F, 0.5625F)
 				.eyeHeight(0.5625F)
@@ -27,7 +30,9 @@ public class FFBoats extends AbstractModule {
 	}
 
 	public static KiwiGO<EntityType<ChestBoat>> chestBoat(ItemObject<?> drop) {
-		return entity($ -> EntityType.Builder.of(EntityType.chestBoatFactory(drop::getOrCreate), MobCategory.MISC)
+		return entity($ -> EntityType.Builder.of(
+				(EntityType<ChestBoat> type, Level level) -> new ChestBoat(type, level, drop::getOrCreate),
+				MobCategory.MISC)
 				.noLootTable()
 				.sized(1.375F, 0.5625F)
 				.eyeHeight(0.5625F)

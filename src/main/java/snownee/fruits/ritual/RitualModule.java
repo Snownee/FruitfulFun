@@ -26,7 +26,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.EntityReference;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -114,7 +114,7 @@ public class RitualModule extends AbstractModule {
 	}
 
 	public static void tryStartRitual(Level level, BlockPos pos, BlockState pieState) {
-		if (!level.getEntities(EntityType.INTERACTION, new AABB(pos), RitualModule::isFFInteractionEntity).isEmpty()) {
+		if (!level.getEntities(EntityTypes.INTERACTION, new AABB(pos), RitualModule::isFFInteractionEntity).isEmpty()) {
 			return;
 		}
 		List<BlockPos> heads = findRitual(level, pos, pieState);
@@ -124,7 +124,7 @@ public class RitualModule extends AbstractModule {
 		for (BlockPos head : heads) {
 			level.playSound(null, head, SoundEvents.ENDER_DRAGON_AMBIENT, SoundSource.AMBIENT, 1.0F, 1.0F);
 		}
-		Interaction interaction = new Interaction(EntityType.INTERACTION, level);
+		Interaction interaction = new Interaction(EntityTypes.INTERACTION, level);
 		interaction.setPos(Vec3.atCenterOf(pos));
 		interaction.setCustomNameVisible(false);
 		interaction.setCustomName(Component.literal(INTERACTION_NAME));
@@ -181,7 +181,7 @@ public class RitualModule extends AbstractModule {
 			return false;
 		}
 		BlockPos center = blockPos.mutable().move(facing, 4).move(Direction.DOWN);
-		List<Interaction> entities = level.getEntities(EntityType.INTERACTION, new AABB(center), RitualModule::isFFInteractionEntity);
+		List<Interaction> entities = level.getEntities(EntityTypes.INTERACTION, new AABB(center), RitualModule::isFFInteractionEntity);
 		if (entities.isEmpty()) {
 			return false;
 		}

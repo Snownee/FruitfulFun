@@ -11,7 +11,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.ServerExplosion;
 import net.minecraft.world.phys.Vec3;
 import snownee.fruits.FFDamageTypes;
@@ -40,7 +40,7 @@ public class ServerExplosionMixin {
 			float f,
 			Operation<Boolean> original) {
 		if (FFDamageTypes.isGrenadeExplosion(damageSource)) {
-			boolean isPlayer = entity.getType() == EntityType.PLAYER;
+			boolean isPlayer = entity.getType() == EntityTypes.PLAYER;
 			f = Math.min(f / (isPlayer ? 6F : 3F), isPlayer ? 1.5F : 3F);
 		}
 		return original.call(entity, level, damageSource, f);

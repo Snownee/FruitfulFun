@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "fruitfulfun:block/redlove_sign",
+    "particle": "fruitfulfun:block/redlove_planks"
+  }
+}

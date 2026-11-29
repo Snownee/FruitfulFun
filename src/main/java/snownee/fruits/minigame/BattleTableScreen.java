@@ -40,13 +40,13 @@ public final class BattleTableScreen extends Screen {
 	public static void open(SBattleTableSyncPacket packet) {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (packet.close()) {
-			if (minecraft.screen instanceof BattleTableScreen) {
-				minecraft.setScreen(null);
+			if (minecraft.gui.screen() instanceof BattleTableScreen) {
+				minecraft.gui.setScreen(null);
 			}
-		} else if (minecraft.screen instanceof BattleTableScreen screen) {
+		} else if (minecraft.gui.screen() instanceof BattleTableScreen screen) {
 			screen.update(packet);
 		} else {
-			minecraft.setScreen(new BattleTableScreen(packet));
+			minecraft.gui.setScreen(new BattleTableScreen(packet));
 		}
 	}
 
@@ -116,7 +116,7 @@ public final class BattleTableScreen extends Screen {
 			closed = true;
 			CBattleTableActionPacket.send(pos, CBattleTableActionPacket.LEAVE);
 		}
-		minecraft.setScreen(null);
+		minecraft.gui.setScreen(null);
 	}
 
 	@Override

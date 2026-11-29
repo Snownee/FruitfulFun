@@ -116,7 +116,7 @@ public class InspectorClientHandler {
 			return;
 		}
 		player.openItemGui(stack, InteractionHand.OFF_HAND);
-		if (!(Minecraft.getInstance().screen instanceof BookEditScreen screen)) {
+		if (!(Minecraft.getInstance().gui.screen() instanceof BookEditScreen screen)) {
 			return;
 		}
 		List<String> pages = screen.pages;

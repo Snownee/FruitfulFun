@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:text",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:grapefruit_panna_cotta"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

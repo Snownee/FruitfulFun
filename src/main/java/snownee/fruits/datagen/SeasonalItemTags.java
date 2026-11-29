@@ -13,6 +13,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.core.registries.BuiltInRegistries;
 import snownee.fruits.CoreModule;
 import snownee.fruits.FFRegistries;
 import snownee.kiwi.AbstractModule;
@@ -33,6 +34,10 @@ public class SeasonalItemTags extends FabricTagsProvider.ItemTagsProvider {
 	// spring: cherry
 	// summer: apple, redlove
 	// autumn: apple, redlove, citrus
+	private ValueTagAppender<Item> valueLookupBuilder(TagKey<Item> tag) {
+		return ValueTagAppender.of(getOrCreateRawBuilder(tag), BuiltInRegistries.ITEM);
+	}
+
 	@Override
 	protected void addTags(HolderLookup.Provider arg) {
 		copy(SeasonalBlockTags.SPRING_CROPS, SPRING_CROPS);

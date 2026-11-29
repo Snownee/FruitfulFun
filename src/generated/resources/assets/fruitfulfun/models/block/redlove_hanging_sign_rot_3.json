@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_3",
+  "textures": {
+    "all": "fruitfulfun:block/redlove_hanging_sign",
+    "particle": "fruitfulfun:block/stripped_redlove_log"
+  }
+}

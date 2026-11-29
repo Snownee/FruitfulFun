@@ -94,6 +94,10 @@ public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
 		super(output, registriesFuture);
 	}
 
+	private ValueTagAppender<Block> valueLookupBuilder(TagKey<Block> tag) {
+		return ValueTagAppender.of(getOrCreateRawBuilder(tag), BuiltInRegistries.BLOCK);
+	}
+
 	@Override
 	protected void addTags(HolderLookup.Provider arg) {
 		valueLookupBuilder(CITRUS_LOGS).add(
@@ -106,7 +110,6 @@ public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
 				REDLOVE_WOOD.get(),
 				STRIPPED_REDLOVE_LOG.get(),
 				STRIPPED_REDLOVE_WOOD.get());
-		valueLookupBuilder(BlockTags.LOGS_THAT_BURN).addTag(CITRUS_LOGS).addTag(REDLOVE_LOGS);
 		valueLookupBuilder(ConventionalBlockTags.OVERWORLD_NATURAL_LOGS).add(CITRUS_LOG.get());
 		valueLookupBuilder(ConventionalBlockTags.NATURAL_WOODS).add(CITRUS_WOOD.get());
 		valueLookupBuilder(ConventionalBlockTags.STRIPPED_LOGS).add(STRIPPED_CITRUS_LOG.get(), STRIPPED_REDLOVE_LOG.get());
@@ -149,10 +152,6 @@ public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
 				POTTED_REDLOVE.get(),
 				POTTED_CHERRY.get(),
 				POTTED_POMEGRANATE.get());
-		{
-			var builder = valueLookupBuilder(BlockTags.SAPLINGS);
-			FFRegistries.FRUIT_TYPE.forEach($ -> builder.add($.sapling.get()));
-		}
 		{
 			var builder = valueLookupBuilder(ALL_LEAVES);
 			FFRegistries.FRUIT_TYPE.forEach($ -> builder.add($.leaves.get()));

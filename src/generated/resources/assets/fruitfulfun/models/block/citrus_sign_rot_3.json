@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_3",
+  "textures": {
+    "all": "fruitfulfun:block/citrus_sign",
+    "particle": "fruitfulfun:block/citrus_planks"
+  }
+}

@@ -15,7 +15,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.Bees;
 import net.minecraft.world.item.component.TypedEntityData;
@@ -55,7 +55,7 @@ public record TransformBees(
 
 			List<BeehiveBlockEntity.Occupant> transformed = Lists.newArrayList();
 			for (BeehiveBlockEntity.Occupant occupant : bees.bees()) {
-				if (occupant.entityData().type() != EntityType.BEE) {
+				if (occupant.entityData().type() != EntityTypes.BEE) {
 					transformed.add(occupant);
 					continue;
 				}
@@ -76,7 +76,7 @@ public record TransformBees(
 				variant.ifPresent(key -> attributesTag.putString("ForcedVariant", key.toString()));
 				entityData.put("FruitfulFun", attributesTag);
 				transformed.add(new BeehiveBlockEntity.Occupant(
-						TypedEntityData.of(EntityType.BEE, entityData),
+						TypedEntityData.of(EntityTypes.BEE, entityData),
 						occupant.ticksInHive(),
 						occupant.minTicksInHive()));
 			}

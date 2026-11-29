@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:text",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:donauwelle"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

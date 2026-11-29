@@ -33,12 +33,18 @@ public class CherryFruitType extends FruitType {
 	}
 
 	@Override
-	public void makeFeatures(Identifier id, boolean worldgen, BiConsumer<Identifier, TreeConfiguration> exporter) {
-		exporter.accept(id, treeBuilder(worldgen).build());
-		exporter.accept(id.withSuffix("_bees"), treeBuilder(worldgen).decorators(List.of(new BeehiveDecorator(0.05f))).build());
+	public void makeFeatures(
+			Identifier id,
+			boolean worldgen,
+			BlockStateProvider belowTrunk,
+			BiConsumer<Identifier, TreeConfiguration> exporter) {
+		exporter.accept(id, treeBuilder(worldgen, belowTrunk).build());
+		exporter.accept(
+				id.withSuffix("_bees"),
+				treeBuilder(worldgen, belowTrunk).decorators(List.of(new BeehiveDecorator(0.05f))).build());
 	}
 
-	protected TreeConfiguration.TreeConfigurationBuilder treeBuilder(boolean worldgen) {
+	protected TreeConfiguration.TreeConfigurationBuilder treeBuilder(boolean worldgen, BlockStateProvider belowTrunk) {
 		return new TreeConfiguration.TreeConfigurationBuilder(
 				BlockStateProvider.simple(log.get()),
 				new CherryTrunkPlacer(
@@ -57,6 +63,6 @@ public class CherryFruitType extends FruitType {
 						0.5f,
 						0.16666667f,
 						0.33333334f), worldgen),
-				new TwoLayersFeatureSize(1, 0, 2)).ignoreVines();
+				new TwoLayersFeatureSize(1, 0, 2), belowTrunk).ignoreVines();
 	}
 }

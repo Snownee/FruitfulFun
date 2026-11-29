@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "fruitfulfun:block/citrus_sign"
+    "facing=east": {
+      "model": "fruitfulfun:block/citrus_wall_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "fruitfulfun:block/citrus_wall_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "fruitfulfun:block/citrus_wall_sign"
+    },
+    "facing=west": {
+      "model": "fruitfulfun:block/citrus_wall_sign",
+      "y": 90
     }
   }
 }

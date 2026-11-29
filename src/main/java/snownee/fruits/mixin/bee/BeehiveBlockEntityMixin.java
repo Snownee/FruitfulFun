@@ -22,7 +22,7 @@ import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.EnvironmentAttributeSystem;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
@@ -151,7 +151,7 @@ public class BeehiveBlockEntityMixin extends BlockEntity implements FFBeehiveBlo
 		waxedTicks = waxed ? BeeModule.WAXED_TICKS : 0;
 		Objects.requireNonNull(level);
 		if (waxed) {
-			Display.BlockDisplay display = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level);
+			Display.BlockDisplay display = new Display.BlockDisplay(EntityTypes.BLOCK_DISPLAY, level);
 			display.setPos(Vec3.atCenterOf(getBlockPos()));
 			display.setCustomName(Component.literal(BeeModule.WAXED_MARKER_NAME));
 			level.addFreshEntity(display);
@@ -162,6 +162,6 @@ public class BeehiveBlockEntityMixin extends BlockEntity implements FFBeehiveBlo
 
 	@Override
 	public List<Display.BlockDisplay> fruits$findWaxedMarkers() {
-		return Objects.requireNonNull(level).getEntities(EntityType.BLOCK_DISPLAY, new AABB(getBlockPos()), BeeModule::isWaxedMarker);
+		return Objects.requireNonNull(level).getEntities(EntityTypes.BLOCK_DISPLAY, new AABB(getBlockPos()), BeeModule::isWaxedMarker);
 	}
 }

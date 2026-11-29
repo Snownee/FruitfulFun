@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import snownee.fruits.block.FruitLeavesBlock;
 
 public abstract class FruitType {
@@ -67,5 +68,9 @@ public abstract class FruitType {
 		return Objects.requireNonNull(poiType);
 	}
 
-	public abstract void makeFeatures(Identifier id, boolean worldgen, BiConsumer<Identifier, TreeConfiguration> exporter);
+	public abstract void makeFeatures(
+			Identifier id,
+			boolean worldgen,
+			BlockStateProvider belowTrunk,
+			BiConsumer<Identifier, TreeConfiguration> exporter);
 }

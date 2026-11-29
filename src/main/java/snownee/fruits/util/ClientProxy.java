@@ -149,26 +149,26 @@ public class ClientProxy implements ClientModInitializer {
 	}
 
 	public static void openEditGeneNameScreen() {
-		Minecraft.getInstance().setScreen(new EditGeneNameScreen());
+		Minecraft.getInstance().gui.setScreen(new EditGeneNameScreen());
 	}
 
 	public static void openMinigameScreen(SMinigameSyncPacket packet) {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.screen instanceof FruitBoardScreen screen) {
+		if (minecraft.gui.screen() instanceof FruitBoardScreen screen) {
 			screen.update(packet);
 		} else if (packet.open()) {
-			minecraft.setScreen(new FruitBoardScreen(packet, packet.spectating()));
+			minecraft.gui.setScreen(new FruitBoardScreen(packet, packet.spectating()));
 		}
 	}
 
 	public static void openMarketCatalog(SMarketCatalogPacket packet) {
-		if (Minecraft.getInstance().screen instanceof MarketScreen screen) {
+		if (Minecraft.getInstance().gui.screen() instanceof MarketScreen screen) {
 			screen.setCatalog(packet.pos(), packet.catalog(), packet.money(), packet.orders(), packet.prices());
 		}
 	}
 
 	public static void updateMarket(SMarketSyncPacket packet) {
-		if (Minecraft.getInstance().screen instanceof MarketScreen screen && screen.pos().equals(packet.pos())) {
+		if (Minecraft.getInstance().gui.screen() instanceof MarketScreen screen && screen.pos().equals(packet.pos())) {
 			screen.setSync(packet.money(), packet.orders(), packet.prices());
 		}
 	}

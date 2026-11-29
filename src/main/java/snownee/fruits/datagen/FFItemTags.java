@@ -70,10 +70,14 @@ public class FFItemTags extends FabricTagsProvider.ItemTagsProvider {
 		super(output, registriesFuture, blockTagProvider);
 	}
 
+	private ValueTagAppender<Item> valueLookupBuilder(TagKey<Item> tag) {
+		return ValueTagAppender.of(getOrCreateRawBuilder(tag), BuiltInRegistries.ITEM);
+	}
+
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
 		copy(BlockTags.PLANKS, ItemTags.PLANKS);
-		copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
+		valueLookupBuilder(ItemTags.LOGS_THAT_BURN).addTag(CITRUS_LOGS).addTag(REDLOVE_LOGS);
 		copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
 		copy(BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS);
 		copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
@@ -81,7 +85,8 @@ public class FFItemTags extends FabricTagsProvider.ItemTagsProvider {
 		copy(BlockTags.WOODEN_FENCES, ItemTags.WOODEN_FENCES);
 		copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
 		copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
-		copy(BlockTags.SAPLINGS, ItemTags.SAPLINGS);
+		var saplings = valueLookupBuilder(ItemTags.SAPLINGS);
+		FFRegistries.FRUIT_TYPE.forEach($ -> saplings.add($.sapling.get().asItem()));
 		copy(BlockTags.STANDING_SIGNS, ItemTags.SIGNS);
 		copy(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS);
 		copy(CoreModule.ALL_LEAVES, ItemTags.LEAVES);
@@ -89,7 +94,6 @@ public class FFItemTags extends FabricTagsProvider.ItemTagsProvider {
 
 		copy(FFBlockTags.CITRUS_LOGS, CITRUS_LOGS);
 		copy(FFBlockTags.REDLOVE_LOGS, REDLOVE_LOGS);
-		copy(BlockTags.FLOWERS, ItemTags.FLOWERS);
 		valueLookupBuilder(ConventionalItemTags.OVERWORLD_NATURAL_LOGS).add(CITRUS_LOG.asItem());
 		valueLookupBuilder(ConventionalItemTags.NATURAL_WOODS).add(CITRUS_WOOD.asItem());
 		valueLookupBuilder(ConventionalItemTags.STRIPPED_LOGS).add(STRIPPED_CITRUS_LOG.asItem(), STRIPPED_REDLOVE_LOG.asItem());

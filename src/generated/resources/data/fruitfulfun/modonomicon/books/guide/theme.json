@@ -9,25 +9,12 @@
     "category_button_icon_scale": 1.0,
     "category_button_x_offset": 0,
     "category_button_y_offset": 2,
-    "index_text_offset_height": 0,
-    "index_text_offset_width": -3,
-    "index_text_offset_x": 3,
-    "index_text_offset_y": 0,
     "read_all_button_y_offset": 0,
     "search_button_x_offset": 0,
     "search_button_y_offset": 0
   },
   "node": {
-    "connection_renderer": "sprite",
-    "entry_name_style": {
-      "background": {
-        "height": 26,
-        "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/name_background",
-        "width": 200
-      },
-      "background_tint": -1,
-      "text_color": -1
-    }
+    "connection_renderer": "sprite"
   },
   "palette": {
     "default_text_color": -16777216,

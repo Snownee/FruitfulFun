@@ -524,7 +524,7 @@ public class FruitBoardScreen extends Screen {
 
 	public static void showSpectatorToast(SMinigameSpectatorPacket packet) {
 		SystemToast.add(
-				Minecraft.getInstance().getToastManager(),
+				Minecraft.getInstance().gui.toastManager(),
 				MINIGAME_TOAST,
 				Component.translatable("gui.fruitfulfun.minigame"),
 				Component.translatable(

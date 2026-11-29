@@ -1,9 +1,9 @@
-// 26.1.2	-999999999-01-01T00:00:00	fruitfulfun:gadget/Block Loot Tables - fruitfulfun:gadget
-f91f13705476c186b7e30c066b6d2e2289eff26c resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/brewer.json
-93b9b244c9ff99c1f4bc8daac31083b09a696c4f resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/buzzy_crafter.json
-b40ce4b0fea7edf737de3a1c7b4b61d089bec8a7 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/ender_candle.json
-83107e4e77cb5227f73874ed0c7cb49da1b7e280 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/peace_candle.json
-d4aa8661069810bdf0fe1345bae69c739eb6a11d resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/phantom_candle.json
-031f50b13de8e3b95d18728c0a1e0cbe5e4b369a resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/rain_detector.json
-b6e47f534d9888d0bbf0257e35baa2939631ef6e resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/wandering_trader_candle.json
-85eca538b0a484159d162de0251b27efd42d0e5b resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/weak_candle.json
+// 26.2	-999999999-01-01T00:00:00	fruitfulfun:gadget/Block Loot Tables - fruitfulfun:gadget
+ab77c2607b2f96c9567aa5aa5ed0e08e4bcd23e4 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/brewer.json
+00d307a50100ef3b75658f9254700c142f327d84 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/buzzy_crafter.json
+9ebdef5dbb1fbedea9840cde52c5a641eadd891f resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/ender_candle.json
+563a234886ecc77e6b15525cb6434dcea40c3d45 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/peace_candle.json
+2195ce31bfde95390513f16645f69a04f4d34dbf resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/phantom_candle.json
+5b86b75c2006139fbb0b8dceb2057881a36d4088 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/rain_detector.json
+51b081e780e530153ebe058ba8977cb54510cd50 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/wandering_trader_candle.json
+f5f275a233c8f194fdc76c60c8567779cffa20c7 resourcepacks/gadget/data/fruitfulfun/loot_table/blocks/weak_candle.json

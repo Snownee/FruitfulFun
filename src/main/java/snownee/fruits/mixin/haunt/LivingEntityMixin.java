@@ -19,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -163,7 +164,7 @@ public abstract class LivingEntityMixin extends Entity implements FFLivingEntity
 				hauntingManager.getExorcised(player);
 			}
 		}
-		if (source.getEntity() != null && source.getEntity().is(EntityType.RAVAGER) && is(EntityTypeTags.RAIDERS)) {
+		if (source.getEntity() != null && source.getEntity().is(EntityTypes.RAVAGER) && is(EntityTypeTags.RAIDERS)) {
 			Player player = ((FFLivingEntity) source.getEntity()).fruits$getHauntedBy();
 			if (player != null) {
 				HauntingManager hauntingManager = FFPlayer.of(player).fruits$hauntingManager();

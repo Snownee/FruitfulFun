@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:text",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:honey_pomelo_tea"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

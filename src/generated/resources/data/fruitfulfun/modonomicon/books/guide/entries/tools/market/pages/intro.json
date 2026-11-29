@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:spotlight",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:market"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

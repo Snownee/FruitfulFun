@@ -2,7 +2,7 @@ package snownee.fruits.gadget.vac;
 
 import org.jspecify.annotations.Nullable;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -18,6 +18,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
@@ -136,7 +137,7 @@ public class VacItemProjectile extends ThrowableItemProjectile {
 					livingEntity.setLastHurtMob(entity);
 				}
 			}
-			boolean enderman = entity.getType() == EntityType.ENDERMAN;
+			boolean enderman = entity.getType() == EntityTypes.ENDERMAN;
 			if (this.isOnFire() && !enderman) {
 				entity.igniteForSeconds(5);
 			}

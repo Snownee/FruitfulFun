@@ -32,6 +32,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -159,7 +160,7 @@ public class BeeModule extends AbstractModule {
 	}
 
 	public static boolean isWaxedMarker(Display display) {
-		return display.getType() == EntityType.BLOCK_DISPLAY && display.getCustomName() != null &&
+		return display.getType() == EntityTypes.BLOCK_DISPLAY && display.getCustomName() != null &&
 				display.getCustomName().getString().equals(WAXED_MARKER_NAME);
 	}
 
@@ -197,7 +198,7 @@ public class BeeModule extends AbstractModule {
 			if (!beekeeperProfessions().contains(v.getVillagerData().profession().value())) {
 				return;
 			}
-		} else if (villager.getType() == EntityType.WANDERING_TRADER) {
+		} else if (villager.getType() == EntityTypes.WANDERING_TRADER) {
 			if (!beekeeperProfessions().isEmpty()) {
 				return;
 			}

@@ -9,7 +9,6 @@
     }
   ],
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "fruitfulfun:lime_sapling",
     "fruitfulfun:citron_sapling"

@@ -14,7 +14,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntitySpawnRequest;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.player.Player;
@@ -101,7 +103,7 @@ public class HauntingManager {
 			EntityType.create(
 							TagValueInput.create(reporter.forChild(() -> ".huanted"), level.registryAccess(), storedBee),
 							level,
-							EntitySpawnReason.LOAD)
+							new EntitySpawnRequest(EntitySpawnReason.LOAD, false))
 					.ifPresent(entity -> {
 						entity.setPos(player.getX(), player.getY() + 0.7F, player.getZ());
 						addNegativeEffects((LivingEntity) entity);
@@ -131,7 +133,7 @@ public class HauntingManager {
 	}
 
 	public void performPinkSkill() {
-		if (advancementCounter == 0 && target != null && target.getType() == EntityType.RAVAGER) {
+		if (advancementCounter == 0 && target != null && target.getType() == EntityTypes.RAVAGER) {
 			advancementCounter = 1;
 		}
 	}

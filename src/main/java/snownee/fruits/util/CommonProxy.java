@@ -67,7 +67,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.AbstractCandleBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.EmptyLevelChunk;
@@ -241,14 +241,14 @@ public class CommonProxy implements ModInitializer {
 		addFeature("tangerine");
 		addFeature("lime");
 
-		BlockEntityType.SHELF.addValidBlock(CoreModule.CITRUS_SHELF.getOrCreate());
-		BlockEntityType.SHELF.addValidBlock(CherryModule.REDLOVE_SHELF.getOrCreate());
-		BlockEntityType.SIGN.addValidBlock(CoreModule.CITRUS_SIGN.getOrCreate());
-		BlockEntityType.SIGN.addValidBlock(CherryModule.REDLOVE_SIGN.getOrCreate());
-		BlockEntityType.HANGING_SIGN.addValidBlock(CoreModule.CITRUS_WALL_HANGING_SIGN.getOrCreate());
-		BlockEntityType.HANGING_SIGN.addValidBlock(CherryModule.REDLOVE_WALL_HANGING_SIGN.getOrCreate());
+		BlockEntityTypes.SHELF.addValidBlock(CoreModule.CITRUS_SHELF.getOrCreate());
+		BlockEntityTypes.SHELF.addValidBlock(CherryModule.REDLOVE_SHELF.getOrCreate());
+		BlockEntityTypes.SIGN.addValidBlock(CoreModule.CITRUS_SIGN.getOrCreate());
+		BlockEntityTypes.SIGN.addValidBlock(CherryModule.REDLOVE_SIGN.getOrCreate());
+		BlockEntityTypes.HANGING_SIGN.addValidBlock(CoreModule.CITRUS_WALL_HANGING_SIGN.getOrCreate());
+		BlockEntityTypes.HANGING_SIGN.addValidBlock(CherryModule.REDLOVE_WALL_HANGING_SIGN.getOrCreate());
 		if (Hooks.gadget) {
-			BlockEntityType.BREWING_STAND.addValidBlock(GadgetModule.BREWER.getOrCreate());
+			BlockEntityTypes.BREWING_STAND.addValidBlock(GadgetModule.BREWER.getOrCreate());
 		}
 
 		ServerLevelEvents.LOAD.register((server, world) -> {

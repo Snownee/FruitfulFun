@@ -1,9 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "group": "hanging_sign",
+  "group": "wooden_hanging_sign",
   "key": {
-    "#": "fruitfulfun:stripped_redlove_log",
+    "#": "fruitfulfun:stripped_citrus_log",
     "X": "minecraft:iron_chain"
   },
   "pattern": [

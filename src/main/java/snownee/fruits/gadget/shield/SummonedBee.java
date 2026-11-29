@@ -61,6 +61,7 @@ public class SummonedBee extends Bee implements TraceableEntity {
 	public SummonedBee(EntityType<? extends SummonedBee> entityType, Level level) {
 		super(entityType, level);
 		setNoGravity(true);
+		setBaby(true);
 	}
 
 	@Override
@@ -132,11 +133,6 @@ public class SummonedBee extends Bee implements TraceableEntity {
 
 	@Override
 	public boolean isAngry() {
-		return true;
-	}
-
-	@Override
-	public boolean isBaby() {
 		return true;
 	}
 

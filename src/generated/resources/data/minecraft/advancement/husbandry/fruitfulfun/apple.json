@@ -8,8 +8,8 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "minecraft:villager",
-              "flags": {
+              "minecraft:entity_type": "minecraft:villager",
+              "minecraft:flags": {
                 "is_baby": true
               }
             }

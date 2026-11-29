@@ -6,7 +6,6 @@ import static snownee.fruits.CoreModule.CITRUS_CHEST_BOAT;
 import static snownee.fruits.CoreModule.CITRUS_DOOR;
 import static snownee.fruits.CoreModule.CITRUS_FENCE;
 import static snownee.fruits.CoreModule.CITRUS_FENCE_GATE;
-import static snownee.fruits.CoreModule.CITRUS_HANGING_SIGN_ITEM;
 import static snownee.fruits.CoreModule.CITRUS_LOG;
 import static snownee.fruits.CoreModule.CITRUS_PLANKS;
 import static snownee.fruits.CoreModule.CITRUS_PRESSURE_PLATE;
@@ -29,7 +28,6 @@ import static snownee.fruits.cherry.CherryModule.REDLOVE_CHEST_BOAT;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_DOOR;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_FENCE;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_FENCE_GATE;
-import static snownee.fruits.cherry.CherryModule.REDLOVE_HANGING_SIGN_ITEM;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_LOG;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_PLANKS;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_PRESSURE_PLATE;
@@ -91,6 +89,8 @@ public class FFRecipes extends FabricRecipeProvider {
 			.fenceGate(CITRUS_FENCE_GATE.get())
 			.pressurePlate(CITRUS_PRESSURE_PLATE.get())
 			.sign(CITRUS_SIGN.get(), CITRUS_WALL_SIGN.get())
+			.hangingSign(CoreModule.CITRUS_HANGING_SIGN.get(), CoreModule.CITRUS_WALL_HANGING_SIGN.get())
+			.strippedLog(STRIPPED_CITRUS_LOG.get())
 			.slab(CITRUS_SLAB.get())
 			.stairs(CITRUS_STAIRS.get())
 			.door(CITRUS_DOOR.get())
@@ -104,6 +104,8 @@ public class FFRecipes extends FabricRecipeProvider {
 			.fenceGate(REDLOVE_FENCE_GATE.get())
 			.pressurePlate(REDLOVE_PRESSURE_PLATE.get())
 			.sign(REDLOVE_SIGN.get(), REDLOVE_WALL_SIGN.get())
+			.hangingSign(CherryModule.REDLOVE_HANGING_SIGN.get(), CherryModule.REDLOVE_WALL_HANGING_SIGN.get())
+			.strippedLog(STRIPPED_REDLOVE_LOG.get())
 			.slab(REDLOVE_SLAB.get())
 			.stairs(REDLOVE_STAIRS.get())
 			.door(REDLOVE_DOOR.get())
@@ -121,7 +123,7 @@ public class FFRecipes extends FabricRecipeProvider {
 		return new RecipeProvider(registries, output) {
 			@Override
 			public void buildRecipes() {
-				oneToOneConversionRecipe(Items.PINK_DYE, CherryModule.PEACH_PINK_PETALS.get().asItem(), "pink_dye");
+				oneToOneConversionRecipe(Items.DYE.pink(), CherryModule.PEACH_PINK_PETALS.get().asItem(), "pink_dye");
 				generateRecipes(CITRUS_FAMILY, FeatureFlagSet.of(FeatureFlags.VANILLA));
 				generateRecipes(REDLOVE_FAMILY, FeatureFlagSet.of(FeatureFlags.VANILLA));
 				oneToOneConversionRecipe(REDLOVE_SLIDING_DOOR.get(), REDLOVE_DOOR.get(), null);
@@ -136,8 +138,6 @@ public class FFRecipes extends FabricRecipeProvider {
 				woodenBoat(REDLOVE_BOAT.get(), REDLOVE_PLANKS.get());
 				chestBoat(CITRUS_CHEST_BOAT.get(), CITRUS_BOAT.get());
 				chestBoat(REDLOVE_CHEST_BOAT.get(), REDLOVE_BOAT.get());
-				hangingSign(CITRUS_HANGING_SIGN_ITEM.get(), STRIPPED_REDLOVE_LOG.get());
-				hangingSign(REDLOVE_HANGING_SIGN_ITEM.get(), STRIPPED_CITRUS_LOG.get());
 				shelf(CITRUS_SHELF.get(), STRIPPED_CITRUS_LOG.get());
 				shelf(REDLOVE_SHELF.get(), STRIPPED_REDLOVE_LOG.get());
 				flowerCrown(output, CosmeticModule.CHERRY_CROWN.get(), Items.CHERRY_LEAVES);
@@ -159,7 +159,7 @@ public class FFRecipes extends FabricRecipeProvider {
 						.pattern("C C")
 						.define('P', CoreModule.CITRUS_PLANKS.get())
 						.define('C', Items.COPPER_INGOT)
-						.define('B', Items.BLACK_CONCRETE)
+						.define('B', Items.CONCRETE.black())
 						.unlockedBy("has_copper", has(Items.COPPER_INGOT))
 						.save(output);
 

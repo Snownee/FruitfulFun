@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:smithing_recipe",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:peace_candle"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

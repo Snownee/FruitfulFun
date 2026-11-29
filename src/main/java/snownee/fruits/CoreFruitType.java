@@ -31,13 +31,19 @@ public class CoreFruitType extends FruitType {
 	}
 
 	@Override
-	public void makeFeatures(Identifier id, boolean worldgen, BiConsumer<Identifier, TreeConfiguration> exporter) {
-		exporter.accept(id, treeBuilder(false, worldgen).build());
-		exporter.accept(id.withSuffix("_fancy"), treeBuilder(true, worldgen).build());
-		exporter.accept(id.withSuffix("_bees"), treeBuilder(false, worldgen).decorators(List.of(new BeehiveDecorator(0.05f))).build());
+	public void makeFeatures(
+			Identifier id,
+			boolean worldgen,
+			BlockStateProvider belowTrunk,
+			BiConsumer<Identifier, TreeConfiguration> exporter) {
+		exporter.accept(id, treeBuilder(false, worldgen, belowTrunk).build());
+		exporter.accept(id.withSuffix("_fancy"), treeBuilder(true, worldgen, belowTrunk).build());
+		exporter.accept(
+				id.withSuffix("_bees"),
+				treeBuilder(false, worldgen, belowTrunk).decorators(List.of(new BeehiveDecorator(0.05f))).build());
 	}
 
-	protected TreeConfiguration.TreeConfigurationBuilder treeBuilder(boolean fancy, boolean worldgen) {
+	protected TreeConfiguration.TreeConfigurationBuilder treeBuilder(boolean fancy, boolean worldgen, BlockStateProvider belowTrunk) {
 		FoliagePlacer foliagePlacer;
 		if (fancy) {
 			foliagePlacer = new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 3);
@@ -55,7 +61,8 @@ public class CoreFruitType extends FruitType {
 				trunkPlacer,
 				BlockStateProvider.simple(leaves.get()),
 				new Fruitify(foliagePlacer, worldgen),
-				new TwoLayersFeatureSize(1, 0, 1)
+				new TwoLayersFeatureSize(1, 0, 1),
+				belowTrunk
 		).ignoreVines();
 	}
 }

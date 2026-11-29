@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:smithing_recipe",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:ender_candle"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

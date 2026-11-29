@@ -1,10 +1,5 @@
 {
   "type": "modonomicon:spotlight",
-  "associated_items": [
-    {
-      "id": "fruitfulfun:buzzy_crafter"
-    }
-  ],
   "condition": {
     "type": "modonomicon:none"
   },

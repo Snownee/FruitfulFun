@@ -76,14 +76,6 @@ public class FFModels extends FabricModelProvider {
 				.wood(CherryModule.REDLOVE_WOOD.get());
 		generators.woodProvider(CherryModule.STRIPPED_REDLOVE_LOG.get()).logWithHorizontal(CherryModule.STRIPPED_REDLOVE_LOG.get()).wood(
 				CherryModule.STRIPPED_REDLOVE_WOOD.get());
-		generators.createHangingSign(
-				CoreModule.STRIPPED_CITRUS_LOG.get(),
-				CoreModule.CITRUS_HANGING_SIGN.get(),
-				CoreModule.CITRUS_WALL_HANGING_SIGN.get());
-		generators.createHangingSign(
-				CherryModule.STRIPPED_REDLOVE_LOG.get(),
-				CherryModule.REDLOVE_HANGING_SIGN.get(),
-				CherryModule.REDLOVE_WALL_HANGING_SIGN.get());
 		generators.createShelf(CoreModule.CITRUS_SHELF.get(), CoreModule.STRIPPED_CITRUS_LOG.get());
 		generators.createShelf(CherryModule.REDLOVE_SHELF.get(), CherryModule.STRIPPED_REDLOVE_LOG.get());
 

@@ -9,7 +9,6 @@
     }
   ],
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "minecraft:cherry_sapling",
     "minecraft:pink_petals"
