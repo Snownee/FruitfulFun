@@ -1,5 +1,10 @@
 {
   "type": "modonomicon:smithing_recipe",
+  "associated_items": [
+    {
+      "id": "fruitfulfun:wandering_trader_candle"
+    }
+  ],
   "condition": {
     "type": "modonomicon:none"
   },

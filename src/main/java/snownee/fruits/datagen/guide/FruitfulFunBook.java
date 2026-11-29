@@ -5,6 +5,7 @@ import com.klikli_dev.modonomicon.api.datagen.book.BookModel;
 import com.klikli_dev.modonomicon.book.BookDisplayMode;
 
 import snownee.fruits.FruitfulFun;
+import snownee.fruits.guide.GuideModule;
 
 public class FruitfulFunBook extends SingleBookSubProvider {
 
@@ -21,6 +22,7 @@ public class FruitfulFunBook extends SingleBookSubProvider {
 				.withShowRecentlyUnlocked(false)
 				.withDefaultAllowPageSplit(true)
 				.withDefaultAutoScale(false)
+				.withAssociatedItemBadge(GuideModule.GUIDE)
 				.withTheme(theme -> theme
 						.withId(modLoc("theme"))
 						.withLayout(layout -> layout

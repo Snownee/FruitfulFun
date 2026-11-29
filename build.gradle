@@ -141,7 +141,7 @@ dependencies {
         exclude(group: "net.fabricmc")
     }
 
-    implementation("com.klikli_dev:modonomicon-26.1.2-neoforge:2.9.0") { transitive = false }
+    implementation("com.klikli_dev:modonomicon-26.1.2-neoforge:2.16.0") { transitive = false }
 
     // Exclude the Fabric Kiwi/Lychee kept in libs for the Fabric branch; NeoForge uses the maven artifacts.
     implementation fileTree(dir: "libs", include: ["*.jar"], exclude: ["Kiwi-*Fabric*.jar", "Lychee-*Fabric*.jar"])
@@ -192,10 +192,8 @@ jar {
     }
 }
 
-apply from: 'gradle/packsquash.gradle'
-
 publishMods {
-    file = project.optimizedJarFile
+    file = jar.archiveFile
     changelog = file('CHANGELOG.md').exists() ? file('CHANGELOG.md').text : ''
     type = ['release': STABLE, 'beta': BETA, 'alpha': ALPHA][release_type]
     modLoaders.add("neoforge")

@@ -88,6 +88,36 @@ item.fruitfulfun.vac_gun_casing: Mini-Vac Casing
 block.fruitfulfun.brewer.tip.shift: A brewing stand that dispenses products. After continuously brewing the same product, it provides a speed bonus of up to +100%%.
 block.fruitfulfun.market: Market Block
 
+gui.fruitfulfun.battle_table: Battle Table
+gui.fruitfulfun.battle_table.already_joined: You are already at another battle table.
+gui.fruitfulfun.battle_table.leave: Leave
+gui.fruitfulfun.battle_table.left: 'Left: %s'
+gui.fruitfulfun.battle_table.right: 'Right: %s'
+gui.fruitfulfun.battle_table.sit_left: Sit Left
+gui.fruitfulfun.battle_table.sit_right: Sit Right
+gui.fruitfulfun.battle_table.spectate: Spectate
+gui.fruitfulfun.battle_table.spectators: 'Spectators: %s'
+gui.fruitfulfun.battle_table.start: Start
+gui.fruitfulfun.battle_table.waiting_start: Waiting for left player
+gui.fruitfulfun.market: Market
+gui.fruitfulfun.market.cancel: Cancel
+gui.fruitfulfun.market.catalog: Order
+gui.fruitfulfun.market.confirm: Confirm
+gui.fruitfulfun.market.currency_entry: '%s = %s'
+gui.fruitfulfun.market.currency_info: 'Deposit currency into the market:'
+gui.fruitfulfun.market.empty: Nothing discovered yet
+gui.fruitfulfun.market.order_mode.off: 'Order: OFF'
+gui.fruitfulfun.market.order_mode.on: 'Order: ON'
+gui.fruitfulfun.market.total_price: 'Total: %s'
+gui.fruitfulfun.market.trend_down: '-%s%% vs yesterday'
+gui.fruitfulfun.market.trend_up: '+%s%% vs yesterday'
+gui.fruitfulfun.market.unit_price: 'Price: %s'
+command.fruitfulfun.market.sales.day: '%s days ago:'
+command.fruitfulfun.market.sales.disabled: Market sales statistics are disabled
+command.fruitfulfun.market.sales.empty: No sales records
+command.fruitfulfun.market.sales.item: '%s: %s'
+command.fruitfulfun.market.sales.total: 'Total sold in the last %s days: %s'
+
 recipeType.fruitfulfun.hybridizing: Bee Pollinating
 recipeType.fruitfulfun.dragon_ritual: Dragon Ritual
 postAction.fruitfulfun.transform_bees: Transform Bees Inside

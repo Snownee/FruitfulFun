@@ -27,9 +27,9 @@ c3bbd8db74775f8f6b1e5df5535223b30ce6da30 data/c/tags/item/tools/shield.json
 376569dbddc8613cdeea80ca46f353fccbec049c data/dehydration/tags/item/hydrating_drinks.json
 03160e2eeefeadae9651bc095354b6a99cbac756 data/farmersdelight/tags/item/cabinets/wooden.json
 c3bbd8db74775f8f6b1e5df5535223b30ce6da30 data/farmersdelight/tags/item/offhand_equipment.json
-e9968da093cf62a0dc9e9deb49e7cd85b958dc84 data/fruitfulfun/tags/item/bee_wearable.json
 0ac0ef7a2e783dfde56025e24bf0a1271323ea72 data/fruitfulfun/tags/item/citrus_logs.json
 0e0c0feb4a8835a0c65177a9d393fce230258d8d data/fruitfulfun/tags/item/gadget_token.json
+e9968da093cf62a0dc9e9deb49e7cd85b958dc84 data/fruitfulfun/tags/item/head_cosmetic.json
 d26dc07bee99857723898a2668a02ee0352edab4 data/fruitfulfun/tags/item/redlove_logs.json
 c8b884ed2c3b957c4e963008514a0cfdbe3a7b8d data/minecraft/tags/item/boats.json
 6b338e05d7f2f081af486bcc41e95ea96a6e877a data/minecraft/tags/item/bookshelf_books.json

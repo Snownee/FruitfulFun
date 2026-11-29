@@ -1,5 +1,10 @@
 {
   "type": "modonomicon:text",
+  "associated_items": [
+    {
+      "id": "minecraft:dragon_head"
+    }
+  ],
   "condition": {
     "type": "modonomicon:none"
   },

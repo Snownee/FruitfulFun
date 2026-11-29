@@ -63,7 +63,8 @@ public class RitualCategory extends IndexModeCategoryProvider {
 			page(
 					"intro", () -> BookTextPageModel.create()
 							.withTitle(context().pageTitle())
-							.withText(context().pageText()));
+							.withText(context().pageText())
+							.withAssociatedItem(Items.DRAGON_HEAD));
 			pageTitle("搭建阵型");
 			pageText(lines("""
 					要搭建仪式场所，你需要至少1个龙首、1块紫颂果派和12根任意的蜡烛。摆放方式如图所示。
