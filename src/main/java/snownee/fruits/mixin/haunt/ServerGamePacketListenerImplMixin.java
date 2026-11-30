@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
+import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
@@ -69,6 +70,13 @@ public class ServerGamePacketListenerImplMixin {
 		}
 	}
 
+	@Inject(method = "handleAttack", at = @At("HEAD"), cancellable = true)
+	private void handleAttack(ServerboundAttackPacket packet, CallbackInfo ci) {
+		if (Hooks.bee && FFPlayer.of(player).fruits$isHaunting()) {
+			ci.cancel();
+		}
+	}
+
 	@Inject(method = "handlePlayerCommand", at = @At("HEAD"), cancellable = true)
 	private void handlePlayerCommand(ServerboundPlayerCommandPacket packet, CallbackInfo ci) {
 		if (Hooks.bee && packet.getAction() == ServerboundPlayerCommandPacket.Action.OPEN_INVENTORY &&
@@ -85,8 +93,12 @@ public class ServerGamePacketListenerImplMixin {
 		if (!Hooks.bee || !FFPlayer.of(player).fruits$isHaunting()) {
 			return;
 		}
-		boolean hauntingNormalEntity = BeeModule.isHauntingNormalEntity(player, null);
-		if (!FFCommonConfig.hauntingInteraction && hauntingNormalEntity) {
+		if (!BeeModule.isHauntingNormalEntity(player, null)) {
+			// Haunting a ghost bee: leave the interaction to vanilla so that Fabric's UseEntityCallback
+			// can move the haunting to the clicked entity.
+			return;
+		}
+		if (!FFCommonConfig.hauntingInteraction) {
 			GhostFakePlayer fakePlayer = null;
 			try {
 				fakePlayer = GhostFakePlayer.getOrCreate(player);
