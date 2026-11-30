@@ -9,16 +9,18 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BrewingStandBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 
-public class BrewerBlock extends BrewingStandBlock {
-	public static final MapCodec<BrewingStandBlock> CODEC = simpleCodec(BrewerBlock::new);
+public class BrewerBlock extends BrewingStandBlock implements IKiwiBlock {
+	public static final MapCodec<BrewerBlock> CODEC = BlockCodecs.simpleCodec(BrewerBlock::new);
 
 	public BrewerBlock(Properties properties) {
 		super(properties);
 	}
 
 	@Override
-	public MapCodec<BrewingStandBlock> codec() {
+	public MapCodec<BrewerBlock> codec() {
 		return CODEC;
 	}
 

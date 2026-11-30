@@ -65,7 +65,7 @@ public abstract class LivingEntityMixin {
 				return;
 			}
 			LivingEntity self = (LivingEntity) (Object) this;
-			self.invulnerableTime = self.invulnerableTime / 2;
+			self.setInvulnerableTime(self.getInvulnerableTime() / 2);
 		}
 	}
 }

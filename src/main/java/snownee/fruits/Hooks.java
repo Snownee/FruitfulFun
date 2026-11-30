@@ -68,7 +68,6 @@ import snownee.fruits.cosmetic.Hats;
 import snownee.fruits.duck.FFBee;
 import snownee.fruits.duck.FFPlayer;
 import snownee.fruits.gadget.GadgetModule;
-import snownee.fruits.mixin.EntityAccess;
 import snownee.fruits.util.CommonProxy;
 import snownee.kiwi.loader.Platform;
 import snownee.kiwi.util.KUtil;
@@ -337,7 +336,7 @@ public final class Hooks {
 		for (int i : SURFACE_CHECKS) {
 			mutable.setY(pos.getY() - i);
 			//noinspection deprecation
-			if (level.getBlockState(mutable).blocksMotion()) {
+			if (level.getBlockState(mutable).isSolid()) {
 				return false;
 			}
 		}
@@ -389,7 +388,7 @@ public final class Hooks {
 	}
 
 	public static Vec3 calculateViewVector(Entity entity1, Entity entity2, float partialTicks) {
-		return ((EntityAccess) entity1).callCalculateViewVector(
+		return Entity.calculateViewVector(
 				Mth.clamp(entity1.getViewXRot(partialTicks) + entity2.getViewXRot(partialTicks), -90F, 90F),
 				entity1.getViewYRot(partialTicks) + entity2.getViewYRot(partialTicks));
 	}

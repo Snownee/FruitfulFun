@@ -26,7 +26,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:honey_pomelo_tea"
+        "recipes": "fruitfulfun:honey_pomelo_tea"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

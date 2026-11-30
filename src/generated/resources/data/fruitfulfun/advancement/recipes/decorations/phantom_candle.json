@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:phantom_candle"
+        "recipes": "fruitfulfun:phantom_candle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,13 +19,20 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import snownee.fruits.block.FruitLeavesBlock;
+import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 
-public class HangingFruitBlock extends HangingRootsBlock {
-	public static final MapCodec<HangingRootsBlock> CODEC = simpleCodec(HangingFruitBlock::new);
+public class HangingFruitBlock extends HangingRootsBlock implements IKiwiBlock {
+	public static final MapCodec<HangingFruitBlock> CODEC = BlockCodecs.simpleCodec(HangingFruitBlock::new);
 	protected static final VoxelShape SHAPE = Block.box(3, 5, 3, 13, 15, 13);
 
 	public HangingFruitBlock(Properties builder) {
 		super(builder);
+	}
+
+	@Override
+	public MapCodec<HangingFruitBlock> codec() {
+		return CODEC;
 	}
 
 	@Override
@@ -60,13 +67,9 @@ public class HangingFruitBlock extends HangingRootsBlock {
 	@Override
 	public void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
 		BlockPos blockPos = blockHitResult.getBlockPos();
-		if (level instanceof ServerLevel serverLevel && projectile.mayInteract(serverLevel, blockPos) && projectile.mayBreak(serverLevel)) {
+		if (level instanceof ServerLevel serverLevel && projectile.mayInteract(serverLevel, blockPos) && projectile.mayBreak(serverLevel, blockPos)) {
 			level.destroyBlock(blockPos, true, projectile);
 		}
 	}
 
-	@Override
-	public MapCodec<HangingRootsBlock> codec() {
-		return CODEC;
-	}
 }

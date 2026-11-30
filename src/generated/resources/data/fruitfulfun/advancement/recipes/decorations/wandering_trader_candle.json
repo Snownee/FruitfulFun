@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:wandering_trader_candle"
+        "recipes": "fruitfulfun:wandering_trader_candle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

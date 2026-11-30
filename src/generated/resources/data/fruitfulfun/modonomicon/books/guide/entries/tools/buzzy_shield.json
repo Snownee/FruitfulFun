@@ -15,6 +15,9 @@
     "id": "fruitfulfun:buzzy_shield"
   },
   "id": "fruitfulfun:tools/buzzy_shield",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.tools.buzzy_shield.name",
   "sort_number": 1,
   "x": 0,

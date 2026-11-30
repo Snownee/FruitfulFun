@@ -15,6 +15,9 @@
     "id": "fruitfulfun:rain_detector"
   },
   "id": "fruitfulfun:tools/rain_detector",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.tools.rain_detector.name",
   "sort_number": 4,
   "x": 0,

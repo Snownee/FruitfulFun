@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:snowflake_banner_pattern"
+        "recipes": "fruitfulfun:snowflake_banner_pattern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

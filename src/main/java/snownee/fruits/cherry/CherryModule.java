@@ -9,10 +9,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
@@ -50,6 +50,7 @@ import snownee.fruits.block.FruitLeavesBlock;
 import snownee.fruits.block.SlidingDoorBlock;
 import snownee.fruits.cherry.block.CherryLeavesBlock;
 import snownee.fruits.cherry.item.RedloveItem;
+import snownee.fruits.util.FFRegistrations;
 import snownee.kiwi.AbstractModule;
 import snownee.kiwi.BlockObject;
 import snownee.kiwi.Categories;
@@ -91,10 +92,9 @@ public class CherryModule extends AbstractModule {
 			() -> Blocks.CHERRY_WALL_SIGN);
 	@Name("redlove_sign")
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_hanging_sign")
-	public static final ItemObject<Item> REDLOVE_SIGN_ITEM = item($ -> new SignItem(
+	public static final ItemObject<Item> REDLOVE_SIGN_ITEM = item($ -> new BlockItem(
 			REDLOVE_SIGN.get(),
-			REDLOVE_WALL_SIGN.get(),
-			$.stacksTo(16)));
+			$.stacksTo(16).signText()));
 	@NoItem
 	public static final BlockObject<Block> REDLOVE_HANGING_SIGN = block(
 			$ -> new CeilingHangingSignBlock(REDLOVE_WOOD_TYPE, $),
@@ -156,7 +156,7 @@ public class CherryModule extends AbstractModule {
 					$.mapColor(MapColor.CRIMSON_NYLIUM)),
 			() -> Blocks.CHERRY_LEAVES);
 	@Category(value = Categories.NATURAL_BLOCKS, after = "pink_petals")
-	public static final BlockObject<FlowerBedBlock> PEACH_PINK_PETALS = block(FlowerBedBlock::new, () -> Blocks.PINK_PETALS);
+	public static final BlockObject<FlowerBedBlock> PEACH_PINK_PETALS = block($ -> new FlowerBedBlock($, 4), () -> Blocks.PINK_PETALS);
 	@Category(value = Categories.NATURAL_BLOCKS, after = "cherry_sapling")
 	public static final BlockObject<SaplingBlock> CHERRY_SAPLING = block(
 			$ -> new SaplingBlock(
@@ -201,10 +201,10 @@ public class CherryModule extends AbstractModule {
 		event.enqueueWork(() -> {
 			BlockSetType.register(REDLOVE_SET_TYPE);
 
-			Platform.registerAxeConversion(REDLOVE_LOG.get(), STRIPPED_REDLOVE_LOG.get());
-			Platform.registerAxeConversion(REDLOVE_WOOD.get(), STRIPPED_REDLOVE_WOOD.get());
+			FFRegistrations.registerAxeConversion(REDLOVE_LOG.get(), STRIPPED_REDLOVE_LOG.get());
+			FFRegistrations.registerAxeConversion(REDLOVE_WOOD.get(), STRIPPED_REDLOVE_WOOD.get());
 
-			Platform.registerCompostable(0.3F, PEACH_PINK_PETALS.get());
+			FFRegistrations.registerCompostable(0.3F, PEACH_PINK_PETALS.get());
 			Platform.setFireInfo(PEACH_PINK_PETALS.get(), 60, 100);
 
 			DispenserBlock.registerBehavior(REDLOVE_BOAT.get(), new BoatDispenseItemBehavior(FFBoats.REDLOVE_BOAT.get()));

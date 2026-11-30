@@ -27,6 +27,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Instrument;
@@ -34,7 +35,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.item.trading.ItemCost;
@@ -74,6 +74,7 @@ import snownee.fruits.ritual.BeehiveIngredient;
 import snownee.fruits.ritual.CollectDragonBreathDispenseBehavior;
 import snownee.fruits.util.CommonProxy;
 import snownee.fruits.util.ExtinguishFireConsumeEffect;
+import snownee.fruits.util.FFRegistrations;
 import snownee.kiwi.AbstractModule;
 import snownee.kiwi.BlockObject;
 import snownee.kiwi.Categories;
@@ -104,10 +105,9 @@ public final class CoreModule extends AbstractModule {
 			() -> Blocks.OAK_WALL_SIGN);
 	@Name("citrus_sign")
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_hanging_sign")
-	public static final ItemObject<Item> CITRUS_SIGN_ITEM = item($ -> new SignItem(
+	public static final ItemObject<Item> CITRUS_SIGN_ITEM = item($ -> new BlockItem(
 			CITRUS_SIGN.get(),
-			CITRUS_WALL_SIGN.get(),
-			$.stacksTo(16)));
+			$.stacksTo(16).signText()));
 	@NoItem
 	public static final BlockObject<Block> CITRUS_HANGING_SIGN = block(
 			$ -> new CeilingHangingSignBlock(CITRUS_WOOD_TYPE, $),
@@ -310,8 +310,8 @@ public final class CoreModule extends AbstractModule {
 		event.enqueueWork(() -> {
 			BlockSetType.register(CITRUS_SET_TYPE);
 
-			Platform.registerAxeConversion(CITRUS_LOG.get(), STRIPPED_CITRUS_LOG.get());
-			Platform.registerAxeConversion(CITRUS_WOOD.get(), STRIPPED_CITRUS_WOOD.get());
+			FFRegistrations.registerAxeConversion(CITRUS_LOG.get(), STRIPPED_CITRUS_LOG.get());
+			FFRegistrations.registerAxeConversion(CITRUS_WOOD.get(), STRIPPED_CITRUS_WOOD.get());
 			for (Holder<FruitType> holder : FFRegistries.FRUIT_TYPE.asHolderIdMap()) {
 				Identifier id = holder.unwrapKey().orElseThrow().identifier();
 				FruitType type = holder.value();
@@ -321,11 +321,11 @@ public final class CoreModule extends AbstractModule {
 				if (!Hooks.neoforge) {
 					PoiTypes.registerBlockStates(type.poiType, type.poiType.value().matchingStates());
 				}
-				Platform.registerCompostable(0.5f, type.fruit.get());
-				Platform.registerCompostable(0.3f, type.leaves.get());
-				Platform.registerCompostable(0.3f, type.sapling.get());
+				FFRegistrations.registerCompostable(0.5f, type.fruit.get());
+				FFRegistrations.registerCompostable(0.3f, type.leaves.get());
+				FFRegistrations.registerCompostable(0.3f, type.sapling.get());
 				Platform.registerVillagerCompostable(type.fruit.get());
-				Platform.registerVillagerFood(type.fruit.get(), 1);
+				FFRegistrations.registerVillagerFood(type.fruit.get(), 1);
 			}
 
 			KiwiModules.get()

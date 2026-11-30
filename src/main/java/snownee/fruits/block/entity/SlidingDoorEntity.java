@@ -172,7 +172,10 @@ public class SlidingDoorEntity extends Entity {
 		entityData.set(DATA_ID_SAVED_PROGRESS, progress);
 		input.read("open", Codec.BOOL).ifPresent(this::setOpen);
 		input.read("doorPos", BlockPos.CODEC).ifPresent(this::setDoorPos);
-		input.read("bottomState", BlockState.CODEC).ifPresent(this::setBottomState);
+		input.read("bottomState", Codec.either(BlockState.CODEC, BlockState.FULL_CODEC)).ifPresent(either -> {
+			either.ifLeft(this::setBottomState);
+			either.ifRight(this::setBottomState);
+		});
 	}
 
 	@Override
@@ -249,7 +252,7 @@ public class SlidingDoorEntity extends Entity {
 
 	@Override
 	public PushReaction getPistonPushReaction() {
-		return PushReaction.IGNORE;
+		return PushReaction.IGNORE_ENTITY;
 	}
 
 	@Override

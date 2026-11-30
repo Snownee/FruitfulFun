@@ -56,9 +56,9 @@ import snownee.kiwi.AbstractModule;
 import snownee.kiwi.KiwiGO;
 import snownee.kiwi.KiwiModule;
 import snownee.kiwi.loader.event.InitEvent;
+import snownee.lychee.LycheeLootContextParamSets;
 import snownee.lychee.LootContextKeys;
 import snownee.lychee.RecipeTypes;
-import snownee.lychee.mixin.LootContextParamSetsAccess;
 import snownee.lychee.util.recipe.LycheeRecipeType;
 
 @KiwiModule(value = "ritual", dependencies = "@food")
@@ -67,8 +67,7 @@ public class RitualModule extends AbstractModule {
 	@KiwiModule.Name("dragon_ritual")
 	public static final KiwiGO<LycheeRecipeType<DragonRitualRecipe>> RECIPE_TYPE = go(() -> new LycheeRecipeType<>(
 			"fruitfulfun:dragon_ritual",
-			DragonRitualRecipe.class,
-			null));
+			DragonRitualRecipe.class, LycheeLootContextParamSets.BLOCK_INTERACTION));
 	@KiwiModule.Name("dragon_ritual")
 	public static final KiwiGO<RecipeSerializer<DragonRitualRecipe>> RECIPE_SERIALIZER = go(() -> new RecipeSerializer<>(
 			DragonRitualRecipe.CODEC,
@@ -97,12 +96,6 @@ public class RitualModule extends AbstractModule {
 
 	public RitualModule() {
 		Hooks.ritual = true;
-		LootContextParamSetsAccess.callRegister(
-				"fruitfulfun:dragon_ritual", $ -> {
-					$.required(LootContextParams.ORIGIN)
-							.required(LootContextParams.THIS_ENTITY)
-							.required(LootContextKeys.BLOCK_POS);
-				});
 	}
 
 	@Override

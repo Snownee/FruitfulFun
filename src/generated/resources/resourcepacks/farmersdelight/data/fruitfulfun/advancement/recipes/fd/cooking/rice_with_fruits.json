@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:fd/cooking/rice_with_fruits"
+        "recipes": "fruitfulfun:fd/cooking/rice_with_fruits"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

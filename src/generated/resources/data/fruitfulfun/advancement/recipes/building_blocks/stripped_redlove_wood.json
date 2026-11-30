@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:stripped_redlove_wood"
+        "recipes": "fruitfulfun:stripped_redlove_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

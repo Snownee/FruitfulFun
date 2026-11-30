@@ -36,13 +36,19 @@ import net.minecraft.world.ticks.ContainerSingleItem;
 import snownee.fruits.gadget.BuzzyPowerType;
 import snownee.fruits.gadget.GadgetModule;
 import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 import snownee.kiwi.item.ModBlockItem;
 
 public class BuzzyCrafterBlock extends BeehiveBlock implements IKiwiBlock {
-	public static final MapCodec<BeehiveBlock> CODEC = simpleCodec(BuzzyCrafterBlock::new);
+	public static final MapCodec<BuzzyCrafterBlock> CODEC = BlockCodecs.simpleCodec(BuzzyCrafterBlock::new);
 
 	public BuzzyCrafterBlock(Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	public MapCodec<BuzzyCrafterBlock> codec() {
+		return CODEC;
 	}
 
 	@Override
@@ -236,8 +242,4 @@ public class BuzzyCrafterBlock extends BeehiveBlock implements IKiwiBlock {
 						.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 	}
 
-	@Override
-	public MapCodec<BeehiveBlock> codec() {
-		return CODEC;
-	}
 }

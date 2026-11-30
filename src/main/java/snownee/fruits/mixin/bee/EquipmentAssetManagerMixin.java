@@ -55,7 +55,7 @@ public class EquipmentAssetManagerMixin {
 		layers.putAll(info.layers());
 		layers.put(EquipmentClientInfo.LayerType.FRUITFULFUN_BEE_SADDLE, list.build());
 		equipmentAssets.putAll(this.equipmentAssets);
-		equipmentAssets.put(EquipmentAssets.SADDLE, new EquipmentClientInfo(layers.buildKeepingLast()));
+		equipmentAssets.put(EquipmentAssets.SADDLE, new EquipmentClientInfo(layers.buildKeepingLast(), info.trimOverrides()));
 		this.equipmentAssets = equipmentAssets.buildKeepingLast();
 	}
 }

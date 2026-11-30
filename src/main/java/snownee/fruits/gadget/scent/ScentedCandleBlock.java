@@ -41,13 +41,13 @@ import snownee.fruits.gadget.BuzzyPowerType;
 import snownee.fruits.gadget.GadgetModule;
 import snownee.fruits.gadget.crafter.BuzzyCrafterBlockEntity;
 import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 
 public class ScentedCandleBlock extends CandleBlock implements EntityBlock, IKiwiBlock {
 	public static final MapCodec<ScentedCandleBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-					FFRegistries.SCENT_TYPE.byNameCodec()
-							.fieldOf("scent")
-							.forGetter(e -> e.type), propertiesCodec())
-			.apply(i, ScentedCandleBlock::new));
+			FFRegistries.SCENT_TYPE.byNameCodec().fieldOf("scent").forGetter(e -> e.type),
+			BlockCodecs.propertiesCodec()
+	).apply(i, ScentedCandleBlock::new));
 	public final ScentType type;
 
 	public ScentedCandleBlock(ScentType type, Properties properties) {
@@ -55,10 +55,9 @@ public class ScentedCandleBlock extends CandleBlock implements EntityBlock, IKiw
 		this.type = type;
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
-	public MapCodec<CandleBlock> codec() {
-		return (MapCodec<CandleBlock>) (Object) CODEC;
+	public MapCodec<ScentedCandleBlock> codec() {
+		return CODEC;
 	}
 
 	@Override

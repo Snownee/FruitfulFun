@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
@@ -69,7 +70,7 @@ public class MinecraftMixin {
 		}
 		CClickCrafterPacket.send(hit);
 		if (player.isCreative()) {
-			player.swing(InteractionHand.MAIN_HAND);
+			player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
 			missTime = 10;
 			Objects.requireNonNull(gameMode).stopDestroyBlock();
 			cir.setReturnValue(false);

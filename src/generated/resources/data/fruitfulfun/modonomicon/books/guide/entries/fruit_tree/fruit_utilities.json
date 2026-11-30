@@ -14,6 +14,9 @@
     "id": "fruitfulfun:redlove"
   },
   "id": "fruitfulfun:fruit_tree/fruit_utilities",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.fruit_tree.fruit_utilities.name",
   "sort_number": 3,
   "x": 0,

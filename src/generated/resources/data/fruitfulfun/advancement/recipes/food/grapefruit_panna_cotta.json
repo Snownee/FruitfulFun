@@ -26,7 +26,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:grapefruit_panna_cotta"
+        "recipes": "fruitfulfun:grapefruit_panna_cotta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

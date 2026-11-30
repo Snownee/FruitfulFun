@@ -15,6 +15,9 @@
     "id": "minecraft:bell"
   },
   "id": "fruitfulfun:beekeeping/haunting",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.beekeeping.haunting.name",
   "sort_number": 3,
   "x": 0,

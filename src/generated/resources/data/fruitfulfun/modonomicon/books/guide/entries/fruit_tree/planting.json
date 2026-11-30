@@ -14,6 +14,9 @@
     "id": "fruitfulfun:apple_sapling"
   },
   "id": "fruitfulfun:fruit_tree/planting",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.fruit_tree.planting.name",
   "sort_number": 1,
   "x": 0,

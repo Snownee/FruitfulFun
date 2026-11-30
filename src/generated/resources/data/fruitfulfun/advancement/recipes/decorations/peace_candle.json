@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:peace_candle"
+        "recipes": "fruitfulfun:peace_candle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

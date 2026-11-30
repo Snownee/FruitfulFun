@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:guide"
+        "recipes": "fruitfulfun:guide"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

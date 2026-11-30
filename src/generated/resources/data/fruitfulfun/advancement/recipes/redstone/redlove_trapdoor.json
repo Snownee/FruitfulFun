@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:redlove_trapdoor"
+        "recipes": "fruitfulfun:redlove_trapdoor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

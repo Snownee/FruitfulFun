@@ -68,29 +68,28 @@ public class CherryLeavesBlock extends FruitLeavesBlock {
 	}
 
 	@Override
-	protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState blockState) {
-		super.spawnDestroyParticles(level, player, pos, blockState);
-		spawnDestroyParticles(level, player, pos, particleType);
+	public void spawnDestroyParticles(Level level, BlockPos pos, BlockState blockState) {
+		super.spawnDestroyParticles(level, pos, blockState);
+		spawnDestroyParticles(level, pos, particleType);
 	}
 
-	public static void spawnDestroyParticles(Level level, Player player, BlockPos pos, ParticleOptions particleType) {
-		if (level.isClientSide() && FFClientConfig.cherryParticle == FFClientConfig.CherryParticleOption.Modded && pos.distToCenterSqr(
-				player.position()) < 81) {
-			int times = Mth.randomBetweenInclusive(level.getRandom(), 6, 12);
-			for (int i = 0; i < times; ++i) {
-				double x = level.getRandom().nextGaussian() * 0.3D;
-				double y = level.getRandom().nextGaussian() * 0.3D;
-				double z = level.getRandom().nextGaussian() * 0.3D;
-				x += pos.getX() + .5;
-				y += pos.getY() + .5;
-				z += pos.getZ() + .5;
-				level.addParticle(particleType, x, y, z, 0, 0, 0);
-			}
+	public static void spawnDestroyParticles(Level level, BlockPos pos, ParticleOptions particleType) {
+		if (!level.isClientSide() || FFClientConfig.cherryParticle != FFClientConfig.CherryParticleOption.Modded) {
+			return;
 		}
-	}
-
-	@Override
-	public void spawnFallingLeavesParticle(Level level, BlockPos pos, RandomSource random) {
-
+		Player player = level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 9, false);
+		if (player == null) {
+			return;
+		}
+		int times = Mth.randomBetweenInclusive(level.getRandom(), 6, 12);
+		for (int i = 0; i < times; ++i) {
+			double x = level.getRandom().nextGaussian() * 0.3D;
+			double y = level.getRandom().nextGaussian() * 0.3D;
+			double z = level.getRandom().nextGaussian() * 0.3D;
+			x += pos.getX() + .5;
+			y += pos.getY() + .5;
+			z += pos.getZ() + .5;
+			level.addParticle(particleType, x, y, z, 0, 0, 0);
+		}
 	}
 }

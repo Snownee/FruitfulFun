@@ -15,6 +15,9 @@
     "id": "fruitfulfun:pomegranate_sapling"
   },
   "id": "fruitfulfun:fruit_tree/hybridizing",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.fruit_tree.hybridizing.name",
   "sort_number": 2,
   "x": 0,

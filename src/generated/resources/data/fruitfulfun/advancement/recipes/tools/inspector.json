@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:inspector"
+        "recipes": "fruitfulfun:inspector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

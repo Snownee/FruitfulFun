@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:cherry_crown"
+        "recipes": "fruitfulfun:cherry_crown"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

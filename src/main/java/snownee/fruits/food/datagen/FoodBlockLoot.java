@@ -11,7 +11,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EntryGroup;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.food.FeastBlock;
 import snownee.fruits.food.FoodModule;
@@ -25,16 +25,15 @@ public class FoodBlockLoot extends KiwiBlockLoot {
 
 	@Override
 	protected void addTables() {
-		handleDefault(this::createSingleItemTable);
+		handleDefault(block -> block.asItem() == net.minecraft.world.item.Items.AIR ? null : createSingleItemTable(block));
 		/* off */
 		add(
 				FoodModule.CHORUS_FRUIT_PIE.get(), block -> {
 					FeastBlock $ = (FeastBlock) block;
 					return LootTable.lootTable().withPool(
 							LootPool.lootPool().add(LootItem.lootTableItem($).when(
-									LootItemBlockStatePropertyCondition.hasBlockStateProperties($).setProperties(
-											StatePropertiesPredicate.Builder.properties()
-													.hasProperty($.getServingsProperty(), $.getMaxServings()))
+									MatchBlock.blockMatches(blocks, $, StatePropertiesPredicate.Builder.properties()
+											.hasProperty($.getServingsProperty(), $.getMaxServings()))
 							))
 					);
 				});
@@ -45,9 +44,8 @@ public class FoodBlockLoot extends KiwiBlockLoot {
 					return LootTable.lootTable().withPool(
 							LootPool.lootPool().add(LootItem.lootTableItem($)
 									.when(
-											LootItemBlockStatePropertyCondition.hasBlockStateProperties($).setProperties(
-													StatePropertiesPredicate.Builder.properties()
-															.hasProperty($.getServingsProperty(), $.getMaxServings()))
+											MatchBlock.blockMatches(blocks, $, StatePropertiesPredicate.Builder.properties()
+													.hasProperty($.getServingsProperty(), $.getMaxServings()))
 									)
 									.otherwise(EntryGroup.list(
 											LootItem.lootTableItem(Items.BONE_MEAL),

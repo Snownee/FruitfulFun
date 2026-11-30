@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:lemon_roast_chicken"
+        "recipes": "fruitfulfun:lemon_roast_chicken"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

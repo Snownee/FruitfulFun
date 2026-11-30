@@ -15,6 +15,9 @@
     "id": "fruitfulfun:lemon_roast_chicken"
   },
   "id": "fruitfulfun:cooking/lemon_roast_chicken",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.cooking.lemon_roast_chicken.name",
   "sort_number": 4,
   "x": 0,

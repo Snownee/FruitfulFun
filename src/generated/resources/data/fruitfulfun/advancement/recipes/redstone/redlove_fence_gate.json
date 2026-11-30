@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:redlove_fence_gate"
+        "recipes": "fruitfulfun:redlove_fence_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

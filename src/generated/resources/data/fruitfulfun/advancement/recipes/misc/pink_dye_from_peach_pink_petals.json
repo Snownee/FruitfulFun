@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:pink_dye_from_peach_pink_petals"
+        "recipes": "fruitfulfun:pink_dye_from_peach_pink_petals"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

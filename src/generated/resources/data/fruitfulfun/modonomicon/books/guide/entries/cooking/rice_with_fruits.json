@@ -15,6 +15,9 @@
     "id": "fruitfulfun:rice_with_fruits"
   },
   "id": "fruitfulfun:cooking/rice_with_fruits",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.cooking.rice_with_fruits.name",
   "sort_number": 3,
   "x": 0,

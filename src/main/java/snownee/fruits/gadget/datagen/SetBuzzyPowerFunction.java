@@ -1,11 +1,13 @@
 package snownee.fruits.gadget.datagen;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.core.Holder;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -22,7 +24,7 @@ public class SetBuzzyPowerFunction extends LootItemConditionalFunction {
 			i,
 			SetBuzzyPowerFunction::new));
 
-	public SetBuzzyPowerFunction(List<LootItemCondition> predicates) {
+	public SetBuzzyPowerFunction(Optional<Holder<LootItemCondition>> predicates) {
 		super(predicates);
 	}
 
@@ -33,7 +35,7 @@ public class SetBuzzyPowerFunction extends LootItemConditionalFunction {
 
 	@Override
 	protected ItemStack run(ItemStack stack, LootContext context) {
-		if (!(context.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof ScentedCandleBlockEntity be)) {
+		if (!(context.getOptional(LootContextParams.BLOCK_ENTITY) instanceof ScentedCandleBlockEntity be)) {
 			return stack;
 		}
 		BuzzyPowerStorage power = be.power();

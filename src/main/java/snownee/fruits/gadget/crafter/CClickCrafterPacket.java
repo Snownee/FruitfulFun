@@ -21,7 +21,7 @@ public record CClickCrafterPacket(BlockHitResult hit) implements CustomPacketPay
 	public static final CustomPacketPayload.Type<CClickCrafterPacket> TYPE = new CustomPacketPayload.Type<>(FruitfulFun.id("click_crafter"));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, CClickCrafterPacket> STREAM_CODEC = StreamCodec.composite(
-			StreamCodec.of(FriendlyByteBuf::writeBlockHitResult, FriendlyByteBuf::readBlockHitResult),
+			BlockHitResult.STREAM_CODEC.cast(),
 			CClickCrafterPacket::hit,
 			CClickCrafterPacket::new);
 

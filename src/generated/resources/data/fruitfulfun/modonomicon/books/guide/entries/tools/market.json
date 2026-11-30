@@ -15,6 +15,9 @@
     "id": "fruitfulfun:market"
   },
   "id": "fruitfulfun:tools/market",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.tools.market.name",
   "sort_number": 5,
   "x": 0,

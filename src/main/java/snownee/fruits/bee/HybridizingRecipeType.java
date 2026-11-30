@@ -14,6 +14,7 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Multimap;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -113,7 +114,7 @@ public class HybridizingRecipeType extends LycheeRecipeType<HybridizingRecipe> {
 			if (core != null) {
 				core.consumeLifespan(-2);
 			}
-			leaves.performBonemeal(level, bee.getRandom(), flowerPos, blockState);
+			leaves.performBonemeal(level, bee.getRandom(), flowerPos, blockState, BonemealSource.INTERACTION);
 			level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, flowerPos, 15);
 		}
 	}

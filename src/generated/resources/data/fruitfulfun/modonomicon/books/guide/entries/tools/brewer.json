@@ -15,6 +15,9 @@
     "id": "fruitfulfun:brewer"
   },
   "id": "fruitfulfun:tools/brewer",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.tools.brewer.name",
   "sort_number": 3,
   "x": 0,

@@ -75,10 +75,10 @@ import snownee.kiwi.KiwiModule.Name;
 import snownee.kiwi.loader.event.InitEvent;
 import snownee.kiwi.shadowed.com.ezylang.evalex.data.EvaluationValue;
 import snownee.kiwi.util.KEval;
+import snownee.lychee.LycheeLootContextParamSets;
 import snownee.lychee.LootContextKeys;
 import snownee.lychee.LycheeRegistries;
 import snownee.lychee.RecipeTypes;
-import snownee.lychee.mixin.LootContextParamSetsAccess;
 import snownee.lychee.util.action.PostActionType;
 import snownee.lychee.util.contextual.ContextualConditionType;
 
@@ -89,8 +89,7 @@ public class BeeModule extends AbstractModule {
 	@Name("hybridizing")
 	public static final KiwiGO<HybridizingRecipeType> RECIPE_TYPE = go(() -> new HybridizingRecipeType(
 			"fruitfulfun:hybridizing",
-			HybridizingRecipe.class,
-			null));
+			HybridizingRecipe.class, LycheeLootContextParamSets.BLOCK_INTERACTION));
 	@Name("hybridizing")
 	public static final KiwiGO<RecipeSerializer<HybridizingRecipe>> RECIPE_SERIALIZER = go(() -> new RecipeSerializer<>(
 			HybridizingRecipe.CODEC,
@@ -149,14 +148,6 @@ public class BeeModule extends AbstractModule {
 
 	public BeeModule() {
 		Hooks.bee = true;
-		LootContextParamSetsAccess.callRegister(
-				"fruitfulfun:hybridizing", $ -> {
-					$.required(LootContextParams.ORIGIN)
-							.required(LootContextParams.THIS_ENTITY)
-							.required(LootContextParams.BLOCK_STATE)
-							.required(LootContextKeys.BLOCK_POS)
-							.optional(LootContextParams.BLOCK_ENTITY);
-				});
 	}
 
 	public static boolean isWaxedMarker(Display display) {

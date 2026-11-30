@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:battle_table"
+        "recipes": "fruitfulfun:battle_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

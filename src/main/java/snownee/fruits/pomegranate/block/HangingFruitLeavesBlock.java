@@ -21,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -28,14 +29,16 @@ import snownee.fruits.FFRegistries;
 import snownee.fruits.FruitType;
 import snownee.fruits.block.FruitLeavesBlock;
 import snownee.fruits.block.entity.FruitTreeBlockEntity;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 
 public class HangingFruitLeavesBlock extends FruitLeavesBlock {
+
 	public static final MapCodec<HangingFruitLeavesBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			FFRegistries.FRUIT_TYPE.holderByNameCodec().fieldOf("fruit").forGetter(e -> e.type),
-			ExtraCodecs.floatRange(0.0F, 1.0F).fieldOf("leaf_particle_chance").forGetter(e -> e.leafParticleChance),
+			Codec.FLOAT.optionalFieldOf("leaf_particle_chance", 0.01F).forGetter(e -> e.leafParticleChance),
 			ParticleTypes.CODEC.optionalFieldOf("leaf_particle").forGetter(e -> Optional.ofNullable(e.leafParticle)),
 			Codec.INT.optionalFieldOf("constant_tint_color", -1).forGetter(e -> e.constantTintColor),
-			propertiesCodec()
+			BlockCodecs.propertiesCodec()
 	).apply(i, HangingFruitLeavesBlock::new));
 
 	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
@@ -80,7 +83,7 @@ public class HangingFruitLeavesBlock extends FruitLeavesBlock {
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel world, RandomSource rand, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel world, RandomSource rand, BlockPos pos, BlockState state, BonemealSource source) {
 		int age = state.getValue(AGE);
 		if (age == FruitLeavesBlock.FRUITING) {
 			gotoDeadOrYoung(world, pos, state, null);

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:glass_bottle_from_mutagen"
+        "recipes": "fruitfulfun:glass_bottle_from_mutagen"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

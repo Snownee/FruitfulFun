@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:buzzy_shield"
+        "recipes": "fruitfulfun:buzzy_shield"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

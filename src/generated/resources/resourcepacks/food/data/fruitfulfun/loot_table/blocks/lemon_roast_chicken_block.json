@@ -8,15 +8,13 @@
           "children": [
             {
               "type": "minecraft:item",
-              "conditions": [
-                {
-                  "block": "fruitfulfun:lemon_roast_chicken_block",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "age": "4"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitfulfun:lemon_roast_chicken_block",
+                "state": {
+                  "age": "4"
                 }
-              ],
+              },
               "name": "fruitfulfun:lemon_roast_chicken_block"
             },
             {
@@ -35,7 +33,7 @@
           ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ]
 }

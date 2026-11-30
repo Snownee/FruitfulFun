@@ -77,7 +77,7 @@ public class FFDataGen implements DataGeneratorEntrypoint {
 
 	@Override
 	public void buildRegistry(RegistrySetBuilder registryBuilder) {
-		registryBuilder.add(Registries.CONFIGURED_FEATURE, FFDynamicRegistryProvider::configureConfiguredFeatures);
+		registryBuilder.add(Registries.FEATURE, FFDynamicRegistryProvider::configureConfiguredFeatures);
 		registryBuilder.add(Registries.PLACED_FEATURE, FFDynamicRegistryProvider::configurePlacedFeatures);
 		registryBuilder.add(FFRegistries.BEE_VARIANT_KEY, BeeVariants::bootstrap);
 		if (Hooks.market) {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:heart_banner_pattern"
+        "recipes": "fruitfulfun:heart_banner_pattern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -155,7 +155,7 @@ public class VacItemProjectile extends ThrowableItemProjectile {
 				if (owner instanceof LivingEntity) {
 					EnchantmentHelper.doPostAttackEffects(level, livingEntity, damageSource);
 				}
-				livingEntity.invulnerableTime = 0;
+				livingEntity.setInvulnerableTime(0);
 			}
 		}
 	}

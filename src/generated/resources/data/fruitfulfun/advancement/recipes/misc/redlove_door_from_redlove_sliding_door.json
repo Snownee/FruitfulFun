@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:redlove_door_from_redlove_sliding_door"
+        "recipes": "fruitfulfun:redlove_door_from_redlove_sliding_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

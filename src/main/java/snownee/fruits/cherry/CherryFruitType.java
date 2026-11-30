@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
@@ -12,7 +13,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.util.valueproviders.WeightedListInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.CherryFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -36,24 +37,24 @@ public class CherryFruitType extends FruitType {
 	public void makeFeatures(
 			Identifier id,
 			boolean worldgen,
-			BlockStateProvider belowTrunk,
-			BiConsumer<Identifier, TreeConfiguration> exporter) {
+			Holder<BlockStateProvider> belowTrunk,
+			BiConsumer<Identifier, TreeFeature> exporter) {
 		exporter.accept(id, treeBuilder(worldgen, belowTrunk).build());
 		exporter.accept(
 				id.withSuffix("_bees"),
 				treeBuilder(worldgen, belowTrunk).decorators(List.of(new BeehiveDecorator(0.05f))).build());
 	}
 
-	protected TreeConfiguration.TreeConfigurationBuilder treeBuilder(boolean worldgen, BlockStateProvider belowTrunk) {
-		return new TreeConfiguration.TreeConfigurationBuilder(
-				BlockStateProvider.simple(log.get()),
+	protected TreeFeature.Builder treeBuilder(boolean worldgen, Holder<BlockStateProvider> belowTrunk) {
+		return new TreeFeature.Builder(
+				BlockStateProvider.of(log.get()),
 				new CherryTrunkPlacer(
 						7, 1, 0, new WeightedListInt(WeightedList.<IntProvider>builder()
 						.add(ConstantInt.of(1), 1)
 						.add(ConstantInt.of(2), 1)
 						.add(ConstantInt.of(3), 1)
 						.build()), UniformInt.of(2, 4), UniformInt.of(-4, -3), UniformInt.of(-1, 0)),
-				BlockStateProvider.simple(leaves.get()),
+				BlockStateProvider.of(leaves.get()),
 				new Fruitify(
 						new CherryFoliagePlacer(
 						ConstantInt.of(4),

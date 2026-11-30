@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.Nullable;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -88,7 +89,7 @@ public class FeastBlock extends FoodBlock {
 					held.shrink(1);
 				}
 				if (!player.addItem(servingItem)) {
-					player.drop(servingItem, false);
+					player.drop(servingItem, false, Prediction.PREDICTED);
 				}
 			}
 		} else if (serves == getMaxServings() && held.isEmpty()) {
@@ -96,7 +97,7 @@ public class FeastBlock extends FoodBlock {
 				level.removeBlock(pos, false);
 				ItemStack blockItem = new ItemStack(this);
 				if (!player.addItem(blockItem)) {
-					player.drop(blockItem, false);
+					player.drop(blockItem, false, Prediction.PREDICTED);
 				}
 			}
 		} else {

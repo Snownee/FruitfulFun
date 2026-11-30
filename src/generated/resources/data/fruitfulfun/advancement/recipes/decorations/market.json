@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:market"
+        "recipes": "fruitfulfun:market"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

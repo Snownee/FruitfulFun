@@ -38,8 +38,14 @@ public abstract class LivingEntityMixin extends Entity {
 		super(entityType, level);
 	}
 
-	@Inject(method = "randomTeleport*", at = @At("HEAD"), cancellable = true)
-	private void randomTeleport(double xx, double yy, double zz, boolean showParticles, CallbackInfoReturnable<Boolean> cir) {
+	@Inject(method = "randomTeleport(DDDZLnet/minecraft/tags/TagKey;)Z", at = @At("HEAD"), cancellable = true)
+	private void randomTeleport(
+			double xx,
+			double yy,
+			double zz,
+			boolean showParticles,
+			net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag,
+			CallbackInfoReturnable<Boolean> cir) {
 		if (Hooks.gadget && GadgetModule.ENDER.get().isActiveAt(Objects.requireNonNull(level()).getChunkAt(blockPosition()))) {
 			cir.setReturnValue(false);
 		}

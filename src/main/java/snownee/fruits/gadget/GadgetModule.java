@@ -41,8 +41,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.crafting.BrewingInput;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -224,7 +226,7 @@ public class GadgetModule extends AbstractModule {
 					containerId,
 					inventory,
 					new SimpleContainer(5),
-					new RemoteBrewerContainerData(3)),
+					new RemoteBrewerContainerData()),
 			FeatureFlags.VANILLA_SET));
 
 	public GadgetModule() {
@@ -234,12 +236,15 @@ public class GadgetModule extends AbstractModule {
 	public static void doBrew(Level level, BlockPos pos, NonNullList<ItemStack> items, BrewingStandBlockEntity entity) {
 		ItemStack ingredient = items.get(3);
 		int ingredientHash = hash(ingredient) * 31;
-		PotionBrewing potionBrewing = level.potionBrewing();
+		RecipeManager recipeManager = level.getServer().getRecipeManager();
 		int[] recipeHash = new int[3];
 
 		for (int dest = 0; dest < 3; dest++) {
 			ItemStack source = items.get(dest);
-			ItemStack mixed = potionBrewing.mix(ingredient, source);
+			BrewingInput input = new BrewingInput(source, ingredient);
+			ItemStack mixed = recipeManager.getRecipeFor(RecipeType.BREWING, input, level)
+					.map(holder -> holder.value().assemble(input))
+					.orElse(source);
 			items.set(dest, mixed);
 			if (!ItemStack.isSameItemSameComponents(source, mixed)) {
 				recipeHash[dest] = hash(source) + ingredientHash;

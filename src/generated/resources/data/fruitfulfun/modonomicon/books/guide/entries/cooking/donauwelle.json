@@ -24,6 +24,9 @@
     "id": "fruitfulfun:donauwelle"
   },
   "id": "fruitfulfun:cooking/donauwelle",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.cooking.donauwelle.name",
   "sort_number": 1,
   "x": 0,

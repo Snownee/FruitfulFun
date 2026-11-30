@@ -9,14 +9,14 @@ import com.llamalad7.mixinextras.sugar.Local;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import snownee.fruits.Hooks;
 import snownee.fruits.gadget.GadgetModule;
 
-@Mixin(EnderMan.EndermanTakeBlockGoal.class)
+@Mixin(targets = "net.minecraft.world.entity.monster.Enderman$EndermanTakeBlockGoal")
 public class EndermanLeaveBlockGoalMixin {
 	@WrapOperation(
 			method = "tick",

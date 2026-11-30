@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:donauwelle"
+        "recipes": "fruitfulfun:donauwelle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

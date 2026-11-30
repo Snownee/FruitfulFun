@@ -55,7 +55,12 @@ public class BeeDebugProvider implements IServerDataProvider<EntityAccessor> {
 //			tooltip.add(Component.literal("Rolling"));
 //		}
 
-			BeeAttributes attributes = data.read("BeeAttributes", BeeAttributes.CODEC).orElse(null);
+			BeeAttributes attributes = null;
+			if (data.get("BeeAttributes") instanceof CompoundTag tag) {
+				attributes = BeeAttributes.CODEC.parse(
+						accessor.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE),
+						tag).result().orElse(null);
+			}
 			if (attributes == null) {
 				return;
 			}

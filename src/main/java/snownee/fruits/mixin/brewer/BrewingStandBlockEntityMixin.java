@@ -19,6 +19,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.BrewingStandMenu;
@@ -42,6 +43,10 @@ public class BrewingStandBlockEntityMixin implements FFBrewingStand {
 	protected ContainerData dataAccess;
 	@Shadow
 	private int brewTime;
+	@Shadow
+	private int totalBrewTime;
+	@Shadow
+	private NonNullList<ItemStack> items;
 	@Unique
 	@Nullable
 	private ContainerData oldDataAccess;
@@ -56,6 +61,10 @@ public class BrewingStandBlockEntityMixin implements FFBrewingStand {
 		if (!Hooks.gadget || !GadgetModule.BREWER.is(blockState)) {
 			return;
 		}
+		Preconditions.checkArgument(
+				oldDataAccess.getCount() + 1 == FFBrewingStand.DATA_COUNT,
+				"Brewing stand data count changed: %s",
+				oldDataAccess.getCount());
 		dataAccess = new ContainerData() {
 			@Override
 			public int get(int dataId) {
@@ -84,17 +93,17 @@ public class BrewingStandBlockEntityMixin implements FFBrewingStand {
 	@WrapOperation(
 			method = "serverTick", at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/entity/BrewingStandBlockEntity;doBrew(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/NonNullList;)V"))
+			target = "Lnet/minecraft/world/level/block/entity/BrewingStandBlockEntity;doBrew(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BrewingStandBlockEntity;)V"))
 	private static void doBrew(
-			Level level,
+			ServerLevel level,
 			BlockPos pos,
-			NonNullList<ItemStack> items,
-			Operation<Void> original,
-			@Local(argsOnly = true, name = "entity") BrewingStandBlockEntity entity) {
+			BrewingStandBlockEntity entity,
+			Operation<Void> original) {
+		BrewingStandBlockEntityMixin mixin = (BrewingStandBlockEntityMixin) (Object) entity;
 		if (((FFBrewingStand) entity).fruits$isBrewer()) {
-			GadgetModule.doBrew(level, pos, items, entity);
+			GadgetModule.doBrew(level, pos, mixin.items, entity);
 		} else {
-			original.call(level, pos, items);
+			original.call(level, pos, entity);
 		}
 	}
 
@@ -102,11 +111,18 @@ public class BrewingStandBlockEntityMixin implements FFBrewingStand {
 			method = "serverTick", at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;"))
-	private static void applySpeedBonus(Level level, BlockPos pos, BlockState selfState, BrewingStandBlockEntity entity, CallbackInfo ci) {
+	private static void applySpeedBonus(
+			ServerLevel level,
+			BlockPos pos,
+			BlockState selfState,
+			BrewingStandBlockEntity entity,
+			CallbackInfo ci) {
 		BrewingStandBlockEntityMixin entityMixin = (BrewingStandBlockEntityMixin) (Object) entity;
 		if (entityMixin.brewSpeedBonus > 0 && entityMixin.brewTime > 0) {
 			double newSpeed = 1 + FFBrewingStand.calculateBrewSpeedBonus(entityMixin.brewSpeedBonus);
 			entityMixin.brewTime = (int) (entityMixin.brewTime / newSpeed);
+			// vanilla sets totalBrewTime right before this injection point, keep the progress bar starting from 0
+			entityMixin.totalBrewTime = (int) (entityMixin.totalBrewTime / newSpeed);
 		}
 	}
 

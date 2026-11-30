@@ -45,7 +45,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:rice_with_fruits"
+        "recipes": "fruitfulfun:rice_with_fruits"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

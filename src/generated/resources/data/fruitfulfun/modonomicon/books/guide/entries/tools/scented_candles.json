@@ -15,6 +15,9 @@
     "id": "fruitfulfun:phantom_candle"
   },
   "id": "fruitfulfun:tools/scented_candles",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.tools.scented_candles.name",
   "sort_number": 2,
   "x": 0,

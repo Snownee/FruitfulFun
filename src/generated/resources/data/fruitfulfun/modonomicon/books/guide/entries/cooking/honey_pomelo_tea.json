@@ -15,6 +15,9 @@
     "id": "fruitfulfun:honey_pomelo_tea"
   },
   "id": "fruitfulfun:cooking/honey_pomelo_tea",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.cooking.honey_pomelo_tea.name",
   "sort_number": 2,
   "x": 0,

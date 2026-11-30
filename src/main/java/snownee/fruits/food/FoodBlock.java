@@ -4,8 +4,8 @@ import java.util.Objects;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -57,7 +57,7 @@ public class FoodBlock extends HorizontalDirectionalBlock implements IKiwiBlock 
 			level.removeBlock(pos, false);
 			ItemStack stack = new ItemStack(this);
 			if (!player.addItem(stack)) {
-				player.drop(stack, false);
+				player.drop(stack, false, Prediction.PREDICTED);
 			}
 		}
 		return InteractionResult.SUCCESS_SERVER;
@@ -103,10 +103,5 @@ public class FoodBlock extends HorizontalDirectionalBlock implements IKiwiBlock 
 			return;
 		}
 		RitualModule.tryStartRitual(level, pos, blockState);
-	}
-
-	@Override
-	protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return null;//TODO
 	}
 }

@@ -25,14 +25,20 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import snownee.fruits.market.network.SMarketCatalogPacket;
 import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 
 public class MarketBlock extends BaseEntityBlock implements IKiwiBlock {
-	public static final MapCodec<MarketBlock> CODEC = simpleCodec(MarketBlock::new);
+	public static final MapCodec<MarketBlock> CODEC = BlockCodecs.simpleCodec(MarketBlock::new);
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
 	public MarketBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+	}
+
+	@Override
+	public MapCodec<MarketBlock> codec() {
+		return CODEC;
 	}
 
 	@Override
@@ -97,8 +103,4 @@ public class MarketBlock extends BaseEntityBlock implements IKiwiBlock {
 		return state.rotate(mirror.getRotation(state.getValue(FACING)));
 	}
 
-	@Override
-	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return CODEC;
-	}
 }

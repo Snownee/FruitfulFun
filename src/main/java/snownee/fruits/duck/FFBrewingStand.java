@@ -7,6 +7,8 @@ import snownee.fruits.FFCommonConfig;
 
 public interface FFBrewingStand {
 	Component DEFAULT_NAME = Component.translatable("container.fruitfulfun.brewer");
+	// brewTime, fuel, totalBrewTime, totalFuel and our brewSpeedBonus
+	int DATA_COUNT = 5;
 
 	static double calculateBrewSpeedBonus(int bonus) {
 		return Mth.clamp((double) bonus / FFCommonConfig.brewerMaxSpeedRequirement, 0, 1);

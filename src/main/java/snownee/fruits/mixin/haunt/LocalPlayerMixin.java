@@ -16,8 +16,8 @@ import snownee.fruits.duck.FFPlayer;
 
 @Mixin(LocalPlayer.class)
 public class LocalPlayerMixin {
-	@Inject(method = "drop", at = @At("HEAD"), cancellable = true)
-	private void drop(boolean all, CallbackInfoReturnable<Boolean> cir) {
+	@Inject(method = "canDropItems", at = @At("HEAD"), cancellable = true)
+	private void canDropItems(CallbackInfoReturnable<Boolean> cir) {
 		if (Hooks.bee && this instanceof FFPlayer player && player.fruits$isHaunting()) {
 			cir.setReturnValue(false);
 		}
@@ -29,26 +29,6 @@ public class LocalPlayerMixin {
 	private boolean isControlledCamera(LocalPlayer player, Operation<Boolean> original) {
 		if (Hooks.bee && FFPlayer.of(player).fruits$isHaunting()) {
 			return true;
-		}
-		return original.call(player);
-	}
-
-	@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isPassenger()Z"))
-	private boolean isPassenger(LocalPlayer player, Operation<Boolean> original) {
-		if (Hooks.bee && FFPlayer.of(player).fruits$isHaunting()) {
-			return true;
-		}
-		return original.call(player);
-	}
-
-	@WrapOperation(
-			method = "tick",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/player/LocalPlayer;getRootVehicle()Lnet/minecraft/world/entity/Entity;"))
-	private @Nullable Entity getRootVehicle(LocalPlayer player, Operation<Entity> original) {
-		if (Hooks.bee && FFPlayer.of(player).fruits$isHaunting()) {
-			return FFPlayer.of(player).fruits$hauntingTarget();
 		}
 		return original.call(player);
 	}

@@ -14,7 +14,14 @@ import snownee.fruits.duck.FFPlayer;
 @Mixin(EntityRenderer.class)
 public class EntityRendererMixin {
 	@Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
-	private void shouldRender(Entity entity, Frustum culler, double camX, double camY, double camZ, CallbackInfoReturnable<Boolean> cir) {
+	private void shouldRender(
+			Entity entity,
+			Frustum culler,
+			double camX,
+			double camY,
+			double camZ,
+			float partialTicks,
+			CallbackInfoReturnable<Boolean> cir) {
 		if (Hooks.bee && entity instanceof FFPlayer player && player.fruits$isHaunting()) {
 			cir.cancel();
 		}

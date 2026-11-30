@@ -15,6 +15,9 @@
     "id": "fruitfulfun:chorus_fruit_pie"
   },
   "id": "fruitfulfun:cooking/chorus_fruit_pie",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.cooking.chorus_fruit_pie.name",
   "sort_number": 5,
   "x": 0,

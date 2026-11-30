@@ -42,7 +42,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:no_hybrid/grapefruit_sapling"
+        "recipes": "fruitfulfun:no_hybrid/grapefruit_sapling"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

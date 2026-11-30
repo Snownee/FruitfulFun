@@ -1,5 +1,6 @@
 package snownee.fruits.minigame;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -21,7 +22,7 @@ public class RewardsChestMenu extends ChestMenu {
 			if (!stack.isEmpty()) {
 				container.setItem(i, ItemStack.EMPTY);
 				if (!player.getInventory().add(stack)) {
-					player.drop(stack, false);
+					player.drop(stack, false, Prediction.PREDICTED);
 				}
 			}
 		}

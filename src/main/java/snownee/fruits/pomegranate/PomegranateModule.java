@@ -41,7 +41,7 @@ public class PomegranateModule extends AbstractModule {
 			.sound(SoundType.CROP)
 			.dynamicShape()
 			.offsetType(BlockBehaviour.OffsetType.XZ)
-			.pushReaction(PushReaction.DESTROY)));
+			.pushReaction(PushReaction.POPPED)));
 	@KiwiModule.Category(value = {Categories.NATURAL_BLOCKS, Categories.COMBAT}, after = "cherry_leaves")
 	@KiwiModule.Name("pomegranate")
 	public static final ItemObject<PomegranateItem> POMEGRANATE_ITEM = item($ -> new PomegranateItem(POMEGRANATE.getOrCreate(), $));

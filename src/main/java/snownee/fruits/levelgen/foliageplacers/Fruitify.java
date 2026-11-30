@@ -13,7 +13,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import snownee.fruits.CoreModule;
@@ -41,8 +41,8 @@ public class Fruitify extends FoliagePlacer {
 	}
 
 	@Override
-	public int foliageHeight(RandomSource randomSource, int i, TreeConfiguration treeConfiguration) {
-		return wrapped.foliageHeight(randomSource, i, treeConfiguration);
+	public int foliageHeight(RandomSource randomSource, int i, TreeFeature treeFeature) {
+		return wrapped.foliageHeight(randomSource, i, treeFeature);
 	}
 
 	@Override
@@ -60,7 +60,7 @@ public class Fruitify extends FoliagePlacer {
 			WorldGenLevel level,
 			FoliageSetter foliageSetter,
 			RandomSource pRandom,
-			TreeConfiguration pConfig,
+			TreeFeature pConfig,
 			int pMaxFreeTreeHeight,
 			FoliageAttachment pAttachment,
 			int pFoliageHeight,
@@ -78,7 +78,7 @@ public class Fruitify extends FoliagePlacer {
 				pFoliageHeight,
 				pFoliageRadius,
 				pOffset);
-		BlockState core = pConfig.foliageProvider.getState(level, pRandom, pAttachment.pos());
+		BlockState core = pConfig.foliageProvider().value().getState(level, pRandom, pAttachment.pos());
 		if (core.getBlock() instanceof FruitLeavesBlock) {
 			core = core.setValue(LeavesBlock.DISTANCE, 1).setValue(LeavesBlock.PERSISTENT, true);
 		}

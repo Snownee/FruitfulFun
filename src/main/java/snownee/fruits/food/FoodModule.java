@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import snownee.fruits.Hooks;
+import snownee.fruits.util.FFRegistrations;
 import snownee.kiwi.AbstractModule;
 import snownee.kiwi.BlockObject;
 import snownee.kiwi.Categories;
@@ -96,7 +97,7 @@ public class FoodModule extends AbstractModule {
 			KiwiModules.get(uid)
 					.getRegistries(Registries.ITEM)
 //					.filter($ -> $.components().has(DataComponents.FOOD))
-					.forEach($ -> Platform.registerCompostable(1, $));
+					.forEach($ -> FFRegistrations.registerCompostable(1, $));
 		});
 	}
 

@@ -30,6 +30,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
@@ -55,7 +56,7 @@ public class FFAdvancements extends FabricAdvancementProvider {
 		HolderLookup<EntityType<?>> entityTypes = registryLookup.lookupOrThrow(Registries.ENTITY_TYPE);
 		HolderLookup.RegistryLookup<Item> items = registryLookup.lookupOrThrow(Registries.ITEM);
 
-		AdvancementHolder rootDummy = AdvancementSubProvider.createPlaceholder("husbandry/root");
+		AdvancementHolder rootDummy = Advancement.Builder.advancement().build(Identifier.fromNamespaceAndPath("minecraft", "husbandry/root"));
 		AdvancementRewards xp100 = AdvancementRewards.Builder.experience(100).build();
 
 		// use `registerAdvancement` to disable mojang from sending telemetry messages
@@ -65,13 +66,13 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						CoreModule.LEMON.get(),
 						Component.translatable("advancements.fruitfulfun.start.title"),
 						Component.translatable("advancements.fruitfulfun.start.description"),
-						null, AdvancementType.TASK, false, true, false)
+						AdvancementType.TASK, false, true, false)
 				.addCriterion(
 						"_",
 						InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item()
 								.of(items, ConventionalItemTags.FRUIT_FOODS)
 								.build()))
-				.save(consumer, "husbandry/fruitfulfun/start");
+				.save(consumer, FruitfulFun.id("husbandry/fruitfulfun/start"));
 
 		AdvancementHolder grapefruit = Advancement.Builder.recipeAdvancement()
 				.parent(start)
@@ -79,18 +80,18 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						CoreModule.GRAPEFRUIT.get(),
 						Component.translatable("advancements.fruitfulfun.grapefruit.title"),
 						Component.translatable("advancements.fruitfulfun.grapefruit.description"),
-						null, AdvancementType.GOAL, true, true, false)
+						AdvancementType.GOAL, true, true, false)
 				.addCriterion("_", InventoryChangeTrigger.TriggerInstance.hasItems(CoreModule.GRAPEFRUIT_SAPLING.get()))
 				.rewards(xp100)
-				.save(consumer, "husbandry/fruitfulfun/grapefruit");
+				.save(consumer, FruitfulFun.id("husbandry/fruitfulfun/grapefruit"));
 
 		AdvancementHolder apple = Advancement.Builder.recipeAdvancement()
 				.parent(start)
 				.display(
-						CoreModule.APPLE_SAPLING.get(),
+						CoreModule.APPLE_SAPLING.get().asItem(),
 						Component.translatable("advancements.fruitfulfun.apple.title"),
 						Component.translatable("advancements.fruitfulfun.apple.description"),
-						null, AdvancementType.TASK, true, true, false)
+						AdvancementType.TASK, true, true, false)
 				.addCriterion(
 						"_", PickedUpItemTrigger.TriggerInstance.thrownItemPickedUpByPlayer(
 								Optional.empty(),
@@ -98,7 +99,7 @@ public class FFAdvancements extends FabricAdvancementProvider {
 								Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
 										.of(entityTypes, EntityTypes.VILLAGER)
 										.flags(EntityFlagsPredicate.Builder.flags().setIsBaby(Boolean.TRUE))))))
-				.save(consumer, "husbandry/fruitfulfun/apple");
+				.save(consumer, FruitfulFun.id("husbandry/fruitfulfun/apple"));
 
 		Advancement.Builder.recipeAdvancement()
 				.parent(apple)
@@ -106,10 +107,10 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						CherryModule.REDLOVE.get(),
 						Component.translatable("advancements.fruitfulfun.redlove.title"),
 						Component.translatable("advancements.fruitfulfun.redlove.description"),
-						null, AdvancementType.GOAL, true, true, false)
+						AdvancementType.GOAL, true, true, false)
 				.addCriterion("_", InventoryChangeTrigger.TriggerInstance.hasItems(CherryModule.REDLOVE_SAPLING.get()))
 				.rewards(xp100)
-				.save(consumer, "husbandry/fruitfulfun/redlove");
+				.save(consumer, FruitfulFun.id("husbandry/fruitfulfun/redlove"));
 
 		Advancement.Builder.recipeAdvancement()
 				.parent(start)
@@ -117,9 +118,9 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						Items.GOAT_HORN,
 						Component.translatable("advancements.fruitfulfun.horn.title"),
 						Component.translatable("advancements.fruitfulfun.horn.description"),
-						null, AdvancementType.TASK, true, true, false)
+						AdvancementType.TASK, true, true, false)
 				.addCriterion("_", impossible())
-				.save(consumer, "husbandry/fruitfulfun/horn");
+				.save(consumer, FruitfulFun.id("husbandry/fruitfulfun/horn"));
 
 		Consumer<AdvancementHolder> beeExporter = withConditions(
 				consumer, new ModuleLoadedCondition(FruitfulFun.id("bee")));
@@ -130,9 +131,9 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						BeeModule.INSPECTOR.get(),
 						Component.translatable("advancements.fruitfulfun.inspector.title"),
 						Component.translatable("advancements.fruitfulfun.inspector.description"),
-						null, AdvancementType.TASK, true, true, false)
+						AdvancementType.TASK, true, true, false)
 				.addCriterion("_", impossible())
-				.save(beeExporter, "husbandry/fruitfulfun/inspector");
+				.save(beeExporter, FruitfulFun.id("husbandry/fruitfulfun/inspector"));
 
 		Advancement.Builder.recipeAdvancement()
 				.parent(inspector)
@@ -140,14 +141,14 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						Items.FEATHER,
 						Component.translatable("advancements.fruitfulfun.bee_jockey.title"),
 						Component.translatable("advancements.fruitfulfun.bee_jockey.description"),
-						null, AdvancementType.GOAL, true, true, false)
+						AdvancementType.GOAL, true, true, false)
 				.addCriterion(
 						"_",
 						StartRidingTrigger.TriggerInstance.playerStartsRiding(EntityPredicate.Builder.entity()
 								.vehicle(EntityPredicate.Builder.entity().of(entityTypes, EntityTypes.BEE))
 						))
 				.rewards(xp100)
-				.save(beeExporter, "husbandry/fruitfulfun/bee_jockey");
+				.save(beeExporter, FruitfulFun.id("husbandry/fruitfulfun/bee_jockey"));
 
 		Advancement.Builder.recipeAdvancement()
 				.parent(inspector)
@@ -155,9 +156,9 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						Items.BEEHIVE,
 						Component.translatable("advancements.fruitfulfun.apiarist.title"),
 						Component.translatable("advancements.fruitfulfun.apiarist.description"),
-						null, AdvancementType.CHALLENGE, true, true, false)
+						AdvancementType.CHALLENGE, true, true, false)
 				.addCriterion("_", impossible())
-				.save(beeExporter, "husbandry/fruitfulfun/apiarist");
+				.save(beeExporter, FruitfulFun.id("husbandry/fruitfulfun/apiarist"));
 
 		Consumer<AdvancementHolder> ritualExporter = withConditions(
 				consumer, new ModuleLoadedCondition(FruitfulFun.id("ritual")));
@@ -165,12 +166,12 @@ public class FFAdvancements extends FabricAdvancementProvider {
 		AdvancementHolder ritual = Advancement.Builder.recipeAdvancement()
 				.parent(start)
 				.display(
-						FoodModule.CHORUS_FRUIT_PIE.get(),
+						FoodModule.CHORUS_FRUIT_PIE.get().asItem(),
 						Component.translatable("advancements.fruitfulfun.ritual.title"),
 						Component.translatable("advancements.fruitfulfun.ritual.description"),
-						null, AdvancementType.TASK, true, true, false)
+						AdvancementType.TASK, true, true, false)
 				.addCriterion("_", impossible())
-				.save(ritualExporter, "husbandry/fruitfulfun/ritual");
+				.save(ritualExporter, FruitfulFun.id("husbandry/fruitfulfun/ritual"));
 
 		AdvancementHolder hauntingInteraction = Advancement.Builder.recipeAdvancement()
 				.parent(ritual)
@@ -178,9 +179,9 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						Items.BELL,
 						Component.translatable("advancements.fruitfulfun.haunting_interaction.title"),
 						Component.translatable("advancements.fruitfulfun.haunting_interaction.description"),
-						null, AdvancementType.TASK, true, true, false)
+						AdvancementType.TASK, true, true, false)
 				.addCriterion("_", impossible())
-				.save(ritualExporter, "husbandry/fruitfulfun/haunting_interaction");
+				.save(ritualExporter, FruitfulFun.id("husbandry/fruitfulfun/haunting_interaction"));
 
 		Advancement.Builder.recipeAdvancement()
 				.parent(hauntingInteraction)
@@ -188,9 +189,9 @@ public class FFAdvancements extends FabricAdvancementProvider {
 						Items.IRON_AXE,
 						Component.translatable("advancements.fruitfulfun.haunting_skill.title"),
 						Component.translatable("advancements.fruitfulfun.haunting_skill.description"),
-						null, AdvancementType.CHALLENGE, true, true, false)
+						AdvancementType.CHALLENGE, true, true, false)
 				.addCriterion("_", impossible())
-				.save(ritualExporter, "husbandry/fruitfulfun/haunting_skill");
+				.save(ritualExporter, FruitfulFun.id("husbandry/fruitfulfun/haunting_skill"));
 
 		Consumer<AdvancementHolder> foodExporter = withConditions(
 				consumer, new ModuleLoadedCondition(FruitfulFun.id("food")));
@@ -202,12 +203,12 @@ public class FFAdvancements extends FabricAdvancementProvider {
 		addFood(items, Advancement.Builder.recipeAdvancement(), foods)
 				.parent(grapefruit)
 				.display(
-						PomegranateModule.POMEGRANATE.get(),
+						PomegranateModule.POMEGRANATE.get().asItem(),
 						Component.translatable("advancements.fruitfulfun.all_fruit.title"),
 						Component.translatable("advancements.fruitfulfun.all_fruit_and_food.description"),
-						null, AdvancementType.CHALLENGE, true, true, false)
+						AdvancementType.CHALLENGE, true, true, false)
 				.rewards(xp100)
-				.save(foodExporter, "husbandry/fruitfulfun/all_fruit_and_food");
+				.save(foodExporter, FruitfulFun.id("husbandry/fruitfulfun/all_fruit_and_food"));
 
 		Consumer<AdvancementHolder> noFoodExporter = withConditions(
 				consumer, ResourceConditions.not(new ModuleLoadedCondition(FruitfulFun.id("food"))));
@@ -218,12 +219,12 @@ public class FFAdvancements extends FabricAdvancementProvider {
 		addFood(items, Advancement.Builder.recipeAdvancement(), foods)
 				.parent(grapefruit)
 				.display(
-						PomegranateModule.POMEGRANATE.get(),
+						PomegranateModule.POMEGRANATE.get().asItem(),
 						Component.translatable("advancements.fruitfulfun.all_fruit.title"),
 						Component.translatable("advancements.fruitfulfun.all_fruit.description"),
-						null, AdvancementType.CHALLENGE, true, true, false)
+						AdvancementType.CHALLENGE, true, true, false)
 				.rewards(xp100)
-				.save(noFoodExporter, "husbandry/fruitfulfun/all_fruit");
+				.save(noFoodExporter, FruitfulFun.id("husbandry/fruitfulfun/all_fruit"));
 		/* on */
 	}
 

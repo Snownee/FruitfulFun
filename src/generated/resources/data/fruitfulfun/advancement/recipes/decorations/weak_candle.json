@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:weak_candle"
+        "recipes": "fruitfulfun:weak_candle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

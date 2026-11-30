@@ -20,12 +20,18 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 
 public class BattleTableBlock extends BaseEntityBlock implements IKiwiBlock {
-	public static final MapCodec<BattleTableBlock> CODEC = simpleCodec(BattleTableBlock::new);
+	public static final MapCodec<BattleTableBlock> CODEC = BlockCodecs.simpleCodec(BattleTableBlock::new);
 
 	public BattleTableBlock(Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	public MapCodec<BattleTableBlock> codec() {
+		return CODEC;
 	}
 
 	@Override
@@ -67,8 +73,4 @@ public class BattleTableBlock extends BaseEntityBlock implements IKiwiBlock {
 		return null;
 	}
 
-	@Override
-	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return CODEC;
-	}
 }

@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import snownee.fruits.FruitType;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.block.FruitLeavesBlock;
@@ -33,7 +33,7 @@ public class CoreBlockLoot extends KiwiBlockLoot {
 
 	@Override
 	protected void addTables() {
-		handleDefault(this::createSingleItemTable);
+		handleDefault(block -> block.asItem() == net.minecraft.world.item.Items.AIR ? null : createSingleItemTable(block));
 		handle(DoorBlock.class, this::createDoorTable);
 		handle(SlabBlock.class, this::createSlabItemTable);
 		handle(FlowerPotBlock.class, $ -> createPotFlowerItemTable($.getPotted()));
@@ -51,8 +51,8 @@ public class CoreBlockLoot extends KiwiBlockLoot {
 		LootTable.Builder loot = createLeavesDrops(dropBlock, type.sapling.get(), NORMAL_LEAVES_SAPLING_CHANCES);
 
 		LootPool.Builder pool = LootPool.lootPool();
-		pool.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-						.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FruitLeavesBlock.AGE, FruitLeavesBlock.FRUITING)))
+		pool.when(MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties()
+						.hasProperty(FruitLeavesBlock.AGE, FruitLeavesBlock.FRUITING)))
 				.add(LootItem.lootTableItem(type.fruit.get()));
 		loot.withPool(pool);
 

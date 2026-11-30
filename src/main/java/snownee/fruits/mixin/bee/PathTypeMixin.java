@@ -7,9 +7,9 @@ import net.minecraft.world.level.pathfinder.PathType;
 
 @Mixin(PathType.class)
 enum PathTypeMixin {
-	FRUITFULFUN_LEAVES(-1);
+	FRUITFULFUN_LEAVES(27, -1);
 
 	@Shadow
-	PathTypeMixin(float defaultCost) {
+	PathTypeMixin(int id, float defaultCost) {
 	}
 }

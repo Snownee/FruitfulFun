@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import com.klikli_dev.modonomicon.book.conditions.BookCondition;
 import com.klikli_dev.modonomicon.book.conditions.context.BookConditionContext;
+import com.klikli_dev.modonomicon.book.conditions.context.BookLoadConditionContext;
 import com.klikli_dev.modonomicon.data.BookConditionType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -50,11 +51,11 @@ public class BookFFEvalCondition extends BookCondition {
 
 	@Override
 	public boolean test(BookConditionContext context, Player player) {
-		return testOnLoad();
+		return testOnLoad(null);
 	}
 
 	@Override
-	public boolean testOnLoad() {
+	public boolean testOnLoad(BookLoadConditionContext context) {
 		try {
 			return Boolean.TRUE.equals(new Expression(expression, KEval.config()).evaluate().getBooleanValue());
 		} catch (ParseException | EvaluationException e) {

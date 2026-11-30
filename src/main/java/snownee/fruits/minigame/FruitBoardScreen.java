@@ -425,7 +425,7 @@ public class FruitBoardScreen extends Screen {
 		} else {
 			renderGameMain(graphics, mouseX, mouseY);
 		}
-		if (!over() && (started || spectating) && InputConstants.isKeyDown(minecraft.getWindow(), InputConstants.KEY_TAB)) {
+		if (!over() && (started || spectating) && InputConstants.isKeyDown(InputConstants.KEY_TAB)) {
 			renderSpectators(graphics);
 		}
 

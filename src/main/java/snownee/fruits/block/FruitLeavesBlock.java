@@ -20,7 +20,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
@@ -43,9 +42,11 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.FallingParticlesLeavesBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -67,16 +68,18 @@ import snownee.fruits.FruitType;
 import snownee.fruits.Hooks;
 import snownee.fruits.block.entity.FruitTreeBlockEntity;
 import snownee.fruits.util.CommonProxy;
+import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 import snownee.kiwi.loader.Platform;
 
-public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock, EntityBlock {
+public class FruitLeavesBlock extends FallingParticlesLeavesBlock implements BonemealableBlock, EntityBlock, IKiwiBlock {
 
 	public static final MapCodec<FruitLeavesBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			FFRegistries.FRUIT_TYPE.holderByNameCodec().fieldOf("fruit").forGetter(e -> e.type),
-			ExtraCodecs.floatRange(0.0F, 1.0F).fieldOf("leaf_particle_chance").forGetter(e -> e.leafParticleChance),
+			Codec.FLOAT.optionalFieldOf("leaf_particle_chance", 0.01F).forGetter(e -> e.leafParticleChance),
 			ParticleTypes.CODEC.optionalFieldOf("leaf_particle").forGetter(e -> Optional.ofNullable(e.leafParticle)),
 			Codec.INT.optionalFieldOf("constant_tint_color", -1).forGetter(e -> e.constantTintColor),
-			propertiesCodec()
+			BlockCodecs.propertiesCodec()
 	).apply(i, FruitLeavesBlock::new));
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 	public static final int DEAD = 0;
@@ -104,9 +107,10 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock, 
 			Properties properties) {
 		super(
 				leafParticleChance,
+				AmbientLeavesBlockSoundPlayer.noAmbientSound(),
 				properties.isValidSpawn(Blocks::ocelotOrParrot)
 						.isSuffocating(Blocks::never)
-						.isViewBlocking(Blocks::never)
+						.isViewBlocking((state, level, pos, aabb) -> false)
 						.isRedstoneConductor(Blocks::never));
 		this.type = type;
 		this.leafParticle = leafParticle.orElse(null);
@@ -166,7 +170,7 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock, 
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
 		if (state.getValue(AGE) == YOUNG) {
 			return true;
 		}
@@ -177,12 +181,12 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock, 
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state) {
+	public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state, BonemealSource source) {
 		return true;
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel world, RandomSource rand, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel world, RandomSource rand, BlockPos pos, BlockState state, BonemealSource source) {
 		world.setBlockAndUpdate(pos, state.cycle(AGE));
 		if (state.getValue(AGE) == FruitLeavesBlock.BLOOMING) {
 			FruitTreeBlockEntity core = findCore(world, pos);
@@ -232,7 +236,12 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock, 
 				}
 			} else {
 				boolean def = rand.nextInt(100) > (99 - FFCommonConfig.treeGrowingSpeed);
-				CommonProxy.maybeGrowCrops(world, pos, state, def, () -> performBonemeal(world, rand, pos, state));
+				CommonProxy.maybeGrowCrops(world, pos, state, def, () -> performBonemeal(
+						world,
+						rand,
+						pos,
+						state,
+						BonemealSource.INTERACTION));
 			}
 		}
 	}

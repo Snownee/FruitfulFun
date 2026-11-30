@@ -14,6 +14,6 @@ public final class MinigameBlockLoot extends KiwiBlockLoot {
 
 	@Override
 	protected void addTables() {
-		handleDefault(this::createSingleItemTable);
+		handleDefault(block -> block.asItem() == net.minecraft.world.item.Items.AIR ? null : createSingleItemTable(block));
 	}
 }

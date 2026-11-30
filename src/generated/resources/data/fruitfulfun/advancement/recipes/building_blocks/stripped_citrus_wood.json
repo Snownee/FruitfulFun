@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:stripped_citrus_wood"
+        "recipes": "fruitfulfun:stripped_citrus_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,12 +3,12 @@ package snownee.fruits.mixin.brewer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -32,32 +32,28 @@ public abstract class BrewingStandScreenMixin extends AbstractContainerScreen<Br
 		super(menu, inventory, title);
 	}
 
-	@ModifyExpressionValue(method = "extractBackground", at = @At(value = "CONSTANT", args = "floatValue=400.0F"))
-	private float extractBackground(
-			float original,
-			@Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics,
-			@Local(name = "mouseX", argsOnly = true) int mouseX,
-			@Local(name = "mouseY", argsOnly = true) int mouseY,
-			@Local(name = "xo") int xo,
-			@Local(name = "yo") int yo) {
-		if (Hooks.gadget && menu.menuType != null && GadgetModule.BREWER_MENU.is(menu.menuType)) {
+	@Inject(method = "extractBackground", at = @At("HEAD"))
+	private void extractBackground(
+			GuiGraphicsExtractor graphics,
+			int mouseX,
+			int mouseY,
+			float partialTick,
+			CallbackInfo ci) {
+		if (Hooks.gadget && menu.getType() != null && GadgetModule.BREWER_MENU.is(menu.getType())) {
 			double bonus = FFBrewingStand.calculateBrewSpeedBonus(menu.brewingStandData.get(menu.brewingStandData.getCount() - 1));
-			double newSpeed = 1 + bonus;
-			original = (int) (original / newSpeed);
-			xo += 63;
-			yo += 14;
+			int xo = (width - imageWidth) / 2 + 63;
+			int yo = (height - imageHeight) / 2 + 14;
 			if (mouseX >= xo && mouseX < xo + 12 && mouseY >= yo && mouseY < yo + 29) {
 				graphics.setTooltipForNextFrame(Component.translatable("tip.fruitfulfun.speedBonus", (int) (100 * bonus)), mouseX, mouseY);
 			}
 		}
-		return original;
 	}
 
 	@WrapOperation(
 			method = "extractBackground",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V",
+					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V",
 					ordinal = 1))
 	private void changeArrowColor(
 			GuiGraphicsExtractor instance,
@@ -71,12 +67,11 @@ public abstract class BrewingStandScreenMixin extends AbstractContainerScreen<Br
 			int y,
 			int width,
 			int height,
-			Operation<Void> original,
-			@Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics) {
-		if (Hooks.gadget && menu.menuType != null && GadgetModule.BREWER_MENU.is(menu.menuType)) {
+			Operation<Void> original) {
+		if (Hooks.gadget && menu.getType() != null && GadgetModule.BREWER_MENU.is(menu.getType())) {
 			double bonus = FFBrewingStand.calculateBrewSpeedBonus(menu.brewingStandData.get(menu.brewingStandData.getCount() - 1));
 			Color color = Color.hsl(268, 0.5, 1 - bonus * 0.3);
-			graphics.blitSprite(
+			instance.blitSprite(
 					renderPipeline,
 					TRANSPARENT_BREW_PROGRESS,
 					spriteWidth,

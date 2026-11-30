@@ -4,11 +4,12 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer;
@@ -34,8 +35,8 @@ public class CoreFruitType extends FruitType {
 	public void makeFeatures(
 			Identifier id,
 			boolean worldgen,
-			BlockStateProvider belowTrunk,
-			BiConsumer<Identifier, TreeConfiguration> exporter) {
+			Holder<BlockStateProvider> belowTrunk,
+			BiConsumer<Identifier, TreeFeature> exporter) {
 		exporter.accept(id, treeBuilder(false, worldgen, belowTrunk).build());
 		exporter.accept(id.withSuffix("_fancy"), treeBuilder(true, worldgen, belowTrunk).build());
 		exporter.accept(
@@ -43,7 +44,7 @@ public class CoreFruitType extends FruitType {
 				treeBuilder(false, worldgen, belowTrunk).decorators(List.of(new BeehiveDecorator(0.05f))).build());
 	}
 
-	protected TreeConfiguration.TreeConfigurationBuilder treeBuilder(boolean fancy, boolean worldgen, BlockStateProvider belowTrunk) {
+	protected TreeFeature.Builder treeBuilder(boolean fancy, boolean worldgen, Holder<BlockStateProvider> belowTrunk) {
 		FoliagePlacer foliagePlacer;
 		if (fancy) {
 			foliagePlacer = new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 3);
@@ -56,10 +57,10 @@ public class CoreFruitType extends FruitType {
 		} else {
 			trunkPlacer = new StraightTrunkPlacer(4, 2, 0);
 		}
-		return new TreeConfiguration.TreeConfigurationBuilder(
-				BlockStateProvider.simple(log.get()),
+		return new TreeFeature.Builder(
+				BlockStateProvider.of(log.get()),
 				trunkPlacer,
-				BlockStateProvider.simple(leaves.get()),
+				BlockStateProvider.of(leaves.get()),
 				new Fruitify(foliagePlacer, worldgen),
 				new TwoLayersFeatureSize(1, 0, 1),
 				belowTrunk

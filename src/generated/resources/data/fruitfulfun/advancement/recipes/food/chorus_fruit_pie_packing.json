@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:chorus_fruit_pie_packing"
+        "recipes": "fruitfulfun:chorus_fruit_pie_packing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

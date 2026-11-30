@@ -1,12 +1,11 @@
 package snownee.fruits;
 
-import java.util.Optional;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.grower.TreeGrower;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class FFTreeGrowers {
 	public static final TreeGrower TANGERINE = core("tangerine");
@@ -25,28 +24,34 @@ public class FFTreeGrowers {
 		var feature = createKey(id);
 		var fancyFeature = createKey(id + "_fancy");
 		var beesFeature = createKey(id + "_bees");
+		WeightedList<ResourceKey<Feature>> trees = WeightedList.<ResourceKey<Feature>>builder()
+				.add(feature, 4)
+				.add(fancyFeature, 1)
+				.build();
 		return new TreeGrower(
 				FruitfulFun.id(id).toString(),
-				0.2F,
-				Optional.empty(),
-				Optional.empty(),
-				Optional.of(feature),
-				Optional.of(fancyFeature),
-				Optional.of(beesFeature),
-				Optional.empty());
+				trees,
+				WeightedList.of(),
+				WeightedList.of(beesFeature),
+				feature);
 	}
 
 	public static TreeGrower cherry(String id) {
 		var feature = createKey(id);
 		var beesFeature = createKey(id + "_bees");
-		return new TreeGrower(FruitfulFun.id(id).toString(), Optional.empty(), Optional.of(feature), Optional.of(beesFeature));
+		return new TreeGrower(
+				FruitfulFun.id(id).toString(),
+				WeightedList.of(feature),
+				WeightedList.of(),
+				WeightedList.of(beesFeature),
+				feature);
 	}
 
-	public static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
+	public static ResourceKey<Feature> createKey(String name) {
 		return createKey(FruitfulFun.id(name));
 	}
 
-	public static ResourceKey<ConfiguredFeature<?, ?>> createKey(Identifier id) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, id);
+	public static ResourceKey<Feature> createKey(Identifier id) {
+		return ResourceKey.create(Registries.FEATURE, id);
 	}
 }

@@ -21,9 +21,11 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import snownee.fruits.gadget.GadgetModule;
+import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.customization.block.loader.BlockCodecs;
 
-public class RainDetectorBlock extends BaseEntityBlock {
-	public static final MapCodec<RainDetectorBlock> CODEC = simpleCodec(RainDetectorBlock::new);
+public class RainDetectorBlock extends BaseEntityBlock implements IKiwiBlock {
+	public static final MapCodec<RainDetectorBlock> CODEC = BlockCodecs.simpleCodec(RainDetectorBlock::new);
 	public static final IntegerProperty POWER = BlockStateProperties.POWER;
 	private static final VoxelShape SHAPE = Block.column(16.0, 0.0, 6.0);
 
@@ -33,9 +35,10 @@ public class RainDetectorBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	protected MapCodec<? extends BaseEntityBlock> codec() {
+	public MapCodec<RainDetectorBlock> codec() {
 		return CODEC;
 	}
+
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

@@ -14,6 +14,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
@@ -412,7 +413,7 @@ public final class MinigameSession {
 	private void addReward(ItemStack stack) {
 		ItemStack leftover = rewards.addItem(stack.copy());
 		if (!leftover.isEmpty() && !player.getInventory().add(leftover)) {
-			player.drop(leftover, false);
+			player.drop(leftover, false, Prediction.PREDICTED);
 		}
 	}
 

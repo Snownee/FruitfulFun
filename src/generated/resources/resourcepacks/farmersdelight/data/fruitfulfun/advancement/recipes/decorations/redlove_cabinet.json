@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fruitfulfun:redlove_cabinet"
+        "recipes": "fruitfulfun:redlove_cabinet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

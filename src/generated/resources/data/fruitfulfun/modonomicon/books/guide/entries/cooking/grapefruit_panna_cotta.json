@@ -15,6 +15,9 @@
     "id": "fruitfulfun:grapefruit_panna_cotta"
   },
   "id": "fruitfulfun:cooking/grapefruit_panna_cotta",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.fruitfulfun.guide.cooking.grapefruit_panna_cotta.name",
   "sort_number": 0,
   "x": 0,

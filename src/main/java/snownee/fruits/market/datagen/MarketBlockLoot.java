@@ -22,6 +22,6 @@ public final class MarketBlockLoot extends KiwiBlockLoot {
 				CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
 						.include(MarketModule.MARKET_MONEY.get())
 						.include(MarketModule.MARKET_ORDERS.get())));
-		handleDefault(this::createSingleItemTable);
+		handleDefault(block -> block.asItem() == net.minecraft.world.item.Items.AIR ? null : createSingleItemTable(block));
 	}
 }

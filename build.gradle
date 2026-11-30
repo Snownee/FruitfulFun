@@ -78,11 +78,11 @@ dependencies {
     compileOnlyApi("mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}")
     implementation("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
 
-    implementation "libs:Kiwi-mc26.2-Fabric-${project.kiwi_version}"
-    annotationProcessor "libs:Kiwi-mc26.2-Fabric-${project.kiwi_version}"
+    implementation "libs:Kiwi-mc26.3-Fabric-${project.kiwi_version}"
+    annotationProcessor "libs:Kiwi-mc26.3-Fabric-${project.kiwi_version}"
 //    implementation "maven.modrinth:kiwi:${project.kiwi_version}+fabric"
 //    annotationProcessor "maven.modrinth:kiwi:${project.kiwi_version}+fabric"
-    implementation "libs:Lychee-mc26.2-Fabric-${project.lychee_version}"
+    implementation "libs:Lychee-mc26.3-Fabric-${project.lychee_version}"
 //    implementation "maven.modrinth:lychee:${project.lychee_version}+fabric"
     implementation "maven.modrinth:jade:${project.jade_version}+fabric"
 
@@ -91,7 +91,7 @@ dependencies {
 //    implementation "curse.maven:selene-499980:4981682"
 //    implementation "maven.modrinth:supplementaries:8rvsAEun"
 
-    implementation("vectorwing:FarmersDelight:${fdrf_version}") {
+    implementation("maven.modrinth:farmers-delight-refabricated:${fdrf_version}") {
         exclude(group: "net.fabricmc")
     }
 
@@ -99,7 +99,7 @@ dependencies {
 //    implementation "maven.modrinth:suggestion-tweaker:1.20-1.5.1+fabric"
 
 //    implementation "maven.modrinth:modonomicon:6vDUtYef"
-    implementation("com.klikli_dev:modonomicon-26.2-fabric:2.5.0") { transitive = false }
+    implementation("com.klikli_dev:modonomicon-26.3-fabric:2.23.1") { transitive = false }
 }
 
 loom {

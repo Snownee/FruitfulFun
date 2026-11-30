@@ -23,12 +23,7 @@
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:would_survive",
-        "state": {
-          "Name": "fruitfulfun:lime_sapling",
-          "Properties": {
-            "stage": "0"
-          }
-        }
+        "state": "fruitfulfun:lime_sapling"
       }
     }
   ]

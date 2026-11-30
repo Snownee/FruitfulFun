@@ -2,6 +2,7 @@ package snownee.fruits.bee.network;
 
 import java.util.Objects;
 
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -21,10 +22,22 @@ public record SSetPinkGlowPacket(IntList affectedEntities) implements CustomPack
 	public static final CustomPacketPayload.Type<SSetPinkGlowPacket> TYPE = new CustomPacketPayload.Type<>(
 			FruitfulFun.id("set_pink_glow"));
 
-	public static final StreamCodec<RegistryFriendlyByteBuf, SSetPinkGlowPacket> STREAM_CODEC = StreamCodec.composite(
-			StreamCodec.of(RegistryFriendlyByteBuf::writeIntIdList, RegistryFriendlyByteBuf::readIntIdList),
-			SSetPinkGlowPacket::affectedEntities,
-			SSetPinkGlowPacket::new);
+	public static final StreamCodec<RegistryFriendlyByteBuf, SSetPinkGlowPacket> STREAM_CODEC = StreamCodec.of(
+			(buf, packet) -> {
+				IntList list = packet.affectedEntities();
+				buf.writeVarInt(list.size());
+				for (int i = 0; i < list.size(); i++) {
+					buf.writeVarInt(list.getInt(i));
+				}
+			},
+			buf -> {
+				int size = buf.readVarInt();
+				IntList list = new IntArrayList(size);
+				for (int i = 0; i < size; i++) {
+					list.add(buf.readVarInt());
+				}
+				return new SSetPinkGlowPacket(list);
+			});
 
 	@Override
 	public CustomPacketPayload.Type<SSetPinkGlowPacket> type() {

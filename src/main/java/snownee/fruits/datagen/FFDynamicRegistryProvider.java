@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BlockStateProviders;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
@@ -17,12 +18,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPattern;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.RandomSelectorFeature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
@@ -40,8 +38,9 @@ public class FFDynamicRegistryProvider extends FabricDynamicRegistryProvider {
 
 	@Override
 	protected void configure(HolderLookup.Provider registries, FabricDynamicRegistryProvider.Entries entries) {
-		entries.addAll(registries.lookupOrThrow(Registries.CONFIGURED_FEATURE));
+		entries.addAll(registries.lookupOrThrow(Registries.FEATURE));
 		entries.addAll(registries.lookupOrThrow(Registries.PLACED_FEATURE));
+		entries.addAll(registries.lookupOrThrow(Registries.BLOCK_STATE_PROVIDER));
 		entries.addAll(registries.lookupOrThrow(FFRegistries.BEE_VARIANT_KEY));
 		entries.addAll(registries.lookupOrThrow(FFRegistries.MARKET_PRICE_KEY));
 		addBannerPatterns(entries);
@@ -56,8 +55,9 @@ public class FFDynamicRegistryProvider extends FabricDynamicRegistryProvider {
 		}
 	}
 
-	public static void configureConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-		BlockStateProvider belowTrunk = TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(context.lookup(Registries.BIOME));
+	public static void configureConfiguredFeatures(BootstrapContext<Feature> context) {
+		Holder<BlockStateProvider> belowTrunk = context.lookup(Registries.BLOCK_STATE_PROVIDER)
+				.getOrThrow(BlockStateProviders.SOIL_BENEATH_TREE);
 		for (Holder.Reference<FruitType> holder : FFRegistries.FRUIT_TYPE.listElements().toList()) {
 			FruitType type = holder.value();
 			Identifier id = holder.key().identifier();
@@ -65,21 +65,17 @@ public class FFDynamicRegistryProvider extends FabricDynamicRegistryProvider {
 					id,
 					false,
 					belowTrunk,
-					(location, config) -> context.register(FFTreeGrowers.createKey(location), cf(Feature.TREE, config)));
+					(location, feature) -> context.register(FFTreeGrowers.createKey(location), feature));
 			List<WeightedPlacedFeature> features = Lists.newArrayList();
 			type.makeFeatures(
-					id, true, belowTrunk, (location, config) -> {
-						ResourceKey<ConfiguredFeature<?, ?>> key = FFTreeGrowers.createKey(location.withSuffix("_wg"));
-						ConfiguredFeature<TreeConfiguration, ?> cf = cf(Feature.TREE, config);
-						Holder<ConfiguredFeature<?, ?>> featureHolder = context.register(key, cf);
+					id, true, belowTrunk, (location, feature) -> {
+						ResourceKey<Feature> key = FFTreeGrowers.createKey(location.withSuffix("_wg"));
+						Holder<Feature> featureHolder = context.register(key, feature);
 						features.add(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(featureHolder), 0.333f));
 					});
 			if (type.tier == 0) {
-				ResourceKey<ConfiguredFeature<?, ?>> key = FFTreeGrowers.createKey(id.withSuffix("_random"));
-				ConfiguredFeature<?, ?> cf = cf(
-						Feature.RANDOM_SELECTOR,
-						new RandomFeatureConfiguration(features, features.removeFirst().feature()));
-				context.register(key, cf);
+				ResourceKey<Feature> key = FFTreeGrowers.createKey(id.withSuffix("_random"));
+				context.register(key, new RandomSelectorFeature(features, features.removeFirst().feature()));
 			}
 		}
 	}
@@ -94,18 +90,14 @@ public class FFDynamicRegistryProvider extends FabricDynamicRegistryProvider {
 			}
 			Identifier id = holder.key().identifier();
 			PlacedFeature placedFeature = makePlacedFeature(
-					context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(FFTreeGrowers.createKey(id.withSuffix("_random"))),
+					context.lookup(Registries.FEATURE).getOrThrow(FFTreeGrowers.createKey(id.withSuffix("_random"))),
 					type.sapling.get());
 			context.register(ResourceKey.create(Registries.PLACED_FEATURE, id), placedFeature);
 		}
 	}
 
-	public static PlacedFeature makePlacedFeature(Holder<ConfiguredFeature<?, ?>> configuredFeature, Block sapling) {
-		return new PlacedFeature(configuredFeature, VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(64), sapling));
-	}
-
-	public static <FC extends FeatureConfiguration, F extends Feature<FC>> ConfiguredFeature<FC, ?> cf(F feature, FC config) {
-		return new ConfiguredFeature<>(feature, config);
+	public static PlacedFeature makePlacedFeature(Holder<Feature> feature, Block sapling) {
+		return new PlacedFeature(feature, VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(64), sapling));
 	}
 
 	@Override

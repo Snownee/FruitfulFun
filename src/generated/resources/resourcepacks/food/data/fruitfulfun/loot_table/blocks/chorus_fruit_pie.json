@@ -5,19 +5,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "fruitfulfun:chorus_fruit_pie",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "servings": "4"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "fruitfulfun:chorus_fruit_pie",
+            "state": {
+              "servings": "4"
             }
-          ],
+          },
           "name": "fruitfulfun:chorus_fruit_pie"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ]
 }
