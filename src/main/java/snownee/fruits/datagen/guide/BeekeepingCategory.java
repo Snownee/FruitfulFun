@@ -137,7 +137,7 @@ public class BeekeepingCategory extends IndexModeCategoryProvider {
 					突变剂可以大幅提高特定基因在后代中的突变率。使用方法：繁殖前手持突变剂与亲代交互。
 					<#if cfg:fruitfulfun.common.mutagenRecipe>
 					
-					突变剂由瓶子草酿造而成<#if cfg:fruitfulfun.common.imperfectMutagenChance!=0>，并且有一定概率酿制失败。酿坏的突变剂没法使用，但可以回收成玻璃瓶<#endif>。
+					突变剂由瓶子草酿造而成，并且有一定概率酿制失败。酿坏的突变剂没法使用，但可以回收成玻璃瓶。
 					<#endif>
 					"""));
 

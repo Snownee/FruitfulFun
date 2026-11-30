@@ -86,8 +86,6 @@ public final class FFCommonConfig {
 	@KiwiConfig.Path("mutationRate.FT2")
 	public static float mutationRateFT2 = 0.06f;
 	@KiwiConfig.Range(min = 0, max = 1)
-	public static float imperfectMutagenChance = 0.15f;
-	@KiwiConfig.Range(min = 0, max = 1)
 	public static float mutagenMutationRate = 0.8f;
 
 	@KiwiConfig.Path("haunting.enabled")

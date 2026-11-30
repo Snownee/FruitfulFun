@@ -12,13 +12,10 @@ import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import me.shedaniel.rei.plugin.common.displays.DefaultInformationDisplay;
-import me.shedaniel.rei.plugin.common.displays.brewing.BrewingRecipe;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import snownee.fruits.FFCommonConfig;
 import snownee.fruits.Hooks;
 import snownee.fruits.bee.BeeModule;
-import snownee.fruits.bee.genetics.MutagenItem;
 import snownee.fruits.compat.lychee.LycheeCompatClient;
 import snownee.fruits.gadget.GadgetModule;
 
@@ -34,7 +31,7 @@ public class FFREICompat implements REIClientPlugin {
 
 	@Override
 	public void registerDisplays(DisplayRegistry registry) {
-		if (FFCommonConfig.isMutagenRecipeEnabled()) {
+		if (Hooks.bee && !FFCommonConfig.isMutagenRecipeEnabled()) {
 			CategoryIdentifier<Display> categoryIdentifier = CategoryIdentifier.of("minecraft", "plugins/brewing");
 			registry.registerVisibilityPredicate((category, display) -> {
 				if (category.getCategoryIdentifier().equals(categoryIdentifier) && display.getOutputEntries().stream()
@@ -44,16 +41,12 @@ public class FFREICompat implements REIClientPlugin {
 								return false;
 							}
 							ItemStack output = $.castValue();
-							return output.has(BeeModule.MUTAGEN_CONTENT.get());
+							return output.getItem() == BeeModule.MUTAGEN.get();
 						})) {
 					return EventResult.interruptFalse();
 				}
 				return EventResult.pass();
 			});
-			registry.add(new BrewingRecipe(
-					EntryIngredients.of(MutagenItem.BREWING_ITEM),
-					EntryIngredients.of(Items.POTION.getDefaultInstance()),
-					EntryIngredients.of(new ItemStack(BeeModule.MUTAGEN.get()))));
 		}
 
 		LycheeCompatClient.addInformation((items, component) -> {

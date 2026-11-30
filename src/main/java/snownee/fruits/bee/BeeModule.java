@@ -41,6 +41,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.BrewingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -59,6 +60,7 @@ import snownee.fruits.bee.genetics.BeeHasTrait;
 import snownee.fruits.bee.genetics.BeeIsVariant;
 import snownee.fruits.bee.genetics.GeneData;
 import snownee.fruits.bee.genetics.Mutagen;
+import snownee.fruits.bee.genetics.MutagenBrewingRecipe;
 import snownee.fruits.bee.genetics.MutagenItem;
 import snownee.fruits.bee.genetics.Trait;
 import snownee.fruits.bee.genetics.TransformBees;
@@ -94,6 +96,8 @@ public class BeeModule extends AbstractModule {
 	public static final KiwiGO<RecipeSerializer<HybridizingRecipe>> RECIPE_SERIALIZER = go(() -> new RecipeSerializer<>(
 			HybridizingRecipe.CODEC,
 			HybridizingRecipe.STREAM_CODEC));
+	@Name("mutagen_brewing")
+	public static final KiwiGO<RecipeSerializer<BrewingRecipe>> MUTAGEN_BREWING_SERIALIZER = go(MutagenBrewingRecipe::serializer);
 	public static final KiwiGO<ContextualConditionType<BeeHasTrait>> BEE_HAS_TRAIT = go(
 			BeeHasTrait.Type::new,
 			LycheeRegistries.CONTEXTUAL.key());

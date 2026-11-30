@@ -24,7 +24,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.gameevent.GameEvent;
-import snownee.fruits.FFCommonConfig;
 import snownee.fruits.bee.BeeAttributes;
 import snownee.fruits.bee.BeeModule;
 import snownee.kiwi.item.ItemCategoryFiller;
@@ -87,17 +86,21 @@ public class MutagenItem extends ModItem implements ItemCategoryFiller {
 		return InteractionResult.SUCCESS_SERVER;
 	}
 
-	public ItemStack randomMutagen(boolean containsImperfect, @Nullable RandomSource random) {
+	public ItemStack randomMutagen(@Nullable RandomSource random) {
 		if (random == null) {
 			random = RANDOM;
-		}
-		if (containsImperfect && random.nextFloat() < FFCommonConfig.imperfectMutagenChance) {
-			return imperfectMutagen();
 		}
 		Allele allele = Util.getRandom(List.copyOf(Allele.values()), random);
 		ItemStack stack = new ItemStack(this);
 		stack.set(BeeModule.MUTAGEN_CONTENT.get(), new Mutagen(allele.codename, allele.color));
 		return stack;
+	}
+
+	public ItemStack randomMutagen(float imperfectChance, @Nullable RandomSource random) {
+		if (random == null) {
+			random = RANDOM;
+		}
+		return random.nextFloat() < imperfectChance ? imperfectMutagen() : randomMutagen(random);
 	}
 
 	public ItemStack imperfectMutagen() {
@@ -110,7 +113,7 @@ public class MutagenItem extends ModItem implements ItemCategoryFiller {
 	public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
 		if (owner instanceof ServerPlayer player && !itemStack.has(BeeModule.MUTAGEN_CONTENT.get())) {
 			itemStack.shrink(1);
-			player.addItem(randomMutagen(false, player.getRandom()));
+			player.addItem(randomMutagen(player.getRandom()));
 		}
 	}
 

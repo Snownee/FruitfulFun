@@ -53,7 +53,9 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.predicates.PotionsPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -63,15 +65,20 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PotionIngredient;
 import net.minecraft.world.level.ItemLike;
 import snownee.fruits.CoreModule;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.bee.BeeModule;
+import snownee.fruits.bee.genetics.MutagenBrewingRecipe;
+import snownee.fruits.bee.genetics.MutagenItem;
 import snownee.fruits.cherry.CherryModule;
 import snownee.fruits.cosmetic.CosmeticModule;
 import snownee.fruits.food.FoodModule;
@@ -186,6 +193,13 @@ public class FFRecipes extends FabricRecipeProvider {
 						.requires(BeeModule.MUTAGEN)
 						.unlockedBy(getHasName(BeeModule.MUTAGEN), has(BeeModule.MUTAGEN))
 						.save(beeExporter, getConversionRecipeName(Items.GLASS_BOTTLE, BeeModule.MUTAGEN));
+				beeExporter.accept(
+						ResourceKey.create(Registries.RECIPE, FruitfulFun.id("mutagen_brewing")),
+						new MutagenBrewingRecipe(
+								PotionIngredient.of(Items.POTION, PotionsPredicate.ofPotion(Potions.WATER)),
+								PotionIngredient.of(MutagenItem.BREWING_ITEM),
+								0.15F),
+						null);
 				shaped(RecipeCategory.TOOLS, BeeModule.INSPECTOR.get())
 						.pattern("A")
 						.pattern("B")

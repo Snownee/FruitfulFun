@@ -12,15 +12,11 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import snownee.fruits.FFCommonConfig;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.Hooks;
 import snownee.fruits.bee.BeeModule;
-import snownee.fruits.bee.genetics.Mutagen;
-import snownee.fruits.bee.genetics.MutagenItem;
 import snownee.fruits.compat.lychee.LycheeCompatClient;
 import snownee.fruits.gadget.GadgetModule;
 
@@ -36,16 +32,6 @@ public class FFJEICompat implements IModPlugin {
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
-		if (FFCommonConfig.isMutagenRecipeEnabled()) {
-			NoHashBrewingRecipe brewingRecipe = new NoHashBrewingRecipe(
-					BeeModule.MUTAGEN.key(),
-					List.of(new ItemStack(MutagenItem.BREWING_ITEM)),
-					List.of(Items.POTION.getDefaultInstance()),
-					new ItemStack(BeeModule.MUTAGEN.get()),
-					1);
-			registration.addRecipes(RecipeTypes.BREWING, List.of(brewingRecipe));
-		}
-
 		LycheeCompatClient.addInformation(registration::addItemStackInfo);
 	}
 
@@ -58,11 +44,11 @@ public class FFJEICompat implements IModPlugin {
 
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-		if (FFCommonConfig.isMutagenRecipeEnabled()) {
+		if (Hooks.bee && !FFCommonConfig.isMutagenRecipeEnabled()) {
 			IRecipeLookup<IJeiBrewingRecipe> recipeLookup = jeiRuntime.getRecipeManager().createRecipeLookup(RecipeTypes.BREWING);
-			List<IJeiBrewingRecipe> recipes = recipeLookup.get().filter($ -> !$.getPotionOutput()
-					.getOrDefault(BeeModule.MUTAGEN_CONTENT.get(), Mutagen.IMPERFECT)
-					.isImperfect()).toList();
+			List<IJeiBrewingRecipe> recipes = recipeLookup.get()
+					.filter($ -> $.getPotionOutput().getItem() == BeeModule.MUTAGEN.get())
+					.toList();
 			jeiRuntime.getRecipeManager().hideRecipes(RecipeTypes.BREWING, recipes);
 		}
 	}
