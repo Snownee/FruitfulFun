@@ -54,7 +54,6 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.animal.bee.Bee;
@@ -79,11 +78,8 @@ import snownee.fruits.FFCommonConfig;
 import snownee.fruits.FFRegistries;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.Hooks;
-import snownee.fruits.bee.BeeAttributes;
 import snownee.fruits.bee.BeeModule;
-import snownee.fruits.bee.HauntingManager;
 import snownee.fruits.bee.genetics.GeneticSavedData;
-import snownee.fruits.bee.genetics.Trait;
 import snownee.fruits.cherry.CherryModule;
 import snownee.fruits.command.FFCommands;
 import snownee.fruits.compat.lychee.LycheeCompat;
@@ -304,21 +300,8 @@ public class CommonProxy implements ModInitializer {
 			FFPlayer.of(newPlayer).fruits$setGeneNames(map);
 		});
 
-		UseEntityCallback.EVENT.register((player, level, hand, target, hitResult) -> {
-			FFPlayer ffPlayer = FFPlayer.of(player);
-			if (target instanceof LivingEntity && !target.is(BeeModule.CANNOT_HAUNT) &&
-					ffPlayer.fruits$hauntingTarget() instanceof Bee bee && BeeAttributes.of(bee).hasTrait(Trait.GHOST)) {
-				if (!level.isClientSide()) {
-					ffPlayer.fruits$setHauntingTarget(target);
-					HauntingManager manager = ffPlayer.fruits$hauntingManager();
-					if (manager != null) {
-						manager.storeBee(bee);
-					}
-				}
-				return InteractionResult.SUCCESS_SERVER;
-			}
-			return InteractionResult.PASS;
-		});
+		UseEntityCallback.EVENT.register((player, level, hand, target, hitResult) ->
+				BeeModule.tryHauntEntity(player, target) ? InteractionResult.SUCCESS_SERVER : InteractionResult.PASS);
 
 		ItemComponentTooltipProviderRegistry.addFirst(BeeModule.BOUND_ENTITY.getOrCreate());
 		ItemComponentTooltipProviderRegistry.addFirst(BeeModule.MUTAGEN_CONTENT.getOrCreate());
