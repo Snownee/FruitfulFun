@@ -377,6 +377,8 @@
   "fruitfulfun.config.beeRiding.verticalSpeedMultiplier.desc": "",
   "fruitfulfun.config.beehiveTrade": "Beehive Trade",
   "fruitfulfun.config.beehiveTrade.desc": "",
+  "fruitfulfun.config.beehiveWaxing": "Beehive Waxing",
+  "fruitfulfun.config.beehiveWaxing.desc": "Allows honeycomb to wax beehives. While waxed, a beehive freezes its bees and drops as if mined with Silk Touch, until the wax wears off.",
   "fruitfulfun.config.brewerMaxSpeedRequirement": "Brewer Max Speed Requirement",
   "fruitfulfun.config.brewerMaxSpeedRequirement.desc": "",
   "fruitfulfun.config.cherryParticle": "Cherry Particle",

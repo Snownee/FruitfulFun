@@ -19,7 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import snownee.fruits.Hooks;
+import snownee.fruits.FFCommonConfig;
 import snownee.fruits.duck.FFBeehiveBlockEntity;
 
 @Mixin(AxeItem.class)
@@ -42,7 +42,8 @@ public class AxeItemMixin {
 			@Local(argsOnly = true, name = "pos") BlockPos pos,
 			@Local(argsOnly = true, name = "player") @Nullable Player player,
 			@Local(argsOnly = true, name = "oldState") BlockState oldState) {
-		if (Hooks.bee || !oldState.is(BlockTags.BEEHIVES) || !(level.getBlockEntity(pos) instanceof FFBeehiveBlockEntity be) ||
+		if (!FFCommonConfig.isBeehiveWaxingEnabled() || !oldState.is(BlockTags.BEEHIVES) ||
+				!(level.getBlockEntity(pos) instanceof FFBeehiveBlockEntity be) ||
 				be.fruits$findWaxedMarkers().isEmpty() || !be.fruits$isWaxed()) {
 			return original.call();
 		}
