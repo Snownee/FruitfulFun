@@ -256,11 +256,11 @@ public class FruitBoardScreen extends Screen {
 		if (spectating) {
 			return false;
 		}
-		if (event.button() == 1) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
 			cancelPath();
 			return true;
 		}
-		if (event.button() == 0 && !inputBlocked()) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && !inputBlocked()) {
 			if (clickMode) {
 				completePath(event.x(), event.y());
 				return true;
@@ -377,7 +377,7 @@ public class FruitBoardScreen extends Screen {
 		if (spectating) {
 			return false;
 		}
-		if (event.button() == 0 && pressing && !inputBlocked() && !path.isEmpty()) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && pressing && !inputBlocked() && !path.isEmpty()) {
 			extendPath(event.x(), event.y());
 			return true;
 		}
@@ -389,7 +389,7 @@ public class FruitBoardScreen extends Screen {
 		if (spectating) {
 			return false;
 		}
-		if (event.button() == 0 && pressing) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && pressing) {
 			pressing = false;
 			double dx = event.x() - pressX;
 			double dy = event.y() - pressY;

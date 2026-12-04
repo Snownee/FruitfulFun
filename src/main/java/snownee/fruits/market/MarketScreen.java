@@ -12,6 +12,8 @@ import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -300,7 +302,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 		}
 		if (orderMode && !isOverOrderModeButton(event)) {
 			if (hoveredSlot != null && hoveredSlot.index < MarketMenu.MARKET_SLOTS) {
-				if (event.button() == 0) {
+				if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 					if (event.hasControlDown() && !orders.get(hoveredSlot.index).isEmpty()) {
 						dragSource = hoveredSlot.index;
 						return true;
@@ -308,7 +310,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 					openCatalog(hoveredSlot.index);
 					return true;
 				}
-				if (event.button() == 1) {
+				if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
 					CSetOrderPacket.send(hoveredSlot.index, ItemStack.EMPTY);
 					return true;
 				}
