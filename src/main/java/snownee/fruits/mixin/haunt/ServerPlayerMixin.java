@@ -36,7 +36,10 @@ public class ServerPlayerMixin {
 	private void setCamera(@Nullable Entity newCamera, CallbackInfo ci) {
 		ServerPlayer player = (ServerPlayer) (Object) this;
 //		Hooks.debugInChat(player, "setCamera to %s".formatted(target == null ? "null" : target.getName().getString()));
-		if (Hooks.bee && (newCamera == null || newCamera == player) && FFPlayer.of(player).fruits$isHaunting()) {
+		if (Hooks.bee && newCamera == player && FFPlayer.of(player).fruits$isHaunting()) {
+			// Vanilla clears the camera with null when the spectated entity changes dimension, and moves the
+			// player along with it. That is not a request to stop haunting: BeeModule.onTeleported transfers
+			// the haunting to the entity that was created on the other side.
 //			Hooks.debugInChat(player, "setCamera 2 to %s".formatted(target == null ? "null" : target.getName().getString()));
 			FFPlayer.of(this).fruits$setHauntingTarget(player);
 		}

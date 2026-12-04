@@ -211,6 +211,11 @@ public abstract class PlayerMixin implements FFPlayer {
 	}
 
 	@Override
+	public void fruits$clearHaunting() {
+		hauntingManager = null;
+	}
+
+	@Override
 	public boolean fruits$isHaunting() {
 		return fruits$hauntingTarget() != null;
 	}
