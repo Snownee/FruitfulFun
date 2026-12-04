@@ -61,6 +61,9 @@ public class HauntingManager {
 	}
 
 	public void getExorcised(ServerPlayer player) {
+		// The body followed the camera on the server, but the client body was never moved along with it.
+		// Sync it before the camera returns to the player, or the player would be yanked back to where the haunting began.
+		player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
 		player.setCamera(null);
 		if (isGhostBee) {
 			addNegativeEffects((LivingEntity) target);
