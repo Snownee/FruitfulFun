@@ -377,6 +377,8 @@
 	"fruitfulfun.config.beeRiding.verticalSpeedMultiplier.desc": "",
 	"fruitfulfun.config.beehiveTrade": "Beehive Trade",
 	"fruitfulfun.config.beehiveTrade.desc": "",
+	"fruitfulfun.config.beehiveWaxing": "蜂巢打蜡",
+	"fruitfulfun.config.beehiveWaxing.desc": "允许用蜜脾给蜂巢打蜡。打蜡期间蜂巢会冻结蜂群活动，并以精准采集的方式掉落，直到蜡效果消失。",
 	"fruitfulfun.config.brewerMaxSpeedRequirement": "酿造机最大速度需求",
 	"fruitfulfun.config.brewerMaxSpeedRequirement.desc": "",
 	"fruitfulfun.config.cherryParticle": "Cherry Particle",

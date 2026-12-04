@@ -39,6 +39,7 @@ public final class FFCommonConfig {
 	@KiwiConfig.Range(min = 0, max = 99)
 	public static int wanderingTraderSaplingPrice = 12;
 	public static boolean beehiveTrade = true;
+	public static boolean beehiveWaxing = true;
 	@KiwiConfig.Range(min = 0)
 	public static int beeNaturalHealingInterval = 900;
 	@KiwiConfig.Path("bee.wanderTargetFixing") // fix: bees wandering to spots out of sight, e.g. above the ceiling
@@ -171,5 +172,9 @@ public final class FFCommonConfig {
 
 	public static boolean isMutagenRecipeEnabled() {
 		return Hooks.bee && mutagenRecipe;
+	}
+
+	public static boolean isBeehiveWaxingEnabled() {
+		return Hooks.bee && beehiveWaxing;
 	}
 }
