@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ParticleUtils;
@@ -48,6 +49,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import snownee.fruits.FFCommonConfig;
@@ -340,23 +342,47 @@ public class BeeModule extends AbstractModule {
 		return value;
 	}
 
-	public static void changeDimension(ServerLevel destination, Entity entity, @Nullable Entity newEntity) {
-		if (!Hooks.bee || !FFCommonConfig.hauntingCrossDimensional || newEntity == null) {
+	/**
+	 * A non-player entity that changes dimension is removed on the old side and recreated on the new one.
+	 * Moves the haunting over to the replacement entity, so the owner keeps possessing it.
+	 */
+	public static void onTeleported(Entity entity, @Nullable Entity newEntity) {
+		if (!Hooks.bee || newEntity == null || newEntity == entity) {
 			return;
 		}
-		if (!(entity instanceof FFLivingEntity)) {
+		if (!(entity instanceof FFLivingEntity) || !(newEntity instanceof FFLivingEntity)) {
 			return;
 		}
-		Player hauntedBy = ((FFLivingEntity) entity).fruits$getHauntedBy();
-//		if (hauntedBy == null || !hauntedBy.canChangeDimensions()) {
-//			return;
-//		}
-//		if (hauntedBy.portalEntrancePos == null || destination.dimension() == Level.NETHER) {
-//			hauntedBy.portalEntrancePos = entity.portalEntrancePos;
-//		}
-//		Entity newSpectator = hauntedBy.changeDimension(destination);
-//		if (newSpectator instanceof FFPlayer ffPlayer) {
-//			ffPlayer.fruits$setHauntingTarget(newEntity);
-//		}
+		if (!(((FFLivingEntity) entity).fruits$getHauntedBy() instanceof ServerPlayer player)) {
+			return;
+		}
+		FFPlayer ffPlayer = FFPlayer.of(player);
+		if (ffPlayer.fruits$hauntingTarget() != entity) {
+			return;
+		}
+		if (!FFCommonConfig.hauntingCrossDimensional) {
+			// The haunted body left the dimension: stop haunting instead of keeping a dead target.
+			ffPlayer.fruits$setHauntingTarget(player);
+			return;
+		}
+		if (player.level() != newEntity.level()) {
+			// Vanilla only moves players that spectate through the camera, and that path clears the camera.
+			// Make sure the owner always ends up in the same dimension as the body it possessed.
+			player.teleport(new TeleportTransition(
+					(ServerLevel) newEntity.level(),
+					newEntity.position(),
+					newEntity.getDeltaMovement(),
+					newEntity.getYRot(),
+					newEntity.getXRot(),
+					Set.of(),
+					TeleportTransition.DO_NOTHING));
+		}
+		HauntingManager manager = ffPlayer.fruits$hauntingManager();
+		ffPlayer.fruits$setHauntingTarget(newEntity);
+		HauntingManager newManager = ffPlayer.fruits$hauntingManager();
+		if (manager != null && newManager != null) {
+			newManager.inheritStoredBee(manager);
+			newManager.requestSync();
+		}
 	}
 }

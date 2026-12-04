@@ -1,5 +1,6 @@
 package snownee.fruits.mixin.haunt;
 
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -9,17 +10,40 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.portal.TeleportTransition;
+import snownee.fruits.FFCommonConfig;
 import snownee.fruits.Hooks;
+import snownee.fruits.bee.BeeModule;
 import snownee.fruits.duck.FFLivingEntity;
 import snownee.fruits.duck.FFPlayer;
 
 @Mixin(Entity.class)
 public class EntityMixin {
-//	@Inject(method = "changeDimension", at = @At("TAIL"))
-//	private void changeDimension(ServerLevel destination, CallbackInfoReturnable<Entity> cir) {
-//		BeeModule.changeDimension(destination, (Entity) (Object) this, cir.getReturnValue());
-//	}
+	@Inject(
+			method = "teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/world/entity/Entity;",
+			at = @At("RETURN"))
+	private void onTeleport(TeleportTransition transition, CallbackInfoReturnable<Entity> cir) {
+		BeeModule.onTeleported((Entity) (Object) this, cir.getReturnValue());
+	}
+
+	@WrapOperation(
+			method = "teleportSpectators",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/server/level/ServerPlayer;teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/server/level/ServerPlayer;"))
+	private @Nullable ServerPlayer skipCrossDimensionalHaunting(
+			ServerPlayer player,
+			TeleportTransition transition,
+			Operation<ServerPlayer> original) {
+		// The haunting does not cross dimensions in this mode, so the owner has to stay behind.
+		if (Hooks.bee && !FFCommonConfig.hauntingCrossDimensional &&
+				FFPlayer.of(player).fruits$hauntingTarget() == (Entity) (Object) this) {
+			return null;
+		}
+		return original.call(player, transition);
+	}
 
 	@WrapOperation(
 			method = "move", at = @At(

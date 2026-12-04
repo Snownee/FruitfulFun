@@ -31,6 +31,11 @@ public interface FFPlayer {
 
 	@Nullable HauntingManager fruits$hauntingManager();
 
+	/**
+	 * Forgets the current haunting, without running the exorcism.
+	 */
+	void fruits$clearHaunting();
+
 	boolean fruits$isHaunting();
 
 	void fruits$ensureCamera();
