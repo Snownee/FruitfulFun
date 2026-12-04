@@ -1,6 +1,7 @@
 package snownee.fruits.bee.network;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import io.netty.buffer.ByteBuf;
@@ -51,7 +52,10 @@ public record SInspectBeeReplyPacket(int id, List<Trait> traits, List<String> po
 				if (mc.player == null) {
 					return;
 				}
-				List<Trait> realTraits = packet.traits().stream().sorted().toList();
+				List<Trait> realTraits = packet.traits()
+						.stream()
+						.sorted(Comparator.comparing(Trait::name))
+						.toList();
 				InspectorClientHandler.writeToBook(packet.id(), mc.player, realTraits, packet.pollens(), packet.genes());
 			});
 		}

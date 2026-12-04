@@ -69,7 +69,7 @@ public class InspectorProvider implements IServerDataProvider<EntityAccessor> {
 			}
 			data.put("Pollens", list);
 		}
-		Set<Trait> traits = attributes.genes().traits();
+		List<Trait> traits = attributes.genes().traits().stream().sorted(Comparator.comparing(Trait::name)).toList();
 		if (!traits.isEmpty()) {
 			ListTag list = new ListTag();
 			for (Trait trait : traits) {
