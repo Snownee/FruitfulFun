@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import snownee.fruits.CoreModule;
 import snownee.fruits.FFBoats;
 import snownee.fruits.FFFruitTypes;
@@ -94,7 +95,7 @@ public class CherryModule extends AbstractModule {
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_hanging_sign")
 	public static final ItemObject<Item> REDLOVE_SIGN_ITEM = item($ -> new BlockItem(
 			REDLOVE_SIGN.get(),
-			$.stacksTo(16).signText()));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText()));
 	@NoItem
 	public static final BlockObject<Block> REDLOVE_HANGING_SIGN = block(
 			$ -> new CeilingHangingSignBlock(REDLOVE_WOOD_TYPE, $),
@@ -107,7 +108,7 @@ public class CherryModule extends AbstractModule {
 	public static final ItemObject<Item> REDLOVE_HANGING_SIGN_ITEM = item($ -> new HangingSignItem(
 			REDLOVE_HANGING_SIGN.get(),
 			REDLOVE_WALL_HANGING_SIGN.get(),
-			$.stacksTo(16)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16)));
 	@Category(value = {Categories.BUILDING_BLOCKS, Categories.NATURAL_BLOCKS}, after = {"cherry_button", "cherry_log"})
 	public static final BlockObject<Block> REDLOVE_LOG = block(RotatedPillarBlock::new, () -> Blocks.CHERRY_LOG);
 	@Category(value = Categories.BUILDING_BLOCKS, after = "fruitfulfun:redlove_log")
@@ -137,10 +138,12 @@ public class CherryModule extends AbstractModule {
 			$ -> new ButtonBlock(REDLOVE_SET_TYPE, 30, $),
 			() -> Blocks.CHERRY_BUTTON);
 	@Category(value = Categories.TOOLS_AND_UTILITIES, after = "cherry_boat")
-	public static final ItemObject<BoatItem> REDLOVE_BOAT = item($ -> new BoatItem(FFBoats.REDLOVE_BOAT.getOrCreate(), $.stacksTo(1)));
+	public static final ItemObject<BoatItem> REDLOVE_BOAT = item($ -> new BoatItem(
+			FFBoats.REDLOVE_BOAT.getOrCreate(),
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
 	public static final ItemObject<BoatItem> REDLOVE_CHEST_BOAT = item($ -> new BoatItem(
 			FFBoats.REDLOVE_CHEST_BOAT.getOrCreate(),
-			$.stacksTo(1)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_shelf")
 	public static final BlockObject<ShelfBlock> REDLOVE_SHELF = block(ShelfBlock::new, () -> Blocks.CHERRY_SHELF);
 	public static final KiwiGO<SimpleParticleType> PETAL_CHERRY = go(() -> new SimpleParticleType(false));

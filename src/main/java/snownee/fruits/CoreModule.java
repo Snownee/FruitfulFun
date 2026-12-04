@@ -66,6 +66,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import snownee.fruits.block.FruitLeavesBlock;
 import snownee.fruits.block.entity.FruitTreeBlockEntity;
 import snownee.fruits.block.entity.SlidingDoorEntity;
@@ -107,7 +108,7 @@ public final class CoreModule extends AbstractModule {
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_hanging_sign")
 	public static final ItemObject<Item> CITRUS_SIGN_ITEM = item($ -> new BlockItem(
 			CITRUS_SIGN.get(),
-			$.stacksTo(16).signText()));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText()));
 	@NoItem
 	public static final BlockObject<Block> CITRUS_HANGING_SIGN = block(
 			$ -> new CeilingHangingSignBlock(CITRUS_WOOD_TYPE, $),
@@ -120,7 +121,7 @@ public final class CoreModule extends AbstractModule {
 	public static final ItemObject<Item> CITRUS_HANGING_SIGN_ITEM = item($ -> new HangingSignItem(
 			CITRUS_HANGING_SIGN.get(),
 			CITRUS_WALL_HANGING_SIGN.get(),
-			$.stacksTo(16)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16)));
 	public static final TagKey<Item> CITRUS_FRUITS = itemTag("c", "crops/citrus");
 	@Category(value = Categories.FOOD_AND_DRINKS, after = "chorus_fruit")
 	public static final ItemObject<Item> TANGERINE = citrusFood(Foods.TANGERINE);
@@ -193,10 +194,12 @@ public final class CoreModule extends AbstractModule {
 			() -> Blocks.OAK_PRESSURE_PLATE);
 	public static final BlockObject<Block> CITRUS_BUTTON = block($ -> new ButtonBlock(CITRUS_SET_TYPE, 30, $), () -> Blocks.OAK_BUTTON);
 	@Category(value = Categories.TOOLS_AND_UTILITIES, after = "cherry_boat")
-	public static final ItemObject<BoatItem> CITRUS_BOAT = item($ -> new BoatItem(FFBoats.CITRUS_BOAT.getOrCreate(), $.stacksTo(1)));
+	public static final ItemObject<BoatItem> CITRUS_BOAT = item($ -> new BoatItem(
+			FFBoats.CITRUS_BOAT.getOrCreate(),
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
 	public static final ItemObject<BoatItem> CITRUS_CHEST_BOAT = item($ -> new BoatItem(
 			FFBoats.CITRUS_CHEST_BOAT.getOrCreate(),
-			$.stacksTo(1)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_shelf")
 	public static final BlockObject<ShelfBlock> CITRUS_SHELF = block(ShelfBlock::new, () -> Blocks.OAK_SHELF);
 	@Category(value = Categories.NATURAL_BLOCKS, after = "cherry_sapling")
