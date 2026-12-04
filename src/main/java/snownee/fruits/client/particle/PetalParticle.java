@@ -1,15 +1,18 @@
 package snownee.fruits.client.particle;
 
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 import com.google.common.collect.ImmutableList;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +23,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockCollisions;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
@@ -28,22 +32,24 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 
 public class PetalParticle extends SingleQuadParticle {
 
+	// A wind field drifting in time: petals sample it by position, so neighbours share the same gust
+	private static final SimplexNoise WIND = new SimplexNoise(RandomSource.create(0x5EEDL));
+
 	private final float rollStepX;
 	private final float rollStepZ;
+	private final float dragXZ;
+	private final float dragY;
 	private float rollX;
 	private float oRollX;
 	private boolean inWater;
-	private final float particleRandom;
 	private int sinceNotInWater;
 
 	private PetalParticle(ClientLevel level, double x, double y, double z, TextureAtlasSprite sprite) {
 		super(level, x, y, z, sprite);
 		lifetime = 300;
-		particleRandom = this.random.nextFloat();
 		age = random.nextInt(20);
 		quadSize = 0.075f + random.nextFloat() * 0.025f;
 		alpha = 0.7f + random.nextFloat() * 0.3f;
-		gravity = 7.5E-4f;
 
 		float baseMotionX = 0.5f + random.nextFloat() * 0.2f;
 		float baseMotionY = -0.75f;
@@ -68,6 +74,10 @@ public class PetalParticle extends SingleQuadParticle {
 
 		rollStepX = 0.1f + random.nextFloat() * 0.1f * (random.nextBoolean() ? 1 : -1);
 		rollStepZ = 0.1f + random.nextFloat() * 0.1f * (random.nextBoolean() ? 1 : -1);
+
+		// Air resistance differs per petal, so they neither fall at the same speed nor react to a gust alike
+		dragXZ = 0.955f + random.nextFloat() * 0.02f;
+		dragY = 0.92f + random.nextFloat() * 0.02f;
 
 		rCol = gCol = bCol = random.nextFloat() * 0.3f + 0.7f;
 	}
@@ -101,21 +111,24 @@ public class PetalParticle extends SingleQuadParticle {
 
 		boolean lastOnGround = onGround;
 		if (!onGround && !inWater) {
-			double time = age * (0.1 + particleRandom * 0.03);
-			double e = Math.sin(time) * 0.0025;
-			//			rCol = (float) (Math.sin(time) + 1) / 2;
-			yd -= e;
-			if (yd > 0) {
-				yd = 0;
-				xd += Math.sin(particleRandom * Mth.TWO_PI) * 0.0005;
-				zd += Math.cos(particleRandom * Mth.TWO_PI) * 0.0005;
-			}
-			time = (age + 3) * (0.1 + particleRandom * 0.03);
-			double d = Math.sin(time) * 0.0025;
-			xd += d;
-			zd += d;
-			roll += rollStepZ;
-			rollX += rollStepX;
+			double time = level.getGameTime() * 0.03;
+			double windX = WIND.get(x * 0.35, z * 0.35, time);
+			double windZ = WIND.get(x * 0.35 + 64.7, z * 0.35 + 64.7, time);
+			double windY = WIND.get(x * 0.35, z * 0.35 + 128.1, time * 1.5);
+
+			xd += windX * 0.002;
+			zd += windZ * 0.002;
+			// Gravity, balanced by the drag below into a ~0.02 blocks/tick terminal velocity
+			yd += windY * 0.00008 - 0.0022;
+
+			// Tumbling is driven by the wind, but a weak torque pulls the face back towards horizontal
+			roll += rollStepZ * (0.6f + 0.9f * (float) windZ);
+			rollX += rollStepX * (0.6f + 0.9f * (float) windX) - Mth.sin(rollX * 2) * 0.02f;
+
+			// A tilted petal slides sideways towards its low edge instead of dropping straight down
+			float yawCos = Mth.cos(rollX * 0.2f);
+			xd -= Mth.sin(rollX * 0.2f) * 0.0006f;
+			zd -= Mth.cos(rollX) * yawCos * 0.0006f;
 		}
 
 		if (sinceNotInWater > 0) {
@@ -136,16 +149,11 @@ public class PetalParticle extends SingleQuadParticle {
 			if (lastOnGround) {
 				age = lifetime - 60;
 			}
-			yd *= 0.998;
-			if (Math.abs(xd) > 0.3) {
-				xd *= 0.85;
-			}
-			if (Math.abs(yd) > 0.3) {
-				yd *= 0.85;
-			}
-			if (Math.abs(zd) > 0.3) {
-				zd *= 0.85;
-			}
+			// Face horizontal means a parachute, edge-on means slipping through the air
+			float faceUp = Math.abs(Mth.sin(rollX) * Mth.cos(rollX * 0.2f));
+			yd *= dragY - 0.06f * faceUp;
+			xd *= dragXZ;
+			zd *= dragXZ;
 		}
 	}
 
@@ -240,59 +248,34 @@ public class PetalParticle extends SingleQuadParticle {
 		return Entity.collideWithShapes(movement, boundingBox, ImmutableList.copyOf(colliders));
 	}
 
-//	@Override
-//	public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
-//		Vec3 vec3d = camera.position();
-//		float f = (float) (Mth.lerp(partialTicks, xo, x) - vec3d.x());
-//		float f1 = (float) (Mth.lerp(partialTicks, yo, y) - vec3d.y());
-//		float f2 = (float) (Mth.lerp(partialTicks, zo, z) - vec3d.z());
-//		Vector3f sub = new Vector3f(f, f1, f2);
-//		Quaternionf quaternion;
-//
-//		float rollZ = Mth.lerp(partialTicks, oRoll, roll);
-//		if (onGround || inWater || sinceNotInWater > 0 && sinceNotInWater < 5) {
-//			quaternion = Axis.XP.rotationDegrees(90);
-//			f1 += 0.005f + rollZ % 0.01f;
-//		} else {
-//			quaternion = new Quaternionf();
-//			float rollX = Mth.lerp(partialTicks, oRollX, this.rollX);
-//			quaternion.rotateX(rollX);
-//			quaternion.rotateY(rollX * 0.2F);
-//		}
-//		quaternion.rotateZ(rollZ);
-//		var quadNormal = new Vector3f(0.0F, 0.0F, 1.0F);
-//		quadNormal.rotate(quaternion);
-//		Vector3f[] vertex = new Vector3f[]{
-//				new Vector3f(-1.0F, -1.0F, 0.0F),
-//				new Vector3f(-1.0F, 1.0F, 0.0F),
-//				new Vector3f(1.0F, 1.0F, 0.0F),
-//				new Vector3f(1.0F, -1.0F, 0.0F)};
-//		float[] uv = new float[]{getU0(), getV0(), getU1(), getV1()};
-//		if (sub.dot(quadNormal) < 0) {
-//			for (int i = 0; i < 4; ++i) {
-//				vertex[i].mul(-1, 1, 1);
-//			}
-//			uv[0] = getU1();
-//			uv[2] = getU0();
-//		}
-//
-//		float f4 = getQuadSize(partialTicks);
-//		float alpha = f4 * this.alpha;
-//		f4 *= quadSize * 0.15f;
-//
-//		for (int i = 0; i < 4; ++i) {
-//			Vector3f vector3f = vertex[i];
-//			vector3f.rotate(quaternion);
-//			vector3f.mul(f4);
-//			vector3f.add(f, f1, f2);
-//		}
-//
-//		int j = getLightColor(partialTicks);
-//		buffer.vertex(vertex[0].x(), vertex[0].y(), vertex[0].z()).uv(uv[2], uv[3]).color(rCol, gCol, bCol, alpha).uv2(j).endVertex();
-//		buffer.vertex(vertex[1].x(), vertex[1].y(), vertex[1].z()).uv(uv[2], uv[1]).color(rCol, gCol, bCol, alpha).uv2(j).endVertex();
-//		buffer.vertex(vertex[2].x(), vertex[2].y(), vertex[2].z()).uv(uv[0], uv[1]).color(rCol, gCol, bCol, alpha).uv2(j).endVertex();
-//		buffer.vertex(vertex[3].x(), vertex[3].y(), vertex[3].z()).uv(uv[0], uv[3]).color(rCol, gCol, bCol, alpha).uv2(j).endVertex();
-//	}
+	// Not a billboard: the petal tumbles freely in the air and lies flat on the ground and on water
+	@Override
+	public void extract(QuadParticleRenderState state, Camera camera, float partialTicks) {
+		Quaternionf rotation = new Quaternionf();
+		float rollZ = Mth.lerp(partialTicks, oRoll, roll);
+		float offsetY = 0;
+		if (isLyingFlat()) {
+			rotation.rotationX(Mth.HALF_PI);
+			offsetY = 0.005f + rollZ % 0.01f;
+		} else {
+			float rollX = Mth.lerp(partialTicks, oRollX, this.rollX);
+			rotation.rotateX(rollX);
+			rotation.rotateY(rollX * 0.2F);
+		}
+		rotation.rotateZ(rollZ);
+
+		Vec3 cameraPos = camera.position();
+		float relativeX = (float) (Mth.lerp(partialTicks, xo, x) - cameraPos.x);
+		float relativeY = (float) (Mth.lerp(partialTicks, yo, y) - cameraPos.y) + offsetY;
+		float relativeZ = (float) (Mth.lerp(partialTicks, zo, z) - cameraPos.z);
+		extractRotatedQuad(state, rotation, relativeX, relativeY, relativeZ, partialTicks);
+		// quads are culled, so add the back face as a second rotated quad
+		extractRotatedQuad(state, rotation.rotateY(Mth.PI), relativeX, relativeY, relativeZ, partialTicks);
+	}
+
+	private boolean isLyingFlat() {
+		return onGround || inWater || sinceNotInWater > 0 && sinceNotInWater < 5;
+	}
 
 	public static class Factory implements ParticleProvider<SimpleParticleType> {
 		private final SpriteSet spriteSet;
