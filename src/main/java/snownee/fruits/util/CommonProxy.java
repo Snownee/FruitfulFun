@@ -229,6 +229,12 @@ public class CommonProxy implements ModInitializer {
 	public void onInitialize() {
 		if (!Hooks.neoforge) {
 			Kiwi.onInitialize();
+			// Block transformers are loaded from the data pack during server construction,
+			// which happens before the modules' init on a dedicated server
+			FFRegistrations.registerAxeConversion(CoreModule.CITRUS_LOG.get(), CoreModule.STRIPPED_CITRUS_LOG.get());
+			FFRegistrations.registerAxeConversion(CoreModule.CITRUS_WOOD.get(), CoreModule.STRIPPED_CITRUS_WOOD.get());
+			FFRegistrations.registerAxeConversion(CherryModule.REDLOVE_LOG.get(), CherryModule.STRIPPED_REDLOVE_LOG.get());
+			FFRegistrations.registerAxeConversion(CherryModule.REDLOVE_WOOD.get(), CherryModule.STRIPPED_REDLOVE_WOOD.get());
 		}
 		if (Platform.isModLoaded("modonomicon")) {
 			BookFFConditionTypes.init();

@@ -201,9 +201,6 @@ public class CherryModule extends AbstractModule {
 		event.enqueueWork(() -> {
 			BlockSetType.register(REDLOVE_SET_TYPE);
 
-			FFRegistrations.registerAxeConversion(REDLOVE_LOG.get(), STRIPPED_REDLOVE_LOG.get());
-			FFRegistrations.registerAxeConversion(REDLOVE_WOOD.get(), STRIPPED_REDLOVE_WOOD.get());
-
 			FFRegistrations.registerCompostable(0.3F, PEACH_PINK_PETALS.get());
 			Platform.setFireInfo(PEACH_PINK_PETALS.get(), 60, 100);
 

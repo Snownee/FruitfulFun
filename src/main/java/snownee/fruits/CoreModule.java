@@ -310,8 +310,6 @@ public final class CoreModule extends AbstractModule {
 		event.enqueueWork(() -> {
 			BlockSetType.register(CITRUS_SET_TYPE);
 
-			FFRegistrations.registerAxeConversion(CITRUS_LOG.get(), STRIPPED_CITRUS_LOG.get());
-			FFRegistrations.registerAxeConversion(CITRUS_WOOD.get(), STRIPPED_CITRUS_WOOD.get());
 			for (Holder<FruitType> holder : FFRegistries.FRUIT_TYPE.asHolderIdMap()) {
 				Identifier id = holder.unwrapKey().orElseThrow().identifier();
 				FruitType type = holder.value();
