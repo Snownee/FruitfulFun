@@ -27,6 +27,7 @@ import snownee.fruits.FFCommonConfig;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.Hooks;
 import snownee.fruits.bee.genetics.Trait;
+import snownee.fruits.duck.FFLivingEntity;
 import snownee.fruits.duck.FFPlayer;
 
 public class HauntingManager {
@@ -40,6 +41,7 @@ public class HauntingManager {
 	private long lastDamage;
 	private long ticks;
 	private int advancementCounter;
+	private int syncTicks;
 
 	public HauntingManager(@Nullable Entity target) {
 		this.target = target;
@@ -61,6 +63,20 @@ public class HauntingManager {
 	}
 
 	public void getExorcised(ServerPlayer player) {
+		FFPlayer ffPlayer = FFPlayer.of(player);
+		// Ending the haunting used to be detected by the camera being reset. The camera is now kept during a
+		// dimension change, so drop the haunting state explicitly. When the possession was already detached
+		// (PlayerMixin.fruits$setHauntingTarget), that method takes care of syncing the client.
+		boolean detached = ffPlayer.fruits$hauntingManager() != this;
+		ffPlayer.fruits$clearHaunting();
+		if (target instanceof FFLivingEntity entity) {
+			entity.fruits$setHauntedBy(null);
+		}
+		if (!detached) {
+			// The client has its own copy of the haunting state, which drives input and interactions.
+			// Without this it would keep treating the player as a possessed one after a timeout or death.
+			ffPlayer.fruits$ensureCamera();
+		}
 		// The body followed the camera on the server, but the client body was never moved along with it.
 		// Sync it before the camera returns to the player, or the player would be yanked back to where the haunting began.
 		player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
@@ -85,7 +101,6 @@ public class HauntingManager {
 	public void tick(ServerPlayer player) {
 		if (target == null) {
 			getExorcised(player);
-			FFPlayer.of(player).fruits$ensureCamera();
 			return;
 		}
 		if (++ticks > FFCommonConfig.hauntingGhostBeeTimeLimitTicks && FFCommonConfig.hauntingGhostBeeTimeLimitTicks > 0 && isGhostBee) {
@@ -95,6 +110,19 @@ public class HauntingManager {
 			// let the client know the new location so the chunks can render normally
 			player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
 		}
+		if (syncTicks > 0 && player.connection.hasClientLoaded()) {
+			// The client loses the haunting when it is respawned into another dimension. Wait until the new
+			// level is loaded, then repeat the sync a few times: the entity it should attach to may not have
+			// reached the client yet.
+			syncTicks--;
+			if (syncTicks % 10 == 0) {
+				FFPlayer.of(player).fruits$ensureCamera();
+			}
+		}
+	}
+
+	public void requestSync() {
+		syncTicks = 40;
 	}
 
 	public void respawnStoredBee(ServerPlayer player) {
@@ -129,6 +157,18 @@ public class HauntingManager {
 			storedBee = output.buildResult();
 			bee.discard();
 		}
+	}
+
+	/**
+	 * Carries the bee that was put aside while transferring possession over to a new manager, which happens
+	 * when the haunted body is recreated in another dimension.
+	 */
+	public void inheritStoredBee(HauntingManager manager) {
+		if (manager.storedBee == null) {
+			return;
+		}
+		storedBee = manager.storedBee;
+		traits = manager.traits;
 	}
 
 	public boolean hasTrait(Trait trait) {
