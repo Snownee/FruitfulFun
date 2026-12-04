@@ -23,6 +23,7 @@
 		"bee.BeehiveDisplayMixin",
 		"bee.BeeMixin",
 		"bee.BeePollinateGoalMixin",
+		"bee.BeeWanderGoalMixin",
 		"bee.EntityMixin",
 		"bee.HoneycombItemMixin",
 		"bee.LivingEntityMixin",

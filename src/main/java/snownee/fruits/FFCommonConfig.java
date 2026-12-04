@@ -41,6 +41,8 @@ public final class FFCommonConfig {
 	public static boolean beehiveTrade = true;
 	@KiwiConfig.Range(min = 0)
 	public static int beeNaturalHealingInterval = 900;
+	@KiwiConfig.Path("bee.wanderTargetFixing") // fix: bees wandering to spots out of sight, e.g. above the ceiling
+	public static boolean beeWanderTargetFixing = true;
 	@KiwiConfig.Path("beeRiding.heightLimit")
 	public static boolean beeRidingHeightLimit = true;
 	@KiwiConfig.Path("beeRiding.beeRidingEnvironmentAttrRules")

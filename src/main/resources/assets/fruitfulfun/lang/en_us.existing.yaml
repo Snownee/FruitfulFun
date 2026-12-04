@@ -365,6 +365,12 @@ death.attack.fruitfulfun.explosion: '%1$s was blown up by pomegranate'
 death.attack.fruitfulfun.explosion.player: '%1$s was blown up by %2$s''s pomegranate'
 death.attack.fruitfulfun.explosion.player.item: '%1$s was blown up by %2$s using %3$s'
 container.fruitfulfun.brewer: Brewer
+fruitfulfun.config.bee.wanderTargetFixing: Wander Target Fix
+fruitfulfun.config.bee.wanderTargetFixing.desc: >-
+  Fixes bees that wander to places they cannot see, which in an enclosed space are the spots
+  above the ceiling and leave the bee hugging it. Such targets are dropped and a visible spot
+  in the same pocket of air is picked instead. Has no effect when another mod replaces the bee
+  AI, such as Brainier Bees.
 fruitfulfun.config.geneticsDifficulty.desc: Easy - Real gene names will be shown as preset.
 fruitfulfun.config.minigame.soloPerDay: Solo Games Per Day
 fruitfulfun.config.minigame.soloPerDay.desc: Maximum number of solo games a non-operator player can start each in-game day. Set to 0 to disable.
