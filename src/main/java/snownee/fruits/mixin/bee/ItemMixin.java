@@ -19,7 +19,7 @@ import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import snownee.fruits.Hooks;
+import snownee.fruits.FFCommonConfig;
 import snownee.fruits.bee.BeeModule;
 import snownee.fruits.duck.FFBeehiveBlockEntity;
 
@@ -34,7 +34,7 @@ public class ItemMixin {
 			UseOnContext context,
 			Operation<InteractionResult> original) {
 		Holder<BlockTransformer> holder = context.getItemInHand().get(DataComponents.BLOCK_TRANSFORMER);
-		if (!Hooks.bee || holder == null || !holder.is(BlockTransformers.AXE)) {
+		if (!FFCommonConfig.isBeehiveWaxingEnabled() || holder == null || !holder.is(BlockTransformers.AXE)) {
 			return original.call(transformer, context);
 		}
 		Level level = context.getLevel();

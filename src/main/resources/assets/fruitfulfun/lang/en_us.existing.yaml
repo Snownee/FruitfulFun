@@ -374,6 +374,9 @@ fruitfulfun.config.bee.wanderTargetFixing.desc: >-
 fruitfulfun.config.geneticsDifficulty.desc: Easy - Real gene names will be shown as preset.
 fruitfulfun.config.minigame.soloPerDay: Solo Games Per Day
 fruitfulfun.config.minigame.soloPerDay.desc: Maximum number of solo games a non-operator player can start each in-game day. Set to 0 to disable.
+fruitfulfun.config.beehiveWaxing.desc: >-
+  Allows honeycomb to wax beehives. While waxed, a beehive freezes its bees and
+  drops as if mined with Silk Touch, until the wax wears off.
 
 fruitfulfun.config.market.dynamicPricing.mode.desc: >-
   How the market reacts to buying. Disabled - every item always costs its base price; no

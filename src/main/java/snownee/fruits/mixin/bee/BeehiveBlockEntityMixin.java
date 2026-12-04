@@ -33,6 +33,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import snownee.fruits.FFCommonConfig;
 import snownee.fruits.bee.BeeAttributes;
 import snownee.fruits.bee.BeeModule;
 import snownee.fruits.bee.genetics.Trait;
@@ -137,6 +138,9 @@ public class BeehiveBlockEntityMixin extends BlockEntity implements FFBeehiveBlo
 
 	@Override
 	public boolean fruits$isWaxed() {
+		if (!FFCommonConfig.isBeehiveWaxingEnabled()) {
+			return false;
+		}
 		if (waxedTicks > 0) {
 			return true;
 		}

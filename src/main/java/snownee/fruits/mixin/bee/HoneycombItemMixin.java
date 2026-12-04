@@ -15,7 +15,7 @@ import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import snownee.fruits.Hooks;
+import snownee.fruits.FFCommonConfig;
 import snownee.fruits.duck.FFBeehiveBlockEntity;
 
 @Mixin(HoneycombItem.class)
@@ -29,7 +29,7 @@ public class HoneycombItemMixin {
 			BlockState oldState,
 			Operation<Optional<BlockState>> original,
 			@Local(argsOnly = true, name = "context") UseOnContext context) {
-		if (!Hooks.bee || !oldState.is(BlockTags.BEEHIVES)) {
+		if (!FFCommonConfig.isBeehiveWaxingEnabled() || !oldState.is(BlockTags.BEEHIVES)) {
 			return original.call(oldState);
 		}
 		Level level = context.getLevel();
