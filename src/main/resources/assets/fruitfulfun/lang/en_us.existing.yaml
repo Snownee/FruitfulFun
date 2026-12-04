@@ -371,10 +371,10 @@ fruitfulfun.config.bee.wanderTargetFixing.desc: >-
   above the ceiling and leave the bee hugging it. Such targets are dropped and a visible spot
   in the same pocket of air is picked instead. Has no effect when another mod replaces the bee
   AI, such as Brainier Bees.
-fruitfulfun.config.geneticsDifficulty.desc: Easy - Real gene names will be shown as preset.
+fruitfulfun.config.bee.geneticsDifficulty.desc: Easy - Real gene names will be shown as preset.
 fruitfulfun.config.minigame.soloPerDay: Solo Games Per Day
 fruitfulfun.config.minigame.soloPerDay.desc: Maximum number of solo games a non-operator player can start each in-game day. Set to 0 to disable.
-fruitfulfun.config.beehiveWaxing.desc: >-
+fruitfulfun.config.bee.hiveWaxing.desc: >-
   Allows honeycomb to wax beehives. While waxed, a beehive freezes its bees and
   drops as if mined with Silk Touch, until the wax wears off.
 

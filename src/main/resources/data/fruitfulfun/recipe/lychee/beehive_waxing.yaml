@@ -4,7 +4,7 @@ fabric:load_conditions:
 - condition: kiwi:is_loaded
   module: fruitfulfun:bee
 - condition: kiwi:eval
-  ex: CFG('fruitfulfun.common.beehiveWaxing')
+  ex: CFG('fruitfulfun.common.bee.hiveWaxing')
 ghost: true
 item_in: minecraft:honeycomb
 type: lychee:block_interacting

@@ -38,8 +38,11 @@ public final class FFCommonConfig {
 	public static boolean villageAppleTreeWorldGen = false;
 	@KiwiConfig.Range(min = 0, max = 99)
 	public static int wanderingTraderSaplingPrice = 12;
+	@KiwiConfig.Path("bee.hiveTrade")
 	public static boolean beehiveTrade = true;
+	@KiwiConfig.Path("bee.hiveWaxing")
 	public static boolean beehiveWaxing = true;
+	@KiwiConfig.Path("bee.naturalHealingInterval")
 	@KiwiConfig.Range(min = 0)
 	public static int beeNaturalHealingInterval = 900;
 	@KiwiConfig.Path("bee.wanderTargetFixing") // fix: bees wandering to spots out of sight, e.g. above the ceiling
@@ -54,9 +57,12 @@ public final class FFCommonConfig {
 	public static float beeRidingHorizontalSpeedMultiplier = 1.0f;
 	@KiwiConfig.Path("beeRiding.verticalSpeedMultiplier")
 	public static float beeRidingVerticalSpeedMultiplier = 1.0f;
+	@KiwiConfig.Path("bee.mutagenRecipe")
 	public static boolean mutagenRecipe = true;
 	public static boolean redloveFruitUse = true;
+	@KiwiConfig.Path("bee.inspectorShowOffspringPotential")
 	public static boolean inspectorShowOffspringPotential = true;
+	@KiwiConfig.Path("bee.randomNames")
 	public static boolean randomBeeNames = true;
 	@KiwiConfig.Range(min = 0, max = Short.MAX_VALUE)
 	public static int brewerMaxSpeedRequirement = 30;
@@ -71,6 +77,7 @@ public final class FFCommonConfig {
 	public static boolean brainierBeesIncompatibilityNotified;
 
 	@KiwiConfig.GameRestart
+	@KiwiConfig.Path("bee.geneticsDifficulty")
 	public static GeneticsDifficulty geneticsDifficulty = GeneticsDifficulty.Normal;
 	@KiwiConfig.GameRestart
 	@KiwiConfig.Range(min = 0, max = 1)
@@ -88,6 +95,7 @@ public final class FFCommonConfig {
 	@KiwiConfig.Range(min = 0, max = 1)
 	@KiwiConfig.Path("mutationRate.FT2")
 	public static float mutationRateFT2 = 0.06f;
+	@KiwiConfig.Path("bee.mutagenMutationRate")
 	@KiwiConfig.Range(min = 0, max = 1)
 	public static float mutagenMutationRate = 0.8f;
 

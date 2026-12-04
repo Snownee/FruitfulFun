@@ -122,7 +122,7 @@ public class BeekeepingCategory extends IndexModeCategoryProvider {
 							.withText(context().pageText()));
 			pageTitle("研究蜜蜂");
 			pageText(lines("""
-					嗡嗡分析仪是研究蜜蜂的必备工具。对蜜蜂长按交互键，可以看到它的特性、基因型与携带的花粉。<#if cfg:fruitfulfun.common.inspectorShowOffspringPotential>潜行状态下交互可以锁定一只蜜蜂，然后当你分析其他蜜蜂时，就会显示它与被锁定蜜蜂的后代可能出现的特性变化。<#endif>
+					嗡嗡分析仪是研究蜜蜂的必备工具。对蜜蜂长按交互键，可以看到它的特性、基因型与携带的花粉。<#if cfg:fruitfulfun.common.bee.inspectorShowOffspringPotential>潜行状态下交互可以锁定一只蜜蜂，然后当你分析其他蜜蜂时，就会显示它与被锁定蜜蜂的后代可能出现的特性变化。<#endif>
 					
 					副手拿一本书与笔，再对蜜蜂使用，可以把记录写进书里。对书架使用，可以为基因代号取个新名字。
 					"""));
@@ -135,7 +135,7 @@ public class BeekeepingCategory extends IndexModeCategoryProvider {
 			pageTitle("酿造突变剂");
 			pageText(lines("""
 					突变剂可以大幅提高特定基因在后代中的突变率。使用方法：繁殖前手持突变剂与亲代交互。
-					<#if cfg:fruitfulfun.common.mutagenRecipe>
+					<#if cfg:fruitfulfun.common.bee.mutagenRecipe>
 					
 					突变剂由瓶子草酿造而成，并且有一定概率酿制失败。酿坏的突变剂没法使用，但可以回收成玻璃瓶。
 					<#endif>
@@ -145,7 +145,7 @@ public class BeekeepingCategory extends IndexModeCategoryProvider {
 					"trade", () -> BookTextPageModel.create()
 							.withTitle(context().pageTitle())
 							.withText(context().pageText())
-							.withCondition(GuideUtil.eval("CFG('fruitfulfun.common.beehiveTrade')")));
+							.withCondition(GuideUtil.eval("CFG('fruitfulfun.common.bee.hiveTrade')")));
 			pageTitle("蜜蜂交易");
 			pageText(lines("""
 					<#if FFBeekeeper>蜂农<#else>流浪商人<#endif>有时会向你收购带有蜜蜂的蜂箱。蜜蜂的特性越稀有，他们的出价就越高。
