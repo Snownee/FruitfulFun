@@ -32,4 +32,27 @@ public class LocalPlayerMixin {
 		}
 		return original.call(player);
 	}
+
+	@WrapOperation(
+			method = "sendChanges",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isPassenger()Z"))
+	private boolean isPassenger(LocalPlayer player, Operation<Boolean> original) {
+		if (Hooks.bee && FFPlayer.of(player).fruits$isHaunting()) {
+			// The body is not authoritative while haunting; reporting its position would drag it away from the target.
+			return true;
+		}
+		return original.call(player);
+	}
+
+	@WrapOperation(
+			method = "sendChanges",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/client/player/LocalPlayer;getRootVehicle()Lnet/minecraft/world/entity/Entity;"))
+	private @Nullable Entity getRootVehicle(LocalPlayer player, Operation<Entity> original) {
+		if (Hooks.bee && FFPlayer.of(player).fruits$isHaunting()) {
+			return FFPlayer.of(player).fruits$hauntingTarget();
+		}
+		return original.call(player);
+	}
 }

@@ -33,6 +33,7 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -221,6 +222,33 @@ public class BeeModule extends AbstractModule {
 			return false;
 		}
 		return target == null || target == manager.target;
+	}
+
+	/**
+	 * Moves the possession from the currently haunted ghost bee to the given entity.
+	 * Returns whether the interaction should be treated as a haunting attempt, including on the client,
+	 * where returning true keeps the interaction packet flowing to the server.
+	 */
+	public static boolean tryHauntEntity(Player player, Entity target) {
+		FFPlayer ffPlayer = FFPlayer.of(player);
+		if (!(target instanceof LivingEntity) || target.is(CANNOT_HAUNT)) {
+			return false;
+		}
+		if (!(ffPlayer.fruits$hauntingTarget() instanceof Bee bee) || bee == target || !BeeAttributes.of(bee).hasTrait(Trait.GHOST)) {
+			return false;
+		}
+		if (player.level().isClientSide()) {
+			return true;
+		}
+		ffPlayer.fruits$setHauntingTarget(target);
+		if (ffPlayer.fruits$hauntingTarget() != target) {
+			return false;
+		}
+		HauntingManager manager = ffPlayer.fruits$hauntingManager();
+		if (manager != null) {
+			manager.storeBee(bee);
+		}
+		return true;
 	}
 
 	public static void spawnEntityParticles(Entity entity) {
