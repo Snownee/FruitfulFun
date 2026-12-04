@@ -26,6 +26,7 @@
 		"bee.BeeWanderGoalMixin",
 		"bee.EntityMixin",
 		"bee.HoneycombItemMixin",
+		"bee.ItemMixin",
 		"bee.LivingEntityMixin",
 		"bee.MerchantContainerMixin",
 		"bee.MerchantOfferMixin",

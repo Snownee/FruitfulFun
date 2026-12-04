@@ -10,6 +10,7 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -21,6 +22,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
@@ -51,6 +53,8 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
@@ -160,6 +164,14 @@ public class BeeModule extends AbstractModule {
 	public static boolean isWaxedMarker(Display display) {
 		return display.getType() == EntityTypes.BLOCK_DISPLAY && display.getCustomName() != null &&
 				display.getCustomName().getString().equals(WAXED_MARKER_NAME);
+	}
+
+	public static BlockTransformer.BlockTransformData waxOffTransformData(BlockState state) {
+		return BlockTransformer.BlockTransformData.builder(BlockStateProvider.of(state))
+				.sound(SoundEvents.AXE_WAX_OFF)
+				.particle(BlockTransformer.TransformParticle.WAX_OFF)
+				.updateFromNeighbors(false)
+				.build();
 	}
 
 	public static void tickWaxedMarker(Display display) {
