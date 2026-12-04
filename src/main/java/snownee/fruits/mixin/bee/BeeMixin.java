@@ -100,6 +100,22 @@ public abstract class BeeMixin extends Animal implements FFBee {
 		}
 	}
 
+	@Inject(method = "tick", at = @At("HEAD"))
+	private void preventGhostPollination(CallbackInfo ci) {
+		if (level().isClientSide() || !BeeAttributes.of(this).hasTrait(Trait.GHOST)) {
+			return;
+		}
+		Bee bee = (Bee) (Object) this;
+		if (bee.hasNectar()) {
+			bee.dropOffNectar();
+		}
+		if (bee.hasSavedFlowerPos()) {
+			// A ghost bee cannot pollinate, so it must not remember flowers either:
+			// BeeGoToKnownFlowerGoal would keep flying it to the last flower forever.
+			bee.setSavedFlowerPos(null);
+		}
+	}
+
 	@Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/bee/Bee;updateRollAmount()V"))
 	private void tick(CallbackInfo ci) {
 		if (!Hooks.bee || level().isClientSide()) {
