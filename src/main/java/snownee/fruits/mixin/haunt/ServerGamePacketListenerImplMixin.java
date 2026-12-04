@@ -14,6 +14,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
@@ -47,6 +48,18 @@ public abstract class ServerGamePacketListenerImplMixin implements FFGamePacketL
 	@Override
 	@Invoker("markClientLoaded")
 	public abstract void fruits$markClientLoaded();
+
+	@WrapOperation(
+			method = "handleMovePlayer",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket;isOnGround()Z"))
+	private boolean ignoreOnGroundWhileHaunting(ServerboundMovePlayerPacket packet, Operation<Boolean> original) {
+		if (Hooks.bee && FFPlayer.of(player).fruits$isHaunting()) {
+			// The haunted body has no physics, so it can never actually land. Trusting the ghost body's
+			// ground state would make the server force-send blocks below the target every 200 ticks.
+			return false;
+		}
+		return original.call(packet);
+	}
 
 	@Inject(method = "handlePlayerAction", at = @At("HEAD"), cancellable = true)
 	private void handlePlayerAction(ServerboundPlayerActionPacket packet, CallbackInfo ci) {
