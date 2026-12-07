@@ -15,7 +15,7 @@
     },
     "C": {
       "type": "modonomicon:tag",
-      "tag": "#fruitfulfun:candles[lit=true]"
+      "tag": "#minecraft:candles[lit=true]"
     },
     "H": {
       "type": "modonomicon:blockstate",

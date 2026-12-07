@@ -1,5 +1,9 @@
 {
   "values": [
-    "#fruitfulfun:candles"
+    "#minecraft:candles",
+    {
+      "id": "#minecraft:candle_cakes",
+      "required": false
+    }
   ]
 }

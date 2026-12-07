@@ -4,8 +4,8 @@ import com.google.gson.JsonObject;
 import com.klikli_dev.modonomicon.api.datagen.MultiblockProvider;
 
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
-import snownee.fruits.CoreModule;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.food.FoodModule;
 
@@ -54,7 +54,7 @@ public class RitualMultiblockProvider extends MultiblockProvider {
 				.display('*', () -> Blocks.DYED_TERRACOTTA.lime())
 				.display('+', () -> Blocks.CONCRETE.white())
 				.display('0', FoodModule.CHORUS_FRUIT_PIE, "[servings=4]")
-				.tag('C', CoreModule.CANDLES, "[lit=true]", () -> Blocks.CANDLE, "[lit=true]")
+				.tag('C', BlockTags.CANDLES, "[lit=true]", () -> Blocks.CANDLE, "[lit=true]")
 				.blockstate('H', () -> Blocks.DRAGON_WALL_HEAD, "[facing=south]")
 				.build(false);
 

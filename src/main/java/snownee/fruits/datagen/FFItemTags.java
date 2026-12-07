@@ -11,9 +11,11 @@ import static snownee.fruits.CoreModule.STRIPPED_CITRUS_LOG;
 import static snownee.fruits.CoreModule.STRIPPED_CITRUS_WOOD;
 import static snownee.fruits.cherry.CherryModule.CHERRY;
 import static snownee.fruits.cherry.CherryModule.HEART_BANNER_PATTERN;
+import static snownee.fruits.cherry.CherryModule.PEACH_PINK_PETALS;
 import static snownee.fruits.cherry.CherryModule.REDLOVE;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_BOAT;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_CHEST_BOAT;
+import static snownee.fruits.cherry.CherryModule.REDLOVE_LEAVES;
 import static snownee.fruits.cherry.CherryModule.REDLOVE_SHELF;
 import static snownee.fruits.cherry.CherryModule.STRIPPED_REDLOVE_LOG;
 import static snownee.fruits.cherry.CherryModule.STRIPPED_REDLOVE_WOOD;
@@ -23,8 +25,13 @@ import static snownee.fruits.food.FoodModule.CHORUS_FRUIT_PIE;
 import static snownee.fruits.food.FoodModule.CHORUS_FRUIT_PIE_SLICE;
 import static snownee.fruits.food.FoodModule.HONEY_POMELO_TEA;
 import static snownee.fruits.food.FoodModule.RICE_WITH_FRUITS;
+import static snownee.fruits.gadget.GadgetModule.ENDER_CANDLE;
+import static snownee.fruits.gadget.GadgetModule.PEACE_CANDLE;
+import static snownee.fruits.gadget.GadgetModule.PHANTOM_CANDLE;
 import static snownee.fruits.gadget.GadgetModule.VAC_GUN;
 import static snownee.fruits.gadget.GadgetModule.VAC_GUN_CASING;
+import static snownee.fruits.gadget.GadgetModule.WANDERING_TRADER_CANDLE;
+import static snownee.fruits.gadget.GadgetModule.WEAK_CANDLE;
 import static snownee.fruits.pomegranate.PomegranateModule.POMEGRANATE;
 import static snownee.kiwi.AbstractModule.itemTag;
 
@@ -36,6 +43,7 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -91,6 +99,18 @@ public class FFItemTags extends FabricTagsProvider.ItemTagsProvider {
 		copy(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS);
 		copy(CoreModule.ALL_LEAVES, ItemTags.LEAVES);
 		copy(BlockTags.FENCE_GATES, ItemTags.FENCE_GATES);
+		valueLookupBuilder(BlockItemTags.FLOWERS.item()).add(
+				REDLOVE_LEAVES.get().asItem(),
+				PEACH_PINK_PETALS.get().asItem());
+		valueLookupBuilder(ItemTags.BEE_FOOD).add(
+				REDLOVE_LEAVES.get().asItem(),
+				PEACH_PINK_PETALS.get().asItem());
+		valueLookupBuilder(ItemTags.CANDLES)
+				.addOptional(PHANTOM_CANDLE.get().asItem())
+				.addOptional(WANDERING_TRADER_CANDLE.get().asItem())
+				.addOptional(ENDER_CANDLE.get().asItem())
+				.addOptional(WEAK_CANDLE.get().asItem())
+				.addOptional(PEACE_CANDLE.get().asItem());
 
 		copy(FFBlockTags.CITRUS_LOGS, CITRUS_LOGS);
 		copy(FFBlockTags.REDLOVE_LOGS, REDLOVE_LOGS);

@@ -276,7 +276,6 @@ public final class CoreModule extends AbstractModule {
 			MobCategory.MISC).sized(0.01f, 0.01f).fireImmune().noSummon().build($));
 	/* on */
 	public static final TagKey<PoiType> POI_TYPE = tag(Registries.POINT_OF_INTEREST_TYPE, "trees");
-	public static final TagKey<Block> CANDLES = blockTag("candles");
 	public static final KiwiGO<MobEffect> FRAGILITY = go(() -> new MobEffect(MobEffectCategory.HARMFUL, 0x875A49));
 	public static final KiwiGO<ConsumeEffect.Type<ExtinguishFireConsumeEffect>> EXTINGUISH_FIRE = go(() -> new ConsumeEffect.Type<>(
 			ExtinguishFireConsumeEffect.CODEC,

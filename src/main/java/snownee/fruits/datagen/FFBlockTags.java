@@ -28,7 +28,6 @@ import static snownee.fruits.CoreModule.POTTED_POMELO;
 import static snownee.fruits.CoreModule.POTTED_TANGERINE;
 import static snownee.fruits.CoreModule.STRIPPED_CITRUS_LOG;
 import static snownee.fruits.CoreModule.STRIPPED_CITRUS_WOOD;
-import static snownee.fruits.cherry.CherryModule.CHERRY_SAPLING;
 import static snownee.fruits.cherry.CherryModule.PEACH_PINK_PETALS;
 import static snownee.fruits.cherry.CherryModule.POTTED_CHERRY;
 import static snownee.fruits.cherry.CherryModule.POTTED_REDLOVE;
@@ -61,28 +60,28 @@ import static snownee.fruits.pomegranate.PomegranateModule.POTTED_POMEGRANATE;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import snownee.fruits.CoreModule;
 import snownee.fruits.FFRegistries;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.Hooks;
 import snownee.fruits.gadget.GadgetModule;
 import snownee.fruits.gadget.scent.ScentedCandleBlock;
+import snownee.fruits.market.MarketModule;
 import snownee.fruits.minigame.MinigameModule;
 import snownee.kiwi.AbstractModule;
 import snownee.kiwi.KiwiGO;
 import snownee.kiwi.KiwiModules;
+import snownee.kiwi.datagen.KiwiBlockTagsProvider;
 
-public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
+public class FFBlockTags extends KiwiBlockTagsProvider {
 	static final TagKey<Block> CITRUS_LOGS = AbstractModule.blockTag(FruitfulFun.ID, "citrus_logs");
 	static final TagKey<Block> REDLOVE_LOGS = AbstractModule.blockTag(FruitfulFun.ID, "redlove_logs");
 	// Leaves us in Peace mod compatibility
@@ -110,6 +109,7 @@ public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
 				REDLOVE_WOOD.get(),
 				STRIPPED_REDLOVE_LOG.get(),
 				STRIPPED_REDLOVE_WOOD.get());
+		valueLookupBuilder(BlockItemTags.LOGS_THAT_BURN.block()).addTag(CITRUS_LOGS).addTag(REDLOVE_LOGS);
 		valueLookupBuilder(ConventionalBlockTags.OVERWORLD_NATURAL_LOGS).add(CITRUS_LOG.get());
 		valueLookupBuilder(ConventionalBlockTags.NATURAL_WOODS).add(CITRUS_WOOD.get());
 		valueLookupBuilder(ConventionalBlockTags.STRIPPED_LOGS).add(STRIPPED_CITRUS_LOG.get(), STRIPPED_REDLOVE_LOG.get());
@@ -153,6 +153,10 @@ public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
 				POTTED_CHERRY.get(),
 				POTTED_POMEGRANATE.get());
 		{
+			var builder = valueLookupBuilder(BlockTags.SAPLINGS);
+			FFRegistries.FRUIT_TYPE.forEach($ -> builder.add($.sapling.get()));
+		}
+		{
 			var builder = valueLookupBuilder(ALL_LEAVES);
 			FFRegistries.FRUIT_TYPE.forEach($ -> builder.add($.leaves.get()));
 		}
@@ -160,26 +164,23 @@ public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
 		valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE).addTag(ALL_LEAVES);
 		valueLookupBuilder(BlockTags.FLOWERS).add(
 				REDLOVE_LEAVES.get(),
-				CHERRY_SAPLING.get(),
 				PEACH_PINK_PETALS.get(),
 				Blocks.SPORE_BLOSSOM);
+		valueLookupBuilder(BlockTags.BEE_ATTRACTIVE).add(REDLOVE_LEAVES.get(), PEACH_PINK_PETALS.get());
 		valueLookupBuilder(BlockTags.INSIDE_STEP_SOUND_BLOCKS).add(PEACH_PINK_PETALS.get());
+		valueLookupBuilder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(PEACH_PINK_PETALS.get(), POMEGRANATE.get());
 
 		{
-			var builder = getOrCreateRawBuilder(CoreModule.CANDLES);
+			var builder = valueLookupBuilder(BlockTags.CANDLES);
 			for (Block block : BuiltInRegistries.BLOCK) {
 				if (block instanceof ScentedCandleBlock) {
-					builder.addOptionalElement(BuiltInRegistries.BLOCK.getKey(block));
+					builder.addOptional(block);
 				}
 			}
-			builder
-					.addOptionalTag(BlockTags.CANDLES.location())
-					.addOptionalTag(BlockTags.CANDLE_CAKES.location())
-					.addOptionalTag(Identifier.parse("supplementaries:candle_holders"))
-					.addOptionalTag(Identifier.parse("the_bumblezone:candles"));
 		}
 		valueLookupBuilder(GadgetModule.SUSTAIN_CRAFTER_ITEM)
-				.addTag(CoreModule.CANDLES);
+				.addTag(BlockTags.CANDLES)
+				.addOptionalTag(BlockTags.CANDLE_CAKES);
 		valueLookupBuilder(GadgetModule.VAC_PERFORM_USING)
 				.addTag(ALL_LEAVES)
 				.addOptionalTag(BlockTags.CAVE_VINES)
@@ -205,7 +206,9 @@ public class FFBlockTags extends FabricTagsProvider.BlockTagsProvider {
 
 		valueLookupBuilder(BlockTags.MINEABLE_WITH_AXE)
 				.addOptional(GadgetModule.BUZZY_CRAFTER.get())
-				.addOptional(GadgetModule.RAIN_DETECTOR.get());
+				.addOptional(GadgetModule.RAIN_DETECTOR.get())
+				.addOptional(MarketModule.MARKET.get())
+				.addOptional(MinigameModule.BATTLE_TABLE.get());
 
 		valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
 				.addOptional(GadgetModule.BREWER.get());

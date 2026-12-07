@@ -15,6 +15,14 @@
     {
       "id": "fruitfulfun:rain_detector",
       "required": false
+    },
+    {
+      "id": "fruitfulfun:market",
+      "required": false
+    },
+    {
+      "id": "fruitfulfun:battle_table",
+      "required": false
     }
   ]
 }

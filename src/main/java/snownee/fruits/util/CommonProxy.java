@@ -378,7 +378,7 @@ public class CommonProxy implements ModInitializer {
 
 	public static boolean isLitCandle(BlockState blockState) {
 		return blockState.hasProperty(AbstractCandleBlock.LIT) && blockState.getValue(AbstractCandleBlock.LIT) &&
-				blockState.is(CoreModule.CANDLES);
+				blockState.is(BlockTags.CANDLES);
 	}
 
 	public static void extinguishCandle(@Nullable Player player, BlockState blockState, LevelAccessor level, BlockPos blockPos) {
@@ -386,7 +386,7 @@ public class CommonProxy implements ModInitializer {
 			AbstractCandleBlock.extinguish(player, blockState, level, blockPos);
 			return;
 		}
-		if (blockState.is(CoreModule.CANDLES) && blockState.getValue(AbstractCandleBlock.LIT)) {
+		if (blockState.is(BlockTags.CANDLES) && blockState.getValue(AbstractCandleBlock.LIT)) {
 			level.setBlock(blockPos, blockState.setValue(AbstractCandleBlock.LIT, false), 11);
 			level.addParticle(ParticleTypes.SMOKE, blockPos.getX() + 0.5, blockPos.getY() + 0.9, blockPos.getZ() + 0.5, 0.0, 0.1, 0.0);
 			level.playSound(null, blockPos, SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 1.0f, 1.0f);
