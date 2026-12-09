@@ -1,6 +1,8 @@
 package snownee.fruits.food;
 
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import net.minecraft.core.particles.SimpleParticleType;
@@ -19,7 +21,6 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
 import snownee.fruits.Hooks;
 import snownee.fruits.util.FFRegistrations;
 import snownee.kiwi.AbstractModule;
@@ -37,6 +38,12 @@ import snownee.kiwi.loader.event.InitEvent;
 @KiwiModule.Optional
 @KiwiModule.Category(value = Categories.FOOD_AND_DRINKS, after = "pumpkin_pie")
 public class FoodModule extends AbstractModule {
+
+	private static final Set<Item> DISPENSABLES = new HashSet<>();
+
+	public static boolean isDispensable(Item item) {
+		return DISPENSABLES.contains(item);
+	}
 
 	public static Item.Properties GRAPEFRUIT_PANNA_COTTA_PROP = food(14, 1, false, Effects.SPEED);
 	public static final BlockObject<Block> GRAPEFRUIT_PANNA_COTTA = block(
@@ -92,8 +99,13 @@ public class FoodModule extends AbstractModule {
 	protected void init(InitEvent event) {
 		event.enqueueWork(() -> {
 			Objects.requireNonNull(uid);
-			KiwiModules.get(uid).getRegistries(Registries.BLOCK).stream().filter(FoodBlock.class::isInstance).map(Block::asItem).filter(
-					Predicate.not(Items.AIR::equals)).forEach($ -> DispenserBlock.registerBehavior($, new FoodDispenseBehavior()));
+			KiwiModules.get(uid)
+					.getRegistries(Registries.BLOCK)
+					.stream()
+					.filter(FoodBlock.class::isInstance)
+					.map(Block::asItem)
+					.filter(Predicate.not(Items.AIR::equals))
+					.forEach(DISPENSABLES::add);
 			KiwiModules.get(uid)
 					.getRegistries(Registries.ITEM)
 //					.filter($ -> $.components().has(DataComponents.FOOD))

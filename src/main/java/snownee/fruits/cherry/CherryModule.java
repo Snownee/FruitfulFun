@@ -1,6 +1,6 @@
 package snownee.fruits.cherry;
 
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
@@ -31,13 +30,13 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BannerPattern;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
@@ -70,12 +69,11 @@ import snownee.kiwi.loader.event.InitEvent;
 public class CherryModule extends AbstractModule {
 
 	public static final BlockSetType REDLOVE_SET_TYPE = new BlockSetType(
-			"fruitfulfun:redlove",
 			true,
 			true,
 			true,
 			BlockSetType.PressurePlateSensitivity.EVERYTHING,
-			SoundType.CHERRY_WOOD,
+			BlockSoundSets.CHERRY_WOOD,
 			SoundEvents.CHERRY_WOOD_DOOR_CLOSE,
 			SoundEvents.CHERRY_WOOD_DOOR_OPEN,
 			SoundEvents.CHERRY_WOOD_TRAPDOOR_CLOSE,
@@ -84,7 +82,7 @@ public class CherryModule extends AbstractModule {
 			SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_ON,
 			SoundEvents.CHERRY_WOOD_BUTTON_CLICK_OFF,
 			SoundEvents.CHERRY_WOOD_BUTTON_CLICK_ON);
-	public static final WoodType REDLOVE_WOOD_TYPE = new WoodType(REDLOVE_SET_TYPE.name(), REDLOVE_SET_TYPE);
+	public static final WoodType REDLOVE_WOOD_TYPE = new WoodType("fruitfulfun:redlove", REDLOVE_SET_TYPE);
 	@NoItem
 	public static final BlockObject<Block> REDLOVE_SIGN = block($ -> new StandingSignBlock(REDLOVE_WOOD_TYPE, $), () -> Blocks.CHERRY_SIGN);
 	@NoItem
@@ -139,11 +137,15 @@ public class CherryModule extends AbstractModule {
 			() -> Blocks.CHERRY_BUTTON);
 	@Category(value = Categories.TOOLS_AND_UTILITIES, after = "cherry_boat")
 	public static final ItemObject<BoatItem> REDLOVE_BOAT = item($ -> new BoatItem(
-			FFBoats.REDLOVE_BOAT.getOrCreate(),
-			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)
+					.stacksTo(1)
+					.spawns(FFBoats.REDLOVE_BOAT.getOrCreate())
+					.dispensed(DispenseBehaviorIds.BOAT)));
 	public static final ItemObject<BoatItem> REDLOVE_CHEST_BOAT = item($ -> new BoatItem(
-			FFBoats.REDLOVE_CHEST_BOAT.getOrCreate(),
-			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)
+					.stacksTo(1)
+					.spawns(FFBoats.REDLOVE_CHEST_BOAT.getOrCreate())
+					.dispensed(DispenseBehaviorIds.BOAT)));
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_shelf")
 	public static final BlockObject<ShelfBlock> REDLOVE_SHELF = block(ShelfBlock::new, () -> Blocks.CHERRY_SHELF);
 	public static final KiwiGO<SimpleParticleType> PETAL_CHERRY = go(() -> new SimpleParticleType(false));
@@ -202,13 +204,8 @@ public class CherryModule extends AbstractModule {
 	@Override
 	protected void init(InitEvent event) {
 		event.enqueueWork(() -> {
-			BlockSetType.register(REDLOVE_SET_TYPE);
-
 			FFRegistrations.registerCompostable(0.3F, PEACH_PINK_PETALS.get());
 			Platform.setFireInfo(PEACH_PINK_PETALS.get(), 60, 100);
-
-			DispenserBlock.registerBehavior(REDLOVE_BOAT.get(), new BoatDispenseItemBehavior(FFBoats.REDLOVE_BOAT.get()));
-			DispenserBlock.registerBehavior(REDLOVE_CHEST_BOAT.get(), new BoatDispenseItemBehavior(FFBoats.REDLOVE_CHEST_BOAT.get()));
 		});
 	}
 

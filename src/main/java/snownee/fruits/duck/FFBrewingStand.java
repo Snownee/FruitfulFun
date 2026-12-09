@@ -11,7 +11,7 @@ public interface FFBrewingStand {
 	int DATA_COUNT = 5;
 
 	static double calculateBrewSpeedBonus(int bonus) {
-		return Mth.clamp((double) bonus / FFCommonConfig.brewerMaxSpeedRequirement, 0, 1);
+		return Math.clamp((double) bonus / FFCommonConfig.brewerMaxSpeedRequirement, 0, 1);
 	}
 
 	boolean fruits$isBrewer();

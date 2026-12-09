@@ -65,7 +65,7 @@ public final class MinigameDifficulty {
 			if (overflow) {
 				value += MinigameLevelTuning.DELTA_MOVE_BUDGET_OVERFLOW;
 			}
-			result[i] = Mth.clamp(value, MinigameLevelTuning.SCALE_MIN, MinigameLevelTuning.SCALE_MAX);
+			result[i] = Math.clamp(value, MinigameLevelTuning.SCALE_MIN, MinigameLevelTuning.SCALE_MAX);
 		}
 		return result;
 	}
@@ -114,7 +114,7 @@ public final class MinigameDifficulty {
 		} else {
 			throw new IllegalArgumentException("Unknown goal type: " + goal.getClass());
 		}
-		return Mth.clamp(value, MinigameLevelTuning.SCALE_MIN, MinigameLevelTuning.SCALE_MAX);
+		return Math.clamp(value, MinigameLevelTuning.SCALE_MIN, MinigameLevelTuning.SCALE_MAX);
 	}
 
 	/** 特殊棋子的额外基础难度。 */

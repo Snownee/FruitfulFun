@@ -2,10 +2,11 @@ package snownee.fruits.ritual;
 
 import java.util.List;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
@@ -19,39 +20,39 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import snownee.fruits.FFCommonConfig;
 
-public class CollectDragonBreathDispenseBehavior extends DefaultDispenseItemBehavior {
-
-	private final DispenseItemBehavior original;
-
-	public CollectDragonBreathDispenseBehavior(DispenseItemBehavior original) {
-		this.original = original;
-	}
+public class CollectDragonBreathDispenseBehavior implements DispenseBehavior {
+	public static final CollectDragonBreathDispenseBehavior INSTANCE = new CollectDragonBreathDispenseBehavior();
+	private static final MapCodec<CollectDragonBreathDispenseBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
 
 	@Override
-	protected ItemStack execute(BlockSource blockSource, ItemStack itemStack) {
+	public DispenseResult execute(BlockSource blockSource, ItemStack itemStack) {
 		ServerLevel level = blockSource.level();
 		BlockPos blockPos = blockSource.pos().relative(blockSource.state().getValue(DispenserBlock.FACING));
 		BlockState blockState = level.getBlockState(blockPos);
 		if (blockState.is(
 				BlockTags.BEEHIVES, blockStateBase -> blockStateBase.hasProperty(BeehiveBlock.HONEY_LEVEL) &&
 						blockStateBase.getBlock() instanceof BeehiveBlock) && blockState.getValue(BeehiveBlock.HONEY_LEVEL) >= 5) {
-			return original.dispense(blockSource, itemStack);
+			return DispenseResult.failure();
 		}
 		if (level.getFluidState(blockPos).is(FluidTags.WATER)) {
-			return original.dispense(blockSource, itemStack);
+			return DispenseResult.failure();
 		}
 		List<AreaEffectCloud> list = level.getEntitiesOfClass(
 				AreaEffectCloud.class,
 				new AABB(blockPos).inflate(0.2),
 				CollectDragonBreathDispenseBehavior::isValidDragonBreath);
-		if (!list.isEmpty()) {
-			AreaEffectCloud areaEffectCloud2 = list.getFirst();
-			areaEffectCloud2.setRadius(areaEffectCloud2.getRadius() - 0.5f);
-			ItemStack dragonBreath = new ItemStack(Items.DRAGON_BREATH);
-			level.gameEvent(null, GameEvent.FLUID_PICKUP, blockPos);
-			return consumeWithRemainder(blockSource, itemStack, dragonBreath);
+		if (list.isEmpty()) {
+			return DispenseResult.failure();
 		}
-		return original.dispense(blockSource, itemStack);
+		AreaEffectCloud areaEffectCloud2 = list.getFirst();
+		areaEffectCloud2.setRadius(areaEffectCloud2.getRadius() - 0.5f);
+		level.gameEvent(null, GameEvent.FLUID_PICKUP, blockPos);
+		return DispenseBehavior.consumeWithRemainder(blockSource, itemStack, new ItemStack(Items.DRAGON_BREATH));
+	}
+
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
 	}
 
 	public static boolean isValidDragonBreath(AreaEffectCloud cloud) {

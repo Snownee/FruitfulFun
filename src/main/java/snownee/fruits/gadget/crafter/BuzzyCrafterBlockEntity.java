@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -150,7 +150,7 @@ public class BuzzyCrafterBlockEntity extends BeehiveBlockEntity implements Buzzy
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(problemPath(), FruitfulFun.LOGGER)) {
 			TagValueOutput output = TagValueOutput.createWithContext(reporter, registries);
 			writeData(output, true);
@@ -349,7 +349,7 @@ public class BuzzyCrafterBlockEntity extends BeehiveBlockEntity implements Buzzy
 		if (maxLife == 0) {
 			return 0;
 		}
-		return 1 + Mth.clamp((int) Math.ceil(14 * life / maxLife), 0, 14);
+		return 1 + Math.clamp((int) Math.ceil(14 * life / maxLife), 0, 14);
 	}
 
 	@Override

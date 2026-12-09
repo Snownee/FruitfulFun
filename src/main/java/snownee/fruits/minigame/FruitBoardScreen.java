@@ -14,6 +14,7 @@ import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -112,7 +113,7 @@ public class FruitBoardScreen extends Screen {
 		if (startButton == null) {
 			return;
 		}
-		startButton.visible = !started && !spectating && !over();
+		startButton.setVisible(!started && !spectating && !over());
 		startButton.setRectangle(START_BUTTON_WIDTH, START_BUTTON_HEIGHT, startButtonX(), startButtonY());
 	}
 
@@ -415,7 +416,9 @@ public class FruitBoardScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		goalPanel.layout(width);
 
 		if (over()) {
@@ -429,7 +432,7 @@ public class FruitBoardScreen extends Screen {
 			renderSpectators(graphics);
 		}
 
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 
 	public void renderGameMain(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
@@ -769,9 +772,9 @@ public class FruitBoardScreen extends Screen {
 	private static void playIce(int index, int breaks, float volume) {
 		int column = index % MinigameConfig.SIZE;
 		float pitch = 0.85f + column * 0.04f;
-		playUi(SoundEvents.GLASS_HIT, pitch, volume);
+		playUi(SoundEvents.GLASS.hitSound().orElseThrow().value(), pitch, volume);
 		if (breaks >= MinigameConfig.ICE_BREAKS) {
-			playUi(SoundEvents.GLASS_BREAK, pitch, volume);
+			playUi(SoundEvents.GLASS.breakSound().orElseThrow().value(), pitch, volume);
 		}
 	}
 
@@ -786,7 +789,7 @@ public class FruitBoardScreen extends Screen {
 	}
 
 	private static void playUi(SoundEvent sound, float pitch, float volume) {
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), pitch, volume));
 	}
 
 	private Component finishMessage() {

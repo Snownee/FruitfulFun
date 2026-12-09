@@ -128,7 +128,7 @@ public class FruitTreeBlockEntity extends ModBlockEntity {
 	}
 
 	public void consumeLifespan(int i) {
-		lifespan = Mth.clamp(lifespan - i, 0, maxLifespan);
+		lifespan = Math.clamp(lifespan - i, 0, maxLifespan);
 	}
 
 	public int getLifespan() {

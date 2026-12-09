@@ -107,7 +107,7 @@ public class FruitLeavesBlock extends FallingParticlesLeavesBlock implements Bon
 			Properties properties) {
 		super(
 				leafParticleChance,
-				AmbientLeavesBlockSoundPlayer.noAmbientSound(),
+				Optional.empty(),
 				properties.isValidSpawn(Blocks::ocelotOrParrot)
 						.isSuffocating(Blocks::never)
 						.isViewBlocking((state, level, pos, aabb) -> false)

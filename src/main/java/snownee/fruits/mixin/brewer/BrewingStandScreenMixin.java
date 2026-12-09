@@ -8,9 +8,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.BrewingStandScreen;
 import net.minecraft.network.chat.Component;
@@ -33,12 +32,9 @@ public abstract class BrewingStandScreenMixin extends AbstractContainerScreen<Br
 	}
 
 	@Inject(method = "extractBackground", at = @At("HEAD"))
-	private void extractBackground(
-			GuiGraphicsExtractor graphics,
-			int mouseX,
-			int mouseY,
-			float partialTick,
-			CallbackInfo ci) {
+	private void extractBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		if (Hooks.gadget && menu.getType() != null && GadgetModule.BREWER_MENU.is(menu.getType())) {
 			double bonus = FFBrewingStand.calculateBrewSpeedBonus(menu.brewingStandData.get(menu.brewingStandData.getCount() - 1));
 			int xo = (width - imageWidth) / 2 + 63;
@@ -53,11 +49,11 @@ public abstract class BrewingStandScreenMixin extends AbstractContainerScreen<Br
 			method = "extractBackground",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V",
+					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V",
 					ordinal = 1))
 	private void changeArrowColor(
 			GuiGraphicsExtractor instance,
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier location,
 			int spriteWidth,
 			int spriteHeight,

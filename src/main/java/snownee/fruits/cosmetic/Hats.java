@@ -106,6 +106,7 @@ public final class Hats {
 	}
 
 	private static void playEquipSound(LivingEntity entity, ItemStack stack) {
-		entity.level().playSound(null, entity, TrinketsCompat.getEquipSound(entity, stack).value(), SoundSource.PLAYERS, 1.0f, 1.0f);
+		TrinketsCompat.getEquipSound(entity, stack)
+				.ifPresent(sound -> entity.level().playSound(null, entity, sound, SoundSource.PLAYERS, 1.0f, 1.0f));
 	}
 }

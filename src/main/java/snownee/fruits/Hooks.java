@@ -307,7 +307,7 @@ public final class Hooks {
 		} else if (player.isLocalPlayer() && ((LocalPlayer) player).input.keyPresses.jump()) {
 			y = 0.1;
 		} else if (x != 0 || z != 0) {
-			y = Mth.clamp(player.getLookAngle().y * 0.5, -0.1, 0.1);
+			y = Math.clamp(player.getLookAngle().y * 0.5, -0.1, 0.1);
 		}
 		if (y >= 0) {
 			BlockPos pos = BlockPos.containing(player.getEyePosition());
@@ -374,22 +374,22 @@ public final class Hooks {
 		Vec3 deltaMovement = entity.getDeltaMovement();
 		double dx = impulse.x * radius * 0.5;
 		if (Math.abs(deltaMovement.x + dx) > 3) {
-			dx = Mth.clamp(deltaMovement.x + dx, -3, 3) - deltaMovement.x;
+			dx = Math.clamp(deltaMovement.x + dx, -3, 3) - deltaMovement.x;
 		}
 		double dy = impulse.y * radius * 0.5 + Mth.sign(impulse.y) * 0.1;
 		if (Math.abs(deltaMovement.y + dy) > 3) {
-			dy = Mth.clamp(deltaMovement.y + dy, -3, 3) - deltaMovement.y;
+			dy = Math.clamp(deltaMovement.y + dy, -3, 3) - deltaMovement.y;
 		}
 		double dz = impulse.z * radius * 0.5;
 		if (Math.abs(deltaMovement.z + dz) > 3) {
-			dz = Mth.clamp(deltaMovement.z + dz, -3, 3) - deltaMovement.z;
+			dz = Math.clamp(deltaMovement.z + dz, -3, 3) - deltaMovement.z;
 		}
 		return new Vec3(dx, dy, dz);
 	}
 
 	public static Vec3 calculateViewVector(Entity entity1, Entity entity2, float partialTicks) {
 		return Entity.calculateViewVector(
-				Mth.clamp(entity1.getViewXRot(partialTicks) + entity2.getViewXRot(partialTicks), -90F, 90F),
+				Math.clamp(entity1.getViewXRot(partialTicks) + entity2.getViewXRot(partialTicks), -90F, 90F),
 				entity1.getViewYRot(partialTicks) + entity2.getViewYRot(partialTicks));
 	}
 

@@ -213,7 +213,7 @@ public class SlidingDoorEntity extends Entity {
 			} else {
 				progress += CLOSE_STEP * partialTick;
 			}
-			progress = Mth.clamp(progress, 0, 1);
+			progress = Math.clamp(progress, 0, 1);
 			updatePos(null);
 			SoundManager soundManager = Minecraft.getInstance().getSoundManager();
 			soundManager.stop(CoreModule.OPEN_SOUND.get().location(), SoundSource.BLOCKS);

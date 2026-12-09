@@ -27,7 +27,7 @@ public class GuiGraphicsExtractorMixin {
 			int y,
 			@Nullable String text,
 			CallbackInfo ci,
-			@Local(argsOnly = true, name = "countText") LocalRef<String> textRef) {
+			@Local(argsOnly = true, index = 5) LocalRef<String> textRef) {
 		if (Hooks.bee && stack.is(Items.EMERALD) && text == null && stack.has(BeeModule.MERCHANT_OFFER.get())) {
 			textRef.set("?");
 		}

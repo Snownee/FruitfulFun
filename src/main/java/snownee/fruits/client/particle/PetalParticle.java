@@ -86,7 +86,7 @@ public class PetalParticle extends SingleQuadParticle {
 	public float getQuadSize(float pTicks) {
 		if (lifetime - age < 10) {
 			float f = Mth.sin((float) ((lifetime - age - pTicks) / 20 * Math.PI));
-			return quadSize * Mth.clamp(f, 0, 1);
+			return quadSize * Math.clamp(f, 0, 1);
 		}
 		return quadSize;
 	}
@@ -210,7 +210,7 @@ public class PetalParticle extends SingleQuadParticle {
 	}
 
 	private float accurateWaterHeight(BlockPos pos, float waterHeight) {
-		if (level.getFluidState(pos).getValue(FlowingFluid.FALLING)) {
+		if (level.getFluidState(pos).isFalling()) {
 			waterHeight = pos.getY();
 		}
 		float highest = waterHeight;

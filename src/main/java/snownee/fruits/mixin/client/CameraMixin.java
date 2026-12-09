@@ -22,7 +22,7 @@ public class CameraMixin {
 		float value = original.call(entity, a);
 		LocalPlayer localPlayer = Minecraft.getInstance().player;
 		if (BeeModule.isHauntingNormalEntity(localPlayer, entity)) {
-			value = Mth.clamp(value + Objects.requireNonNull(localPlayer).getViewXRot(a), -90F, 90F);
+			value = Math.clamp(value + Objects.requireNonNull(localPlayer).getViewXRot(a), -90F, 90F);
 		}
 		return value;
 	}

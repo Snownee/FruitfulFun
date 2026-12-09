@@ -17,7 +17,7 @@ public class FlyingMoveControlMixin {
 	@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;setYya(F)V"))
 	private void tick(Mob mob, float yya, Operation<Void> original) {
 		if (Hooks.gadget && GadgetModule.SUMMONED_BEE.is(mob.getType())) {
-			yya = Mth.clamp(yya, -0.25F, 0.25F);
+			yya = Math.clamp(yya, -0.25F, 0.25F);
 		}
 		original.call(mob, yya);
 	}

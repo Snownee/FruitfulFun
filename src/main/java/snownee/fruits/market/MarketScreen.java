@@ -18,11 +18,13 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -140,11 +142,11 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int topHeight = CONTAINER_ROWS * 18 + 17;
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				CONTAINER_BACKGROUND,
 				leftPos,
 				topPos,
@@ -155,7 +157,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 				256,
 				256);
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				CONTAINER_BACKGROUND,
 				leftPos,
 				topPos + topHeight,
@@ -168,28 +170,35 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 		slotBackground(graphics, leftPos + MarketMenu.CURRENCY_X, topPos + MarketMenu.CURRENCY_Y);
 	}
 
-	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	private void extractCustomTooltip(GuiGraphicsExtractor graphics) {
 		if (catalogOpen || quantityOpen) {
 			return;
 		}
-		if (hoveredSlot != null && hoveredSlot.index == MarketMenu.CURRENCY_SLOT) {
-			graphics.setComponentTooltipForNextFrame(font, currencyTooltip(), mouseX, mouseY);
+		SlotWidget hovered = getHoveredSlot();
+		if (hovered == null) {
 			return;
 		}
-		if (hoveredSlot != null && hoveredSlot.index < MarketMenu.MARKET_SLOTS) {
-			ItemStack stack = hoveredSlot.getItem();
-			if (stack.isEmpty()) {
-				ItemStack order = orders.get(hoveredSlot.index);
-				if (!order.isEmpty()) {
-					graphics.setComponentTooltipForNextFrame(font, tooltipFor(order), mouseX, mouseY);
-				}
-			} else {
-				graphics.setComponentTooltipForNextFrame(font, tooltipFor(stack), mouseX, mouseY);
+		List<Component> lines = null;
+		int index = hovered.slot().index;
+		if (index == MarketMenu.CURRENCY_SLOT) {
+			lines = currencyTooltip();
+		} else if (index < MarketMenu.MARKET_SLOTS) {
+			ItemStack stack = hovered.slot().getItem();
+			ItemStack target = stack.isEmpty() ? orders.get(index) : stack;
+			if (!target.isEmpty()) {
+				lines = tooltipFor(target);
 			}
+		}
+		if (lines == null) {
 			return;
 		}
-		super.extractTooltip(graphics, mouseX, mouseY);
+		graphics.setTooltipForNextFrame(
+				font,
+				lines.stream().map(Component::getVisualOrderText).toList(),
+				DefaultTooltipPositioner.INSTANCE,
+				graphics.mouseX(),
+				graphics.mouseY(),
+				true);
 	}
 
 	private HolderLookup.Provider registries() {
@@ -207,7 +216,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	}
 
 	private List<Component> tooltipFor(ItemStack stack) {
-		List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(stack));
+		List<Component> lines = new ArrayList<>(getTooltipFromItem(minecraft, stack));
 		long unit = priceOf(stack);
 		if (unit > 0) {
 			lines.add(Component.translatable("gui.fruitfulfun.market.unit_price", MarketCurrency.format(unit)));
@@ -249,8 +258,8 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractLabels(graphics, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		super.extractLabels(graphics);
 		String moneyText = MarketCurrency.format(money);
 		graphics.text(
 				font,
@@ -266,24 +275,33 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	}
 
 	@Override
-	protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-		super.extractSlot(graphics, slot, mouseX, mouseY);
-		if (slot.index < MarketMenu.MARKET_SLOTS && slot.getItem().isEmpty()) {
-			ItemStack order = orders.get(slot.index);
-			if (!order.isEmpty()) {
-				graphics.fakeItem(order, slot.x, slot.y);
-				graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0x80808080);
-				graphics.itemDecorations(font, order, slot.x, slot.y);
+	protected void extractSlots(GuiGraphicsExtractor graphics) {
+		super.extractSlots(graphics);
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		for (Slot slot : menu.slots) {
+			int x = leftPos + slot.x;
+			int y = topPos + slot.y;
+			if (slot.index < MarketMenu.MARKET_SLOTS && slot.getItem().isEmpty()) {
+				ItemStack order = orders.get(slot.index);
+				if (!order.isEmpty()) {
+					graphics.fakeItem(order, x, y);
+					graphics.fill(x, y, x + 16, y + 16, 0x80808080);
+					graphics.itemDecorations(font, order, x, y);
+				}
 			}
-		}
-		if (dragSource != -1 && slot.index == marketSlotAt(mouseX, mouseY) && slot.index != dragSource) {
-			graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0x40FFFFFF);
+			if (dragSource != -1 && slot.index == marketSlotAt(mouseX, mouseY) && slot.index != dragSource) {
+				graphics.fill(x, y, x + 16, y + 16, 0x40FFFFFF);
+			}
 		}
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractCustomTooltip(graphics);
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		if (catalogOpen) {
 			renderCatalog(graphics, mouseX, mouseY);
 		}
@@ -301,17 +319,19 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 			return handleCatalogClick(event);
 		}
 		if (orderMode && !isOverOrderModeButton(event)) {
-			if (hoveredSlot != null && hoveredSlot.index < MarketMenu.MARKET_SLOTS) {
+			SlotWidget hovered = getHoveredSlot();
+			if (hovered != null && hovered.slot().index < MarketMenu.MARKET_SLOTS) {
+				int index = hovered.slot().index;
 				if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
-					if (event.hasControlDown() && !orders.get(hoveredSlot.index).isEmpty()) {
-						dragSource = hoveredSlot.index;
+					if (event.hasControlDown() && !orders.get(index).isEmpty()) {
+						dragSource = index;
 						return true;
 					}
-					openCatalog(hoveredSlot.index);
+					openCatalog(index);
 					return true;
 				}
 				if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
-					CSetOrderPacket.send(hoveredSlot.index, ItemStack.EMPTY);
+					CSetOrderPacket.send(index, ItemStack.EMPTY);
 					return true;
 				}
 			}
@@ -370,7 +390,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
 		if (catalogOpen && !quantityOpen) {
-			catalogScroll = Mth.clamp(
+			catalogScroll = Math.clamp(
 					catalogScroll - (int) Math.signum(scrollY) * CATALOG_COLUMNS,
 					0,
 					maxCatalogScroll());
@@ -471,7 +491,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 			if (item == null || !unlocked.contains(item)) {
 				continue;
 			}
-			parsed.add(new ItemStack(item, Mth.clamp(count, 1, Math.max(1, item.getDefaultMaxStackSize()))));
+			parsed.add(new ItemStack(item, Math.clamp(count, 1, Math.max(1, item.getDefaultMaxStackSize()))));
 		}
 		if (parsed.isEmpty()) {
 			return;
@@ -549,7 +569,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 		quantityItem = item.copyWithCount(1);
 		quantitySlot = catalogSlot;
 		ItemStack existing = orders.get(catalogSlot);
-		int initial = existing.isEmpty() ? Mth.clamp(lastQuantity, 1, quantityMax()) : Mth.clamp(existing.getCount(), 1, quantityMax());
+		int initial = existing.isEmpty() ? Math.clamp(lastQuantity, 1, quantityMax()) : Math.clamp(existing.getCount(), 1, quantityMax());
 		EditBox editBox = Objects.requireNonNull(quantityEdit);
 		editBox.setValue(Integer.toString(initial));
 		editBox.setFocused(true);
@@ -587,7 +607,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	private int parseQuantity() {
 		EditBox editBox = Objects.requireNonNull(quantityEdit);
 		try {
-			return Mth.clamp(Integer.parseInt(editBox.getValue().trim()), 1, quantityMax());
+			return Math.clamp(Integer.parseInt(editBox.getValue().trim()), 1, quantityMax());
 		} catch (NumberFormatException e) {
 			return 1;
 		}
@@ -623,8 +643,8 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 			editBox.setValue("1");
 			return;
 		}
-		double t = Mth.clamp((mouseX - trackX) / (double) (SLIDER_WIDTH - 8), 0, 1);
-		int qty = Mth.clamp((int) Math.round(1 + t * (max - 1)), 1, max);
+		double t = Math.clamp((mouseX - trackX) / (double) (SLIDER_WIDTH - 8), 0, 1);
+		int qty = Math.clamp((int) Math.round(1 + t * (max - 1)), 1, max);
 		editBox.setValue(Integer.toString(qty));
 		editBox.setCursorPosition(editBox.getValue().length());
 	}
@@ -641,7 +661,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 				left + CATALOG_WIDTH / 2,
 				top + 5,
 				0xFF404040);
-		catalogScroll = Mth.clamp(catalogScroll, 0, maxCatalogScroll());
+		catalogScroll = Math.clamp(catalogScroll, 0, maxCatalogScroll());
 		int count = visibleCatalogCount();
 		for (int i = 0; i < count; i++) {
 			int x = catalogGridLeft() + (i % CATALOG_COLUMNS) * CATALOG_CELL;
@@ -684,7 +704,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 		centeredText(graphics, quantityItem.getHoverName(), left + QUANTITY_WIDTH / 2, top + 6, 0xFF404040);
 		EditBox editBox = Objects.requireNonNull(quantityEdit);
 		editBox.setRectangle(QUANTITY_WIDTH - 40, 18, left + 20, top + 20);
-		editBox.extractRenderState(graphics, mouseX, mouseY, 0);
+		editBox.extractRenderState(graphics);
 		long unit = priceOf(quantityItem);
 		centeredText(
 				graphics,
@@ -699,8 +719,8 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 		Button cancel = Objects.requireNonNull(cancelButton);
 		confirm.setRectangle(BUTTON_WIDTH, 20, left + 8, top + QUANTITY_HEIGHT - 26);
 		cancel.setRectangle(BUTTON_WIDTH, 20, left + QUANTITY_WIDTH - BUTTON_WIDTH - 8, top + QUANTITY_HEIGHT - 26);
-		confirm.extractRenderState(graphics, mouseX, mouseY, 0);
-		cancel.extractRenderState(graphics, mouseX, mouseY, 0);
+		confirm.extractRenderState(graphics);
+		cancel.extractRenderState(graphics);
 	}
 
 	private void drawSlider(GuiGraphicsExtractor graphics, int x, int y) {
@@ -721,7 +741,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 			return 1;
 		}
 		try {
-			return Mth.clamp(Integer.parseInt(editBox.getValue().trim()), 1, quantityMax());
+			return Math.clamp(Integer.parseInt(editBox.getValue().trim()), 1, quantityMax());
 		} catch (NumberFormatException e) {
 			return 1;
 		}

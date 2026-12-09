@@ -152,7 +152,7 @@ public class HauntingManager {
 		try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(bee.problemPath(), FruitfulFun.LOGGER)) {
 			TagValueOutput output = TagValueOutput.createWithContext(reporter, bee.registryAccess());
 			bee.saveWithoutId(output);
-			output.putString("id", Objects.requireNonNull(bee.getEncodeId()));
+			output.putString("id", EntityType.getKey(bee.getType()).toString());
 			traits = ImmutableSet.copyOf(BeeAttributes.of(bee).genes().traits());
 			storedBee = output.buildResult();
 			bee.discard();

@@ -3,12 +3,13 @@ package snownee.fruits.command;
 import java.util.List;
 import java.util.Locale;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.LongArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.LongArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
@@ -25,43 +26,43 @@ public class MinigameCommand {
 		return Commands.literal("minigame")
 				.then(Commands.literal("solo")
 						.executes($ -> solo($.getSource(), MinigameManager.randomFloor(), randomSeed()))
-						.then(Commands.argument("floor", IntegerArgumentType.integer(1, 10000))
+						.then(Commands.argument("floor", IntegerArgument.integer(1, 10000))
 								.executes($ -> solo(
 										$.getSource(),
-										IntegerArgumentType.getInteger($, "floor"),
+										IntegerArgument.getInteger($, "floor"),
 										randomSeed()))
-								.then(Commands.argument("seed", LongArgumentType.longArg())
+								.then(Commands.argument("seed", LongArgument.longArg())
 										.executes($ -> solo(
 												$.getSource(),
-												IntegerArgumentType.getInteger($, "floor"),
-												LongArgumentType.getLong($, "seed"))))))
+												IntegerArgument.getInteger($, "floor"),
+												LongArgument.getLong($, "seed"))))))
 				.then(Commands.literal("plan")
-						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-						.then(Commands.argument("floor", IntegerArgumentType.integer(1, 10000))
+						.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("floor", IntegerArgument.integer(1, 10000))
 								.executes($ -> plan(
 										$.getSource(),
-										IntegerArgumentType.getInteger($, "floor"),
+										IntegerArgument.getInteger($, "floor"),
 										randomSeed()))
-								.then(Commands.argument("seed", LongArgumentType.longArg())
+								.then(Commands.argument("seed", LongArgument.longArg())
 										.executes($ -> plan(
 												$.getSource(),
-												IntegerArgumentType.getInteger($, "floor"),
-												LongArgumentType.getLong($, "seed"))))))
+												IntegerArgument.getInteger($, "floor"),
+												LongArgument.getLong($, "seed"))))))
 				.then(Commands.literal("scan")
-						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-						.then(Commands.argument("from", IntegerArgumentType.integer(1, 10000))
-								.then(Commands.argument("to", IntegerArgumentType.integer(1, 10000))
+						.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("from", IntegerArgument.integer(1, 10000))
+								.then(Commands.argument("to", IntegerArgument.integer(1, 10000))
 										.executes($ -> scan(
 												$.getSource(),
-												IntegerArgumentType.getInteger($, "from"),
-												IntegerArgumentType.getInteger($, "to"),
+												IntegerArgument.getInteger($, "from"),
+												IntegerArgument.getInteger($, "to"),
 												randomSeed()))
-										.then(Commands.argument("seed", LongArgumentType.longArg())
+										.then(Commands.argument("seed", LongArgument.longArg())
 												.executes($ -> scan(
 														$.getSource(),
-														IntegerArgumentType.getInteger($, "from"),
-														IntegerArgumentType.getInteger($, "to"),
-														LongArgumentType.getLong($, "seed")))))))
+														IntegerArgument.getInteger($, "from"),
+														IntegerArgument.getInteger($, "to"),
+														LongArgument.getLong($, "seed")))))))
 				.then(Commands.literal("invite")
 						.then(Commands.argument("player", EntityArgument.player())
 								.executes($ -> invite($.getSource(), EntityArgument.getPlayer($, "player")))))
@@ -73,10 +74,10 @@ public class MinigameCommand {
 						.then(Commands.argument("player", EntityArgument.player())
 								.executes($ -> spectate($.getSource(), EntityArgument.getPlayer($, "player")))))
 				.then(Commands.literal("duration")
-						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+						.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 						.executes($ -> showDuration($.getSource()))
-						.then(Commands.argument("seconds", IntegerArgumentType.integer(10, 3600))
-								.executes($ -> setDuration($.getSource(), IntegerArgumentType.getInteger($, "seconds")))));
+						.then(Commands.argument("seconds", IntegerArgument.integer(10, 3600))
+								.executes($ -> setDuration($.getSource(), IntegerArgument.getInteger($, "seconds")))));
 	}
 
 	private static long randomSeed() {
@@ -90,7 +91,7 @@ public class MinigameCommand {
 			return 0;
 		}
 		source.sendSuccess(() -> Component.translatable("command.fruitfulfun.minigame.started"), false);
-		if (Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source)) {
+		if (Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS).test(source)) {
 			sendPlan(source, plan);
 		}
 		return 1;

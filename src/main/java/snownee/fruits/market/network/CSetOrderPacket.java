@@ -67,7 +67,7 @@ public record CSetOrderPacket(List<Change> changes) implements CustomPacketPaylo
 					if (!MarketCatalog.isUnlocked(player, order)) {
 						continue;
 					}
-					blockEntity.setOrderSilent(slot, order.copyWithCount(Mth.clamp(order.getCount(), 1, order.getMaxStackSize())));
+					blockEntity.setOrderSilent(slot, order.copyWithCount(Math.clamp(order.getCount(), 1, order.getMaxStackSize())));
 					dirty = true;
 				}
 				if (dirty) {

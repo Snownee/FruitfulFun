@@ -1,5 +1,7 @@
 package snownee.fruits.mixin.shield;
 
+import java.util.Optional;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,15 +36,15 @@ public abstract class LivingEntityMixin {
 			method = "hurtServer",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F"))
-	private float buzzyShieldBlock(
+					target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;"))
+	private Optional<Float> buzzyShieldBlock(
 			LivingEntity self,
 			ServerLevel level,
 			DamageSource source,
 			float damage,
-			Operation<Float> original) {
-		float blocked = original.call(self, level, source, damage);
-		if (!Hooks.gadget || blocked <= 0) {
+			Operation<Optional<Float>> original) {
+		Optional<Float> blocked = original.call(self, level, source, damage);
+		if (!Hooks.gadget || blocked.isEmpty()) {
 			return blocked;
 		}
 		ItemStack shield = self.getItemBlockingWith();
@@ -50,7 +52,7 @@ public abstract class LivingEntityMixin {
 			return blocked;
 		}
 		float remaining = BuzzyShieldItem.onBlock(self, source, damage, shield);
-		return damage - remaining;
+		return Optional.of(damage - remaining);
 	}
 
 	@Inject(

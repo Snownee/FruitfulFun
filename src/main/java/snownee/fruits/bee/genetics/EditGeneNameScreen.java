@@ -63,8 +63,8 @@ public class EditGeneNameScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		graphics.centeredText(font, title, width / 2, 20, 0xFFFFFFFF);
 		graphics.text(font, Objects.requireNonNull(nameField).getMessage(), nameField.getX(), nameField.getY() - 14, 0xFFFFFFFF);
 		graphics.text(font, Objects.requireNonNull(descField).getMessage(), descField.getX(), descField.getY() - 14, 0xFFFFFFFF);

@@ -106,7 +106,7 @@ public class MarketMenu extends AbstractContainerMenu {
 
 	public static class CurrencySlot extends Slot {
 		public CurrencySlot(Container container, int index, int x, int y) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.INPUT);
 		}
 
 		@Override
@@ -117,7 +117,7 @@ public class MarketMenu extends AbstractContainerMenu {
 
 	public static class MarketSlot extends Slot {
 		public MarketSlot(Container container, int index, int x, int y) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.CONTAINER);
 		}
 
 		@Override

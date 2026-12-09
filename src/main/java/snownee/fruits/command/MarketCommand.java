@@ -4,7 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
@@ -26,8 +26,8 @@ public class MarketCommand {
 				.then(Commands.literal("sales")
 						.executes($ -> totals($.getSource()))
 						.then(Commands.literal("detail")
-								.then(Commands.argument("days", IntegerArgumentType.integer(1, 365))
-										.executes($ -> detail($.getSource(), IntegerArgumentType.getInteger($, "days"))))));
+								.then(Commands.argument("days", IntegerArgument.integer(1, 365))
+										.executes($ -> detail($.getSource(), IntegerArgument.getInteger($, "days"))))));
 	}
 
 	private static int totals(CommandSourceStack source) {
@@ -64,7 +64,7 @@ public class MarketCommand {
 		ServerLevel level = source.getLevel();
 		long day = MarketSales.currentDay(level);
 		int window = FFCommonConfig.marketStatsDays;
-		int count = Mth.clamp(days, 1, window);
+		int count = Math.clamp(days, 1, window);
 		MarketSalesData data = MarketSales.data(level);
 		data.prune(day, window);
 		long total = data.totals(day, count).values().stream().mapToLong(Long::longValue).sum();

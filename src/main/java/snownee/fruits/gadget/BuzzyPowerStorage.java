@@ -127,7 +127,7 @@ public class BuzzyPowerStorage implements BuzzyPowerReceiver {
 	}
 
 	public void addLife(float amount) {
-		life = Mth.clamp(life + amount, 0, maxLife);
+		life = Math.clamp(life + amount, 0, maxLife);
 	}
 
 	public void addMaxLife(float amount) {

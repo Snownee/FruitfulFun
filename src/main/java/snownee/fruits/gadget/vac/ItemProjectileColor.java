@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 import com.google.common.collect.Maps;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
@@ -36,6 +37,6 @@ public interface ItemProjectileColor {
 		if (color == null) {
 			return null;
 		}
-		return DYE_COLORS.computeIfAbsent(color, c -> new Constant(c.getFireworkColor()));
+		return DYE_COLORS.computeIfAbsent(color, c -> new Constant(CommonColors.TEXTURE_TINT_COLORS.pick(c)));
 	}
 }

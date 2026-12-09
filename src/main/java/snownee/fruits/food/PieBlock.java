@@ -51,7 +51,13 @@ public class PieBlock extends FeastBlock {
 				consumeServing(level, pos, state, player);
 				popResource(level, pos, servingItem);
 			}
-			level.playSound(player, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+			level.playSound(
+					player,
+					pos,
+					SoundEvents.WOOL.breakSound().orElseThrow().value(),
+					SoundSource.PLAYERS,
+					0.8F,
+					0.8F);
 			return InteractionResult.SUCCESS_SERVER;
 		}
 		return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);

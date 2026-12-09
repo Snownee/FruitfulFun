@@ -4,6 +4,7 @@ import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.util.Unit;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -185,8 +186,8 @@ public final class GoalPanel {
 		text.visit((style, content) -> {
 			segments.add(new Segment(content, style, offset[0]));
 			offset[0] += content.length();
-			return Optional.empty();
-		}, Style.EMPTY);
+			return Optional.<Unit>empty();
+		}, Unit.INSTANCE, Style.EMPTY);
 		return segments;
 	}
 

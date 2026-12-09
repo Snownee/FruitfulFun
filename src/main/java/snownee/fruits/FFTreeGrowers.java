@@ -29,7 +29,6 @@ public class FFTreeGrowers {
 				.add(fancyFeature, 1)
 				.build();
 		return new TreeGrower(
-				FruitfulFun.id(id).toString(),
 				trees,
 				WeightedList.of(),
 				WeightedList.of(beesFeature),
@@ -40,7 +39,6 @@ public class FFTreeGrowers {
 		var feature = createKey(id);
 		var beesFeature = createKey(id + "_bees");
 		return new TreeGrower(
-				FruitfulFun.id(id).toString(),
 				WeightedList.of(feature),
 				WeightedList.of(),
 				WeightedList.of(beesFeature),

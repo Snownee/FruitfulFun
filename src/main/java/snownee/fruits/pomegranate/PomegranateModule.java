@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import snownee.fruits.CoreModule;
@@ -38,7 +38,7 @@ public class PomegranateModule extends AbstractModule {
 					$), () -> Blocks.JUNGLE_LEAVES);
 	@KiwiModule.NoItem
 	public static final BlockObject<HangingFruitBlock> POMEGRANATE = block($ -> new HangingFruitBlock($.instabreak()
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.dynamicShape()
 			.offsetType(BlockBehaviour.OffsetType.XZ)
 			.pushReaction(PushReaction.POPPED)));

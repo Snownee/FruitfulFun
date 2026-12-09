@@ -31,7 +31,7 @@ public final class MarketPricing {
 	}
 
 	public static double amplitude(MarketPrice price) {
-		return Mth.clamp((double) FFCommonConfig.defaultVolatility * price.volatility(), 0, MAX_AMPLITUDE);
+		return Math.clamp((double) FFCommonConfig.defaultVolatility * price.volatility(), 0, MAX_AMPLITUDE);
 	}
 
 	public static void advanceDay(ServerLevel level, long day) {
@@ -58,7 +58,7 @@ public final class MarketPricing {
 			}
 			double current = data.walk(key);
 			double next = 1.0 + (current - 1.0) * REVERSION + random.nextGaussian() * amplitude * NOISE;
-			next = Mth.clamp(next, 1.0 - amplitude, 1.0 + amplitude);
+			next = Math.clamp(next, 1.0 - amplitude, 1.0 + amplitude);
 			data.setWalk(key, next);
 		}
 	}
@@ -112,7 +112,7 @@ public final class MarketPricing {
 
 	private static double factor(MarketPrice price, MarketSalesData data, ResourceKey<Item> key, double walk, long day) {
 		double demand = price.demandSensitive() ? demandFactor(data, key, day) : 1.0;
-		return Mth.clamp(
+		return Math.clamp(
 				walk * demand,
 				FFCommonConfig.minMarketMultiplier,
 				FFCommonConfig.maxMarketMultiplier);

@@ -14,6 +14,7 @@ import org.jspecify.annotations.Nullable;
 import com.google.common.collect.Maps;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -73,7 +74,7 @@ public final class MinigameManager {
 	}
 
 	private static boolean tryConsumeSolo(ServerPlayer player) {
-		if (Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack())) {
+		if (Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack())) {
 			return true;
 		}
 		long day = player.level().getOverworldClockTime() / 24000L;

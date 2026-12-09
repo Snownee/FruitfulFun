@@ -84,7 +84,7 @@ public class RainDetectorBlock extends BaseEntityBlock implements IKiwiBlock {
 			return;
 		}
 		int target = (int) (level.getRainLevel(1) * 15);
-		target = Mth.clamp(target, 0, 15);
+		target = Math.clamp(target, 0, 15);
 		if (blockState.getValue(POWER) != target) {
 			level.setBlock(blockPos, blockState.setValue(POWER, target), 3);
 		}

@@ -192,7 +192,7 @@ public class RitualModule extends AbstractModule {
 		double z = blockPos.getZ() + 0.5;
 		Vec3 motion = interaction.position().subtract(x, y, z).normalize();
 		motion = motion.yRot(-0.1f);
-		double power = Mth.clamp((interaction.tickCount + 20) / 100d, 0.25, 1);
+		double power = Math.clamp((interaction.tickCount + 20) / 100d, 0.25, 1);
 		for (int i = 0; i < 3; ++i) {
 			double dx = (motion.x * 0.08 + level.getRandom().nextGaussian() * 0.005) * power;
 			double dy = (motion.y * 0.08 + level.getRandom().nextGaussian() * 0.005) * power;

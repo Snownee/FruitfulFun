@@ -10,13 +10,13 @@ import com.google.common.base.Preconditions;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Util;
 import net.minecraft.world.effect.MobEffect;
@@ -44,7 +44,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
@@ -65,6 +64,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import snownee.fruits.block.FruitLeavesBlock;
@@ -72,7 +72,6 @@ import snownee.fruits.block.entity.FruitTreeBlockEntity;
 import snownee.fruits.block.entity.SlidingDoorEntity;
 import snownee.fruits.levelgen.foliageplacers.Fruitify;
 import snownee.fruits.ritual.BeehiveIngredient;
-import snownee.fruits.ritual.CollectDragonBreathDispenseBehavior;
 import snownee.fruits.util.CommonProxy;
 import snownee.fruits.util.ExtinguishFireConsumeEffect;
 import snownee.fruits.util.FFRegistrations;
@@ -96,8 +95,21 @@ import snownee.kiwi.recipe.CustomIngredientSerializer;
 @KiwiModule(modId = FruitfulFun.ID, dependencies = "@fruit_types")
 public final class CoreModule extends AbstractModule {
 
-	public static final BlockSetType CITRUS_SET_TYPE = new BlockSetType("fruitfulfun:citrus");
-	public static final WoodType CITRUS_WOOD_TYPE = new WoodType(CITRUS_SET_TYPE.name(), CITRUS_SET_TYPE);
+	public static final BlockSetType CITRUS_SET_TYPE = new BlockSetType(
+			true,
+			true,
+			true,
+			BlockSetType.PressurePlateSensitivity.EVERYTHING,
+			BlockSoundSets.WOOD,
+			SoundEvents.WOODEN_DOOR_CLOSE,
+			SoundEvents.WOODEN_DOOR_OPEN,
+			SoundEvents.WOODEN_TRAPDOOR_CLOSE,
+			SoundEvents.WOODEN_TRAPDOOR_OPEN,
+			SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_OFF,
+			SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_ON,
+			SoundEvents.WOODEN_BUTTON_CLICK_OFF,
+			SoundEvents.WOODEN_BUTTON_CLICK_ON);
+	public static final WoodType CITRUS_WOOD_TYPE = new WoodType("fruitfulfun:citrus", CITRUS_SET_TYPE);
 	@NoItem
 	public static final BlockObject<Block> CITRUS_SIGN = block($ -> new StandingSignBlock(CITRUS_WOOD_TYPE, $), () -> Blocks.OAK_SIGN);
 	@NoItem
@@ -195,11 +207,15 @@ public final class CoreModule extends AbstractModule {
 	public static final BlockObject<Block> CITRUS_BUTTON = block($ -> new ButtonBlock(CITRUS_SET_TYPE, 30, $), () -> Blocks.OAK_BUTTON);
 	@Category(value = Categories.TOOLS_AND_UTILITIES, after = "cherry_boat")
 	public static final ItemObject<BoatItem> CITRUS_BOAT = item($ -> new BoatItem(
-			FFBoats.CITRUS_BOAT.getOrCreate(),
-			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)
+					.stacksTo(1)
+					.spawns(FFBoats.CITRUS_BOAT.getOrCreate())
+					.dispensed(DispenseBehaviorIds.BOAT)));
 	public static final ItemObject<BoatItem> CITRUS_CHEST_BOAT = item($ -> new BoatItem(
-			FFBoats.CITRUS_CHEST_BOAT.getOrCreate(),
-			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+			$.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)
+					.stacksTo(1)
+					.spawns(FFBoats.CITRUS_CHEST_BOAT.getOrCreate())
+					.dispensed(DispenseBehaviorIds.BOAT)));
 	@Category(value = Categories.FUNCTIONAL_BLOCKS, after = "cherry_shelf")
 	public static final BlockObject<ShelfBlock> CITRUS_SHELF = block(ShelfBlock::new, () -> Blocks.OAK_SHELF);
 	@Category(value = Categories.NATURAL_BLOCKS, after = "cherry_sapling")
@@ -310,8 +326,6 @@ public final class CoreModule extends AbstractModule {
 	@Override
 	protected void init(InitEvent event) {
 		event.enqueueWork(() -> {
-			BlockSetType.register(CITRUS_SET_TYPE);
-
 			for (Holder<FruitType> holder : FFRegistries.FRUIT_TYPE.asHolderIdMap()) {
 				Identifier id = holder.unwrapKey().orElseThrow().identifier();
 				FruitType type = holder.value();
@@ -333,16 +347,6 @@ public final class CoreModule extends AbstractModule {
 					.filter($ -> Objects.requireNonNull($.module.uid).getNamespace().equals(FruitfulFun.ID))
 					.flatMap($ -> $.getRegistryEntries(Registries.BLOCK))
 					.forEach(CoreModule::setFlammability);
-
-			DispenserBlock.registerBehavior(CITRUS_BOAT.get(), new BoatDispenseItemBehavior(FFBoats.CITRUS_BOAT.get()));
-			DispenserBlock.registerBehavior(CITRUS_CHEST_BOAT.get(), new BoatDispenseItemBehavior(FFBoats.CITRUS_CHEST_BOAT.get()));
-
-			if (FFCommonConfig.dispenserCollectDragonBreath) {
-				DispenseItemBehavior original = DispenserBlock.DISPENSER_REGISTRY.get(Items.GLASS_BOTTLE);
-				if (original != null) {
-					DispenserBlock.registerBehavior(Items.GLASS_BOTTLE, new CollectDragonBreathDispenseBehavior(original));
-				}
-			}
 		});
 	}
 

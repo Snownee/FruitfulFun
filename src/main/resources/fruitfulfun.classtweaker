@@ -16,7 +16,6 @@ accessible method net/minecraft/world/entity/Entity collideWithShapes (Lnet/mine
 
 #accessible method net/minecraft/world/entity/LivingEntity addEatEffect (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)V
 
-accessible method net/minecraft/world/level/block/state/properties/BlockSetType register (Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
 #accessible method net/minecraft/world/level/block/state/properties/WoodType register (Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;
 
 accessible field net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacer radius Lnet/minecraft/util/valueproviders/IntProvider;
@@ -37,7 +36,6 @@ accessible field net/minecraft/world/entity/Entity random Lnet/minecraft/util/Ra
 #accessible field net/minecraft/world/entity/Entity portalEntrancePos Lnet/minecraft/core/BlockPos;
 accessible method net/minecraft/world/entity/Entity setLevel (Lnet/minecraft/world/level/Level;)V
 
-accessible field net/minecraft/world/level/block/DispenserBlock DISPENSER_REGISTRY Ljava/util/Map;
 
 accessible field net/minecraft/world/level/block/entity/SkullBlockEntity animationTickCount I
 accessible field net/minecraft/world/level/block/entity/SkullBlockEntity isAnimating Z

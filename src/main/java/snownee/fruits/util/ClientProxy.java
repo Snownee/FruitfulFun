@@ -40,8 +40,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
-import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.world.inventory.BrewingStandMenu;
+import snownee.fruits.market.MarketMenu;
 import net.minecraft.client.gui.screens.inventory.BrewingStandScreen;
 import net.minecraft.client.model.animal.bee.AdultBeeModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -52,9 +54,11 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.entity.BeeRenderer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -137,11 +141,11 @@ public class ClientProxy implements ClientModInitializer {
 		}
 		ItemStack stack = rightArm ? state.rightHandItemStack : state.leftHandItemStack;
 		if (Hooks.bee && BeeModule.INSPECTOR.is(stack)) {
-			arm.xRot = Mth.clamp(head.xRot - 1.5198622f - (state.isCrouching ? 0.2617994f : 0.0f), -2.4f, 3.3f);
+			arm.xRot = Math.clamp(head.xRot - 1.5198622f - (state.isCrouching ? 0.2617994f : 0.0f), -2.4f, 3.3f);
 			arm.yRot = head.yRot - 0.2617994f * (rightArm ? 1 : -1);
 			return true;
 		} else if (Hooks.gadget && GadgetModule.VAC_GUN.is(stack)) {
-			arm.xRot = Mth.clamp(head.xRot - 1.5198622f - (state.isCrouching ? 0.2617994f : 0.0f), -2.4f, 3.3f);
+			arm.xRot = Math.clamp(head.xRot - 1.5198622f - (state.isCrouching ? 0.2617994f : 0.0f), -2.4f, 3.3f);
 			arm.yRot = head.yRot - 0.2617994f * (rightArm ? 1 : -1);
 			return true;
 		}
@@ -269,7 +273,7 @@ public class ClientProxy implements ClientModInitializer {
 
 		BlockColorRegistry.register(List.of(BlockColors.BLANK_LAYER, BlockTintSources.grass()), PEACH_PINK_PETALS.getOrCreate());
 
-		ConditionalItemModelProperties.ID_MAPPER.put(FruitfulFun.id("head"), Head.MAP_CODEC);
+		Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, FruitfulFun.id("head"), Head.MAP_CODEC);
 		ModelLoadingPlugin.register(ctx -> {
 			ctx.addModel(CHERRY_CROWN_MODEL, SimpleUnbakedExtraModel.blockStateModel(FruitfulFun.id("block/cherry_crown")));
 			ctx.addModel(REDLOVE_CROWN_MODEL, SimpleUnbakedExtraModel.blockStateModel(FruitfulFun.id("block/redlove_crown")));
@@ -283,7 +287,7 @@ public class ClientProxy implements ClientModInitializer {
 		});
 
 		if (Hooks.bee) {
-			ItemTintSources.ID_MAPPER.put(FruitfulFun.id("mutagen"), MutagenTintSource.CODEC);
+			Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, FruitfulFun.id("mutagen"), MutagenTintSource.CODEC);
 			ModelLayerRegistry.registerModelLayer(BEE_SADDLE, AdultBeeModel::createBodyLayer);
 
 			ClientTickEvents.START_CLIENT_TICK.register(client -> {
@@ -305,7 +309,7 @@ public class ClientProxy implements ClientModInitializer {
 
 			ParticleProviderRegistry.getInstance().register(BeeModule.GHOST.getOrCreate(), GhostParticle.EmissiveProvider::new);
 
-			HudElement empty = (_, _) -> {};
+			HudElement empty = _ -> {};
 			Function<HudElement, HudElement> replacer = o -> {
 				if (Minecraft.getInstance().player instanceof FFPlayer player && player.fruits$isHaunting()) {
 					return empty;
@@ -334,7 +338,7 @@ public class ClientProxy implements ClientModInitializer {
 			ClientPlatform.registerEntityRenderer(GadgetModule.SUMMONED_BEE.getOrCreate(), BeeRenderer::new);
 			ClientPlatform.registerBlockEntityRenderer(GadgetModule.BUZZY_CRAFTER_ENTITY.getOrCreate(), BuzzyCrafterRenderer::new);
 			ClientLifecycleEvents.CLIENT_STARTED.register(_ -> TooltipEvents.CUSTOM_TOOLTIP_ITEMS.add(GadgetModule.BREWER.asItem()));
-			MenuScreens.register(GadgetModule.BREWER_MENU.getOrCreate(), BrewingStandScreen::new);
+			Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(GadgetModule.BREWER_MENU.getOrCreate()), (MenuScreens.ScreenConstructor<BrewingStandMenu, BrewingStandScreen>) BrewingStandScreen::new);
 		}
 
 		if (Hooks.ritual) {
@@ -342,7 +346,7 @@ public class ClientProxy implements ClientModInitializer {
 		}
 
 		if (Hooks.market) {
-			MenuScreens.register(MarketModule.MARKET_MENU.getOrCreate(), MarketScreen::new);
+			Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(MarketModule.MARKET_MENU.getOrCreate()), (MenuScreens.ScreenConstructor<MarketMenu, MarketScreen>) MarketScreen::new);
 		}
 	}
 

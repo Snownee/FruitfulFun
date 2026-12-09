@@ -66,23 +66,27 @@ dependencies {
 
     // PSA: Some older mods, compiled on Loom 0.2.1, might have outdated Maven POMs.
     // You may need to force-disable transitiveness on them.
-    implementation("dev.architectury:architectury-fabric:${project.architectury_version}")
+    // Architectury 26.3 injects into command internals that 26.4 replaced, so it cannot run on 26.4 yet.
+    // It is only used by the (currently compile-only) REI integration.
+    compileOnly("dev.architectury:architectury-fabric:${project.architectury_version}")
     api("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") {
         exclude(group: "net.fabricmc.fabric-api")
     }
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
+    // REI has no 26.4 build yet: keep the 26.3 API for compiling, but keep it out of the dev runtime
+    // because its mod metadata still requires Minecraft 26.3
     compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
-    runtimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
 
-    compileOnlyApi("mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}")
-    implementation("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
+    // JEI has no 26.4 build yet, same reasoning as REI above
+    compileOnly("mezz.jei:jei-${project.jei_minecraft_version}-common-api:${project.jei_version}")
+    compileOnly("mezz.jei:jei-${project.jei_minecraft_version}-fabric:${project.jei_version}")
 
-//    implementation "libs:Kiwi-mc26.3-Fabric-${project.kiwi_version}"
-//    annotationProcessor "libs:Kiwi-mc26.3-Fabric-${project.kiwi_version}"
+//    implementation "libs:Kiwi-mc26.4-Fabric-${project.kiwi_version}"
+//    annotationProcessor "libs:Kiwi-mc26.4-Fabric-${project.kiwi_version}"
     implementation "maven.modrinth:kiwi:${project.kiwi_version}+fabric"
     annotationProcessor "maven.modrinth:kiwi:${project.kiwi_version}+fabric"
-    implementation "libs:Lychee-mc26.3-Fabric-${project.lychee_version}"
+    implementation "libs:Lychee-mc26.4-Fabric-${project.lychee_version}"
 //    implementation "maven.modrinth:lychee:${project.lychee_version}+fabric"
     implementation "maven.modrinth:jade:${project.jade_version}+fabric"
 
@@ -95,11 +99,13 @@ dependencies {
         exclude(group: "net.fabricmc")
     }
 
-    implementation "maven.modrinth:debugutils:26.2-1.0.9-fabric"
+    // Debug Utils has no 26.4 build yet and its command still calls the old ResourceArgument API, which crashes on 26.4
+//    implementation "maven.modrinth:debugutils:26.2-1.0.9-fabric"
 //    implementation "maven.modrinth:suggestion-tweaker:1.20-1.5.1+fabric"
 
 //    implementation "maven.modrinth:modonomicon:6vDUtYef"
-    implementation("com.klikli_dev:modonomicon-26.3-fabric:2.23.1") { transitive = false }
+    // Modonomicon has no 26.4 build yet, so it stays compile-only until it can be applied at runtime
+    compileOnly("com.klikli_dev:modonomicon-26.3-fabric:2.23.1") { transitive = false }
 }
 
 loom {

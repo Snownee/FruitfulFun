@@ -97,9 +97,9 @@ public final class BattleTableScreen extends Screen {
 		if (leftButton == null || rightButton == null || spectateButton == null || startButton == null || leaveButton == null) {
 			return;
 		}
-		leftButton.visible = leftAvailable;
-		rightButton.visible = rightAvailable;
-		spectateButton.visible = canSpectate;
+		leftButton.setVisible(leftAvailable);
+		rightButton.setVisible(rightAvailable);
+		spectateButton.setVisible(canSpectate);
 		startButton.active = canStart;
 		if (waitingForLeft) {
 			startButton.setTooltip(Tooltip.create(Component.translatable("gui.fruitfulfun.battle_table.waiting_start")));
@@ -120,8 +120,8 @@ public final class BattleTableScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		int center = width / 2;
 		graphics.centeredText(font, title, center, 25, 0xFFFFFFFF);
 		graphics.centeredText(

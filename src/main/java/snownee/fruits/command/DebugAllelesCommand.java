@@ -4,12 +4,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import com.mojang.brigadier.arguments.LongArgumentType;
+import net.minecraft.commands.arguments.LongArgument;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -31,11 +32,11 @@ import snownee.fruits.compat.jade.InspectorProvider;
 public class DebugAllelesCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("debug_alleles")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.then(Commands.argument("seed", LongArgumentType.longArg())
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+				.then(Commands.argument("seed", LongArgument.longArg())
 						.executes(context -> {
 							GeneticSavedData data = new GeneticSavedData();
-							long seed = LongArgumentType.getLong(context, "seed");
+							long seed = LongArgument.getLong(context, "seed");
 							if (seed == 0) {
 								seed = System.currentTimeMillis();
 							}

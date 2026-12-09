@@ -32,7 +32,7 @@ public class EntityRendererMixin {
 			@Local(argsOnly = true, name = "entity") Entity entity) {
 		int light = original.call(level, lightLayer, pos);
 		if (entity instanceof Bee bee && BeeAttributes.of(bee).hasTrait(Trait.GHOST)) {
-			return Mth.clamp(light + 4, 6, 15);
+			return Math.clamp(light + 4, 6, 15);
 		}
 		return light;
 	}

@@ -1,5 +1,7 @@
 package snownee.fruits.compat.trinkets;
 
+import java.util.Optional;
+
 import org.jspecify.annotations.Nullable;
 
 import eu.pb4.trinkets.api.TrinketSlotAccess;
@@ -70,7 +72,7 @@ public class TrinketsCompat {
 		return stack;
 	}
 
-	public static Holder<SoundEvent> getEquipSound(LivingEntity entity, ItemStack stack) {
+	public static Optional<Holder<SoundEvent>> getEquipSound(LivingEntity entity, ItemStack stack) {
 		TrinketSlotAccess slot = headSlot(entity);
 		return TrinketCallback.getCallback(stack).getEquipSound(stack, slot, entity);
 	}

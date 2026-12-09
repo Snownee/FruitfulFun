@@ -38,8 +38,8 @@ public class SlidingDoorRenderer extends EntityRenderer<SlidingDoorEntity, Slidi
 			@SuppressWarnings("deprecation") long seed = Mth.getSeed(doorPos.getX(), 0, doorPos.getZ());
 			float zFightingOffset = 0.002F;
 			double y = ((float) (seed >> 4 & 15L) / 15.0F - 1.0) * zFightingOffset;
-			double x = Mth.clamp(((float) (seed & 15L) / 15.0F - 0.5) * 0.5, -zFightingOffset, zFightingOffset);
-			double z = Mth.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -zFightingOffset, zFightingOffset);
+			double x = Math.clamp(((float) (seed & 15L) / 15.0F - 0.5) * 0.5, -zFightingOffset, zFightingOffset);
+			double z = Math.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -zFightingOffset, zFightingOffset);
 			state.x = doorPos.getX() + offset.x + x;
 			state.y += y;
 			state.z = doorPos.getZ() + offset.z + z;
