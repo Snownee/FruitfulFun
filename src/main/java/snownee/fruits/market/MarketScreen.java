@@ -111,6 +111,26 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	}
 
 	@Override
+	protected void updateSlotWidgets() {
+		SlotWidget.TooltipProvider defaultTooltip = SlotWidget.defaultTooltip(minecraft);
+		List<SlotWidget> widgets = new ArrayList<>(menu.slots.size());
+		for (Slot slot : menu.slots) {
+			widgets.add(new SlotWidget(
+					slot,
+					minecraft,
+					imageWidth,
+					leftPos,
+					topPos,
+					(widgetSlot, stack) -> isDialogOpen() ? null : defaultTooltip.forFilledSlot(widgetSlot, stack)));
+		}
+		setSlotWidgets(widgets);
+	}
+
+	private boolean isDialogOpen() {
+		return catalogOpen || quantityOpen;
+	}
+
+	@Override
 	protected void init() {
 		super.init();
 		orderModeButton = addRenderableWidget(Button.builder(
@@ -171,7 +191,7 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
 	}
 
 	private void extractCustomTooltip(GuiGraphicsExtractor graphics) {
-		if (catalogOpen || quantityOpen) {
+		if (isDialogOpen()) {
 			return;
 		}
 		SlotWidget hovered = getHoveredSlot();
