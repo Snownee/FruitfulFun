@@ -31,7 +31,6 @@
 		"bee.MerchantContainerMixin",
 		"bee.MerchantOfferMixin",
 		"bee.MerchantResultSlotMixin",
-		"bee.PathTypeMixin",
 		"bee.RideableBeeLivingEntityMixin",
 		"bee.RideableBeeMobMixin",
 		"bee.RideableBeePlayerMixin",

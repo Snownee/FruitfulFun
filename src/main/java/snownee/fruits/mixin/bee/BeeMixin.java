@@ -23,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.pathfinder.PathType;
 import snownee.fruits.CoreModule;
 import snownee.fruits.FFCommonConfig;
 import snownee.fruits.Hooks;
@@ -68,11 +67,6 @@ public abstract class BeeMixin extends Animal implements FFBee {
 	@Override
 	public boolean fruits$isHornReturnActive() {
 		return hornReturnTicks > 0;
-	}
-
-	@Inject(method = "<init>", at = @At("RETURN"))
-	private void init(EntityType<? extends Bee> type, Level level, CallbackInfo ci) {
-		setPathfindingMalus(PathType.FRUITFULFUN_LEAVES, 1);
 	}
 
 	@Inject(at = @At("HEAD"), method = "attractsBees", cancellable = true)
