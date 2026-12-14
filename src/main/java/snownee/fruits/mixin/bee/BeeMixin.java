@@ -70,11 +70,6 @@ public abstract class BeeMixin extends Animal implements FFBee {
 		return hornReturnTicks > 0;
 	}
 
-	@Inject(method = "<init>", at = @At("RETURN"))
-	private void init(EntityType<? extends Bee> type, Level level, CallbackInfo ci) {
-		setPathfindingMalus(PathType.FRUITFULFUN_LEAVES, 1);
-	}
-
 	@Inject(at = @At("HEAD"), method = "attractsBees", cancellable = true)
 	private static void isFlowerValid(BlockState state, CallbackInfoReturnable<Boolean> cir) {
 		if (!Hooks.bee) {
