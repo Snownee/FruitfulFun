@@ -1,0 +1,141 @@
+{
+  "values": {
+    "fruitfulfun:tangerine": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:lime": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:citron": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:pomelo": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:orange": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:lemon": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:grapefruit": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "minecraft:apple": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:cherry": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:redlove": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:pomegranate": {
+      "can_villager_compost": true,
+      "chance": 0.5
+    },
+    "fruitfulfun:tangerine_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:lime_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:citron_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:pomelo_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:orange_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:lemon_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:grapefruit_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:apple_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:cherry_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:redlove_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:pomegranate_leaves": {
+      "chance": 0.3
+    },
+    "fruitfulfun:tangerine_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:lime_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:citron_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:pomelo_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:orange_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:lemon_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:grapefruit_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:apple_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:cherry_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:redlove_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:pomegranate_sapling": {
+      "chance": 0.3
+    },
+    "fruitfulfun:peach_pink_petals": {
+      "chance": 0.3
+    },
+    "fruitfulfun:grapefruit_panna_cotta": {
+      "chance": 1.0
+    },
+    "fruitfulfun:donauwelle": {
+      "chance": 1.0
+    },
+    "fruitfulfun:honey_pomelo_tea": {
+      "chance": 1.0
+    },
+    "fruitfulfun:rice_with_fruits": {
+      "chance": 1.0
+    },
+    "fruitfulfun:lemon_roast_chicken": {
+      "chance": 1.0
+    },
+    "fruitfulfun:lemon_roast_chicken_block": {
+      "chance": 1.0
+    },
+    "fruitfulfun:chorus_fruit_pie_slice": {
+      "chance": 1.0
+    },
+    "fruitfulfun:chorus_fruit_pie": {
+      "chance": 1.0
+    }
+  }
+}

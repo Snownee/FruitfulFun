@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.google.common.base.Preconditions;
 
+import net.fabricmc.fabric.api.registry.VillagerInteractionRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
@@ -325,7 +326,11 @@ public final class CoreModule extends AbstractModule {
 				Platform.registerCompostable(0.3f, type.leaves.get());
 				Platform.registerCompostable(0.3f, type.sapling.get());
 				Platform.registerVillagerCompostable(type.fruit.get());
-				Platform.registerVillagerFood(type.fruit.get(), 1);
+				if (Hooks.neoforge) {
+					VillagerInteractionRegistries.registerFood(type.fruit.get(), 1);
+				} else {
+					Platform.registerVillagerFood(type.fruit.get(), 1);
+				}
 			}
 
 			KiwiModules.get()

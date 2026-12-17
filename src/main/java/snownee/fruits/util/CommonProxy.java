@@ -54,7 +54,6 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.animal.bee.Bee;
@@ -77,6 +76,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.neoforged.fml.common.Mod;
 import snownee.fruits.CoreModule;
 import snownee.fruits.FFCommonConfig;
+import snownee.fruits.FFNeoDataMaps;
 import snownee.fruits.FFRegistries;
 import snownee.fruits.FruitfulFun;
 import snownee.fruits.Hooks;
@@ -89,11 +89,10 @@ import snownee.fruits.duck.FFPlayer;
 import snownee.fruits.gadget.GadgetModule;
 import snownee.fruits.gadget.scent.ScentType;
 import snownee.fruits.gadget.vac.VacGunItem;
+import snownee.fruits.guide.BookFFConditionTypes;
 import snownee.fruits.minigame.MinigameManager;
 import snownee.fruits.minigame.MinigameModule;
-import snownee.fruits.guide.BookFFConditionTypes;
 import snownee.kiwi.AbstractModule;
-import snownee.kiwi.Kiwi;
 import snownee.kiwi.KiwiModuleContainer;
 import snownee.kiwi.KiwiModules;
 import snownee.kiwi.config.KiwiConfigManager;
@@ -230,6 +229,8 @@ public class CommonProxy implements ModInitializer {
 	public void onInitialize() {
 		if (!Hooks.neoforge) {
 //			Kiwi.onInitialize();
+		} else {
+			FFNeoDataMaps.init();
 		}
 		if (Platform.isModLoaded("modonomicon")) {
 			BookFFConditionTypes.init();
