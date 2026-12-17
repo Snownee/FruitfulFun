@@ -44,7 +44,6 @@
 		"brewer.BrewingStandMenuMixin",
 		"bz.BzBeehiveBlockEntityMixin",
 		"crafter.BeehiveBlockEntityMixin",
-		"crafter.BeeMixin",
 		"crafter.BlockItemStatePropertiesMixin",
 		"fd.CookingPotRecipeBuilderMixin",
 		"fd.CookingPotRecipeMixin",
