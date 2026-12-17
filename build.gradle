@@ -229,3 +229,7 @@ publishMods {
         optional("jade")
     }
 }
+
+tasks.named('publishModrinth') {
+    mustRunAfter(tasks.matching { it.name == 'publishCurseforge' })
+}
