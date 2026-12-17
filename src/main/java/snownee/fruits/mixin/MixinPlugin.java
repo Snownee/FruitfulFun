@@ -14,6 +14,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
 	private boolean supp;
 	private boolean bz;
 	private boolean jei;
+	private boolean fd;
 
 	private static boolean isLoaded(String modId) {
 		return FabricLoader.getInstance().isModLoaded(modId);
@@ -24,6 +25,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
 		supp = isLoaded("supplementaries");
 		bz = isLoaded("the_bumblezone");
 		jei = isLoaded("jei");
+		fd = isLoaded("farmersdelight");
 	}
 
 	@Override
@@ -41,6 +43,9 @@ public class MixinPlugin implements IMixinConfigPlugin {
 		}
 		if (mixinClassName.startsWith("snownee.fruits.mixin.jei.")) {
 			return jei;
+		}
+		if (mixinClassName.startsWith("snownee.fruits.mixin.fd.")) {
+			return fd;
 		}
 		return true;
 	}
